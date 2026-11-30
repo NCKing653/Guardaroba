@@ -1,0 +1,2709 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#18181b" />
+  <title>Il Mio Guardaroba</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #18181b;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #18181b;
+      --primary-hover: #3f3f46;
+      --accent: #2563eb;
+      --gold: #eab308;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 90px;
+    }
+
+    /* Login Screen */
+    .auth-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 34px 26px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.08);
+    }
+
+    .auth-icon {
+      width: 76px;
+      height: 76px;
+      border-radius: 18px;
+      margin: 0 auto 16px;
+      display: block;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+
+    .auth-card h1 { font-size: 1.45rem; margin-bottom: 8px; }
+    .auth-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 24px; }
+
+    .google-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      transition: background 0.15s, transform 0.1s;
+    }
+    .google-btn:hover { background: #f8fafc; }
+    .google-btn:active { transform: scale(0.99); }
+
+    .auth-note {
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .config-warning {
+      margin-top: 16px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      text-align: left;
+      display: none;
+    }
+
+    /* Header */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 12px 16px;
+    }
+
+    .header-inner {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .stats-badge {
+      font-size: 0.76rem;
+      background: var(--bg);
+      color: var(--muted);
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .sync-pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 99px;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .sync-pill.syncing { background: #fef9c3; color: #854d0e; }
+
+    .user-avatar-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--bg);
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .user-avatar-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    main {
+      max-width: 1050px;
+      margin: 18px auto;
+      padding: 0 16px;
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      z-index: 60;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.04);
+    }
+
+    .nav-btn {
+      flex: 1;
+      max-width: 180px;
+      background: transparent;
+      border: none;
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.2s;
+    }
+
+    .nav-btn span.icon { font-size: 1.2rem; }
+    .nav-btn.active { background: #f1f5f9; color: var(--text); }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.15s;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { filter: brightness(0.92); }
+    .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--bg); }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+    .btn-danger:hover { background: #fecaca; }
+    .btn-danger-solid { background: var(--danger); color: #fff; }
+    .btn-danger-solid:hover { filter: brightness(0.92); }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; border-radius: 8px; }
+
+    /* Views */
+    .view { display: none; animation: fadeIn 0.2s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes popCard { from { transform: scale(0.97); opacity: 0.6; } to { transform: scale(1); opacity: 1; } }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      padding: 7px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .sub-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    select, input[type="text"] {
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      font-size: 0.88rem;
+      color: var(--text);
+      outline: none;
+    }
+    select:focus, input:focus { border-color: var(--primary); }
+
+    /* Wardrobe Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 16px;
+    }
+
+    .item-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s;
+    }
+    .item-card:hover { transform: translateY(-2px); }
+
+    .item-img-box {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #f1f3f5;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .item-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+    }
+
+    .fav-toggle-btn {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.08);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(4px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: transform 0.15s, background 0.15s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .fav-toggle-btn:hover { transform: scale(1.1); }
+    .fav-toggle-btn.active { background: #fef9c3; border-color: var(--gold); }
+
+    .photo-count-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(24, 24, 27, 0.78);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+      backdrop-filter: blur(4px);
+    }
+
+    .color-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.25);
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    .item-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+
+    .tag {
+      font-size: 0.71rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--muted);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .tag.fav-tag { background: #fef9c3; color: #854d0e; }
+
+    .item-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+    .item-actions button { flex: 1; }
+
+    .empty-state {
+      text-align: center;
+      padding: 50px 20px;
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px dashed #cbd5e1;
+      color: var(--muted);
+    }
+    .empty-state h3 { color: var(--text); margin-bottom: 8px; }
+    .empty-state p { margin-bottom: 18px; font-size: 0.92rem; }
+
+    /* Generator Section */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .gen-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .checkbox-row input { width: 18px; height: 18px; cursor: pointer; }
+
+    .outfit-stage {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .slot-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s;
+    }
+
+    .slot-card.locked { border-color: var(--accent); }
+    .slot-card.rerolled { animation: popCard 0.28s ease; }
+
+    .slot-header {
+      padding: 9px 12px;
+      background: var(--bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.84rem;
+      gap: 6px;
+    }
+
+    .slot-header-actions { display: flex; align-items: center; gap: 5px; }
+
+    .lock-btn {
+      border: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 99px;
+      cursor: pointer;
+      font-size: 0.76rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .lock-btn:hover { background: #e2e8f0; }
+    .slot-card.locked .lock-btn {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .match-banner {
+      background: #eff6ff;
+      color: #1e40af;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .match-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Saved Outfits */
+    .saved-outfit-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .saved-outfit-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+    .saved-thumbs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 10px;
+    }
+    .saved-thumb {
+      background: #f1f3f5;
+      border-radius: 10px;
+      padding: 6px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .saved-thumb img { width: 100%; height: 130px; object-fit: contain; }
+    .saved-thumb span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Account Box */
+    .account-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .account-info { display: flex; align-items: center; gap: 12px; }
+    .account-info img { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--border); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.top-layer { z-index: 130; background: rgba(0,0,0,0.78); }
+    .modal-backdrop.dialog-layer { z-index: 160; background: rgba(0,0,0,0.65); }
+
+    .modal {
+      background: var(--card);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+    .modal.modal-sm { max-width: 400px; }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-header h2 { font-size: 1.15rem; }
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    /* Multi-Photo Upload Area */
+    .upload-zone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--bg);
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    .upload-zone:hover { border-color: var(--primary); }
+
+    .photo-thumbs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .thumb-tile {
+      position: relative;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f1f3f5;
+      aspect-ratio: 1 / 1;
+    }
+    .thumb-tile.is-cover { border-color: var(--accent); }
+    .thumb-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .thumb-actions {
+      position: absolute;
+      inset: auto 0 0 0;
+      background: rgba(0,0,0,0.65);
+      display: flex;
+      justify-content: space-around;
+      padding: 4px;
+    }
+    .thumb-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 0.78rem;
+      cursor: pointer;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    .thumb-btn:hover { background: rgba(255,255,255,0.2); }
+    .cover-pill {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 99px;
+    }
+
+    /* Color Picker & Sampler */
+    .color-box-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .color-selected-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    input[type="color"] {
+      width: 44px;
+      height: 38px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .preset-swatches { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .swatch-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(0,0,0,0.18);
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .swatch-btn:hover { transform: scale(1.15); }
+
+    /* Sampler Canvas Modal */
+    .sampler-stage {
+      background: #18181b;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    #samplerCanvas { max-width: 100%; max-height: 52vh; cursor: crosshair; border-radius: 6px; touch-action: none; }
+    .sampler-live-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg);
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .sampler-preview-swatch {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid rgba(0,0,0,0.25);
+      flex-shrink: 0;
+    }
+    .sampler-photo-tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; }
+    .sampler-photo-tabs img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .sampler-photo-tabs img.active { border-color: var(--accent); }
+
+    /* Lightbox Gallery */
+    .lightbox-main {
+      background: #f1f3f5;
+      border-radius: 12px;
+      height: 55vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .lightbox-main img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .lb-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(24,24,27,0.65);
+      color: #fff;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .lb-arrow.prev { left: 10px; }
+    .lb-arrow.next { right: 10px; }
+    .lb-thumbs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .lb-thumbs img {
+      width: 54px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: 0.65;
+    }
+    .lb-thumbs img.active { border-color: var(--accent); opacity: 1; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .full-width { grid-column: 1 / -1; }
+
+    .fav-modal-box {
+      background: #fefce8;
+      border: 1px solid #fde047;
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .fav-modal-box input { width: 18px; height: 18px; cursor: pointer; }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      z-index: 250;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: all 0.25s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .sync-pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCHERMATA DI LOGIN -->
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <img src="./icon.png" alt="Logo" class="auth-icon" onerror="this.style.display='none'" />
+      <h1>Il Mio Guardaroba</h1>
+      <p>Accedi con la tua Gmail per sincronizzare vestiti, foto e outfit tra PC Windows e telefono Android.</p>
+
+      <button type="button" class="google-btn" id="googleLoginBtn" onclick="loginWithGoogle()">
+        <svg width="20" height="20" viewBox="0 0 48 48">
+          <path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/>
+          <path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/>
+          <path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/>
+          <path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/>
+        </svg>
+        Accedi con Google
+      </button>
+
+      <div id="configWarning" class="config-warning">
+        ⚠️ <strong>Configurazione Firebase mancante:</strong> ricordati di incollare il tuo blocco <code>firebaseConfig</code> dentro <code>index.html</code>!
+      </div>
+
+      <div class="auth-note">
+        🔒 I tuoi dati sono privati e salvati esclusivamente sul tuo spazio personale.
+      </div>
+    </div>
+  </div>
+
+  <!-- APP PRINCIPALE (VISIBILE DOPO IL LOGIN) -->
+  <div id="appShell" style="display: none;">
+    <header>
+      <div class="header-inner">
+        <div class="logo">
+          <span>🧥</span>
+          <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Guardaroba</span>
+          <span class="stats-badge" id="totalCountBadge">0 capi</span>
+        </div>
+        <div class="header-right">
+          <span class="sync-pill" id="syncBadge">☁️ Sync</span>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openModal()">+ Capo</button>
+          <button type="button" class="user-avatar-btn" onclick="switchToSettings()" title="Account & Backup">
+            <img id="headerAvatar" src="./icon.png" alt="Profilo" />
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- VIEW 1: GUARDAROBA -->
+      <section id="view-wardrobe" class="view active">
+        <div class="filter-pills" id="macroCategoryFilters"></div>
+
+        <div class="sub-filters">
+          <select id="filterExactCategory" onchange="renderWardrobe()">
+            <option value="all">Tutte le tipologie</option>
+          </select>
+
+          <select id="filterUsage" onchange="renderWardrobe()">
+            <option value="all">Tutti (Preferiti e non)</option>
+            <option value="fav">⭐ Solo più usati (Preferiti)</option>
+            <option value="nonfav">🔄 Solo meno usati</option>
+          </select>
+
+          <select id="filterStyle" onchange="renderWardrobe()">
+            <option value="all">Tutti gli stili</option>
+          </select>
+
+          <select id="filterSeason" onchange="renderWardrobe()">
+            <option value="all">Tutte le stagioni</option>
+          </select>
+
+          <select id="filterMaterial" onchange="renderWardrobe()">
+            <option value="all">Tutti i materiali</option>
+          </select>
+
+          <select id="filterColor" onchange="renderWardrobe()">
+            <option value="all">Tutti i colori</option>
+          </select>
+        </div>
+
+        <div id="wardrobeGrid" class="grid"></div>
+      </section>
+
+      <!-- VIEW 2: GENERATORE OUTFIT -->
+      <section id="view-generator" class="view">
+        <div class="panel">
+          <div class="gen-controls">
+            <div class="field">
+              <label>Livello di Stile</label>
+              <select id="genStyle">
+                <option value="all">Qualsiasi stile</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Stagione</label>
+              <select id="genSeason" onchange="autoToggleJacket()">
+                <option value="all">Tutte</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Selezione Capi</label>
+              <select id="genUsage">
+                <option value="mix">Mix generale (Tutti)</option>
+                <option value="most_used">⭐ Capi più usati (Preferiti)</option>
+                <option value="least_used">🔄 Capi meno usati</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Strato Esterno</label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="genIncludeJacket" checked />
+                Includi Giubbotto / Giacca
+              </label>
+            </div>
+
+            <button type="button" class="btn btn-accent" style="height: 42px;" onclick="generateOutfit()">
+              ✨ Genera Abbinamento
+            </button>
+          </div>
+        </div>
+
+        <div id="outfitResultArea">
+          <div class="empty-state">
+            <h3>Pronto a creare il tuo look?</h3>
+            <p>Scegli stile, stagione e se dare priorità ai capi più usati o meno usati, poi premi <strong>Genera Abbinamento</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: LOOK SALVATI -->
+      <section id="view-saved" class="view">
+        <div class="toolbar">
+          <h2>I tuoi Look Salvati</h2>
+        </div>
+        <div id="savedOutfitsList"></div>
+      </section>
+
+      <!-- VIEW 4: ACCOUNT & BACKUP -->
+      <section id="view-settings" class="view">
+        <div class="panel">
+          <div class="account-row">
+            <div class="account-info">
+              <img id="settingsAvatar" src="./icon.png" alt="Profilo" />
+              <div>
+                <strong id="settingsUserName">Utente Google</strong>
+                <div id="settingsUserEmail" style="font-size: 0.84rem; color: var(--muted);"></div>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-accent btn-sm" id="installPwaBtn" style="display:none;" onclick="triggerPwaInstall()">📲 Installa App</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="logoutGoogle()">Esci (Logout)</button>
+            </div>
+          </div>
+
+          <h2 style="margin-bottom: 10px; font-size: 1.05rem;">Backup e Trasferimento</h2>
+          <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 16px;">
+            I tuoi vestiti e look si sincronizzano automaticamente tra PC e telefono tramite il tuo account Google.
+            Puoi anche esportare o importare un file di backup manuale (ad esempio per caricare i capi creati nella versione locale).
+          </p>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button type="button" class="btn btn-primary" onclick="exportBackup()">⬇️ Esporta Backup (.json)</button>
+            <button type="button" class="btn btn-outline" onclick="document.getElementById('importFileInput').click()">⬆️ Importa Backup</button>
+            <input type="file" id="importFileInput" accept=".json" style="display:none" onchange="importBackup(event)" />
+            <button type="button" class="btn btn-danger" onclick="clearAllData()">🗑️ Svuota Cloud</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="nav-bar">
+      <button type="button" class="nav-btn active" id="nav-wardrobe" onclick="switchView('wardrobe', this)">
+        <span class="icon">👕</span>
+        <span>Armadio</span>
+      </button>
+      <button type="button" class="nav-btn" id="nav-generator" onclick="switchView('generator', this)">
+        <span class="icon">✨</span>
+        <span>Abbina</span>
+      </button>
+      <button type="button" class="nav-btn" id="nav-saved" onclick="switchView('saved', this)">
+        <span class="icon">❤️</span>
+        <span>Look Salvati</span>
+      </button>
+      <button type="button" class="nav-btn" id="nav-settings" onclick="switchView('settings', this)">
+        <span class="icon">⚙️</span>
+        <span>Account</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL AGGIUNGI / MODIFICA CAPO -->
+  <div class="modal-backdrop" id="itemModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Aggiungi nuovo capo</h2>
+        <button type="button" class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+
+      <form id="itemForm" onsubmit="saveItem(event)">
+        <input type="hidden" id="editItemId" />
+
+        <div class="upload-zone" onclick="document.getElementById('photoInput').click()">
+          <div style="font-size: 1.6rem; margin-bottom: 4px;">📷</div>
+          <strong>Clicca per aggiungere una o più foto</strong>
+          <div style="font-size: 0.78rem; color: var(--muted);">Da telefono puoi scattare al volo o scegliere dalla galleria</div>
+          <input type="file" id="photoInput" accept="image/*" multiple style="display:none" onchange="handleImagesUpload(event)" />
+        </div>
+
+        <div id="photoThumbsGrid" class="photo-thumbs-grid" style="display:none;"></div>
+
+        <div class="form-grid">
+          <div class="field full-width">
+            <label>Nome / Descrizione breve</label>
+            <input type="text" id="itemName" placeholder="es. Chino beige, Camicia di lino bianca..." required />
+          </div>
+
+          <div class="field">
+            <label>Tipologia Capo</label>
+            <select id="itemCategory" required></select>
+          </div>
+
+          <div class="field">
+            <label>Materiale</label>
+            <select id="itemMaterial" required></select>
+          </div>
+
+          <div class="field">
+            <label>Stile / Eleganza</label>
+            <select id="itemStyle" required></select>
+          </div>
+
+          <div class="field">
+            <label>Stagione</label>
+            <select id="itemSeason" required></select>
+          </div>
+
+          <div class="field full-width">
+            <label class="fav-modal-box">
+              <input type="checkbox" id="itemFavorite" />
+              <span>⭐ Segna tra i capi più usati (Preferito)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- SELEZIONE & CAMPIONAMENTO COLORE -->
+        <div class="color-box-panel">
+          <div class="field" style="margin-bottom: 8px;">
+            <label>Colore del capo</label>
+          </div>
+
+          <div class="color-selected-row">
+            <input type="color" id="itemColorHex" value="#1e3a8a" oninput="onManualColorPick(this.value)" title="Scegli sfumatura" />
+            <input type="text" id="itemColorName" placeholder="Nome colore (es. Verde salvia)" style="flex:1; min-width: 130px;" required />
+            <button type="button" class="btn btn-accent btn-sm" id="openSamplerBtn" onclick="openColorSampler(0)">
+              🎯 Campiona da foto
+            </button>
+          </div>
+
+          <div style="font-size: 0.75rem; color: var(--muted);">Oppure scegli rapidamente una tinta base:</div>
+          <div class="preset-swatches" id="presetSwatches"></div>
+        </div>
+
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+          <button type="button" class="btn btn-outline" onclick="closeModal()">Annulla</button>
+          <button type="submit" class="btn btn-primary" id="saveItemSubmitBtn">Salva nel Cloud</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL CAMPIONATORE COLORE -->
+  <div class="modal-backdrop top-layer" id="samplerModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>🎯 Campiona colore dalla foto</h2>
+        <button type="button" class="close-btn" onclick="closeSampler()">&times;</button>
+      </div>
+
+      <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 10px;">
+        Clicca o tocca un punto ben illuminato del vestito per catturarne il colore reale.
+      </p>
+
+      <div id="samplerPhotoTabs" class="sampler-photo-tabs"></div>
+
+      <div class="sampler-stage">
+        <canvas id="samplerCanvas"></canvas>
+      </div>
+
+      <div class="sampler-live-bar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div id="samplerPreviewSwatch" class="sampler-preview-swatch"></div>
+          <div>
+            <div id="samplerColorLabel" style="font-weight:700; font-size:0.95rem;">Tocca la foto...</div>
+            <div id="samplerHexLabel" style="font-size:0.78rem; color:var(--muted);"></div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="confirmSampledColor()">Usa questo colore</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL GALLERIA FOTO (LIGHTBOX) -->
+  <div class="modal-backdrop top-layer" id="lightboxModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="lbTitle">Foto del capo</h2>
+        <button type="button" class="close-btn" onclick="closeLightbox()">&times;</button>
+      </div>
+      <div class="lightbox-main">
+        <img id="lbMainImg" src="" alt="Foto capo" />
+        <button type="button" class="lb-arrow prev" id="lbPrevBtn" onclick="stepLightbox(-1)">&#10094;</button>
+        <button type="button" class="lb-arrow next" id="lbNextBtn" onclick="stepLightbox(1)">&#10095;</button>
+      </div>
+      <div id="lbThumbs" class="lb-thumbs"></div>
+    </div>
+  </div>
+
+  <!-- MODAL CONFERMA INTERNO -->
+  <div class="modal-backdrop dialog-layer" id="confirmModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 id="confirmTitle">Conferma</h2>
+        <button type="button" class="close-btn" onclick="resolveConfirm(false)">&times;</button>
+      </div>
+      <p id="confirmMessage" style="color: var(--muted); font-size: 0.94rem; margin-bottom: 20px;"></p>
+      <div style="display: flex; gap: 10px; justify-content: flex-end;">
+        <button type="button" class="btn btn-outline" onclick="resolveConfirm(false)">Annulla</button>
+        <button type="button" class="btn btn-danger-solid" id="confirmOkBtn" onclick="resolveConfirm(true)">Conferma</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SALVA LOOK -->
+  <div class="modal-backdrop dialog-layer" id="saveLookModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>❤️ Salva questo Look</h2>
+        <button type="button" class="close-btn" onclick="closeSaveLookModal()">&times;</button>
+      </div>
+      <form onsubmit="confirmSaveLook(event)">
+        <div class="field" style="margin-bottom: 18px;">
+          <label>Nome del look</label>
+          <input type="text" id="saveLookNameInput" placeholder="es. Cena fuori, Ufficio, Weekend..." required />
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+          <button type="button" class="btn btn-outline" onclick="closeSaveLookModal()">Annulla</button>
+          <button type="submit" class="btn btn-primary">Salva Look</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- FIREBASE SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+
+  <script>
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyBRfmdUxPj0MRH7ZXu8Efd0BJoHQByxYO4",
+  authDomain: "mio-guardaroba.firebaseapp.com",
+  projectId: "mio-guardaroba",
+  storageBucket: "mio-guardaroba.firebasestorage.app",
+  messagingSenderId: "285034105363",
+  appId: "1:285034105363:web:989d63a7700521186a8de6",
+  measurementId: "G-4QNHZ8BBEF"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);;
+    // =====================================================================
+
+    // --- REGISTRAZIONE SERVICE WORKER (PWA) ---
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch((err) => console.warn('SW:', err));
+    }
+
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('installPwaBtn');
+      if (btn) btn.style.display = 'inline-flex';
+    });
+
+    async function triggerPwaInstall() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById('installPwaBtn').style.display = 'none';
+    }
+
+    // --- CONFIGURAZIONE CATEGORIE, STILI, STAGIONI, MATERIALI ---
+    const MACRO_GROUPS = [
+      { id: 'all', label: 'Tutti' },
+      { id: 'fav', label: '⭐ Più usati' },
+      { id: 'bottoms', label: 'Pantaloni & Shorts' },
+      { id: 'shirts', label: 'Maglie & Camicie' },
+      { id: 'knitwear', label: 'Felpe & Maglioni' },
+      { id: 'outerwear', label: 'Giubbotti & Cappotti' }
+    ];
+
+    const CATEGORY_GROUPS = [
+      {
+        groupLabel: 'Parte Inferiore',
+        items: [
+          { id: 'jeans', label: 'Jeans', slot: 'bottom', macro: 'bottoms' },
+          { id: 'pantaloni', label: 'Pantaloni Chino / Casual', slot: 'bottom', macro: 'bottoms' },
+          { id: 'pantaloni_eleganti', label: 'Pantaloni Eleganti / Sartoriali', slot: 'bottom', macro: 'bottoms' },
+          { id: 'pantaloni_cargo', label: 'Pantaloni Cargo / Utility', slot: 'bottom', macro: 'bottoms' },
+          { id: 'joggers', label: 'Pantaloni Tuta / Joggers', slot: 'bottom', macro: 'bottoms' },
+          { id: 'pantaloncini', label: 'Pantaloncini / Bermuda', slot: 'bottom', macro: 'bottoms' }
+        ]
+      },
+      {
+        groupLabel: 'Maglie & Camicie',
+        items: [
+          { id: 'tshirt', label: 'T-shirt / Maglia maniche corte', slot: 'top', macro: 'shirts' },
+          { id: 'polo', label: 'Polo', slot: 'top', macro: 'shirts' },
+          { id: 'maglia_lunga', label: 'Maglia maniche lunghe', slot: 'top', macro: 'shirts' },
+          { id: 'camicie', label: 'Camicia Casual (Lino, Flanella, Denim...)', slot: 'top', macro: 'shirts' },
+          { id: 'camicie_eleganti', label: 'Camicia Elegante / Classica', slot: 'top', macro: 'shirts' }
+        ]
+      },
+      {
+        groupLabel: 'Felpe & Maglieria',
+        items: [
+          { id: 'felpe', label: 'Felpa Girocollo / Hoodie', slot: 'top', macro: 'knitwear' },
+          { id: 'maglioni', label: 'Maglione / Pullover', slot: 'top', macro: 'knitwear' },
+          { id: 'cardigan', label: 'Cardigan / Maglia con zip', slot: 'top', macro: 'knitwear' },
+          { id: 'dolcevita', label: 'Dolcevita', slot: 'top', macro: 'knitwear' }
+        ]
+      },
+      {
+        groupLabel: 'Giubbotti & Capispalla',
+        items: [
+          { id: 'giubbotti', label: 'Giubbotto / Bomber / Leggero', slot: 'outer', macro: 'outerwear' },
+          { id: 'giubbotti_invernali', label: 'Piumino pesante / Parka', slot: 'outer', macro: 'outerwear' },
+          { id: 'cappotti', label: 'Cappotto / Trench', slot: 'outer', macro: 'outerwear' },
+          { id: 'blazer', label: 'Giacca / Blazer', slot: 'outer', macro: 'outerwear' },
+          { id: 'giacca_pelle', label: 'Giacca in pelle / Denim jacket', slot: 'outer', macro: 'outerwear' },
+          { id: 'gilet', label: 'Gilet / Smanicato', slot: 'outer', macro: 'outerwear' },
+          { id: 'kway', label: 'Impermeabile / Antivento', slot: 'outer', macro: 'outerwear' }
+        ]
+      }
+    ];
+
+    const ALL_CATEGORIES = CATEGORY_GROUPS.flatMap(g => g.items);
+
+    const STYLES = [
+      { id: 1, label: '1 - Sportivo / Relax', short: 'Sportivo' },
+      { id: 2, label: '2 - Casual / Quotidiano', short: 'Casual' },
+      { id: 3, label: '3 - Casual Curato', short: 'Casual Curato' },
+      { id: 4, label: '4 - Smart Casual / Ufficio', short: 'Smart Casual' },
+      { id: 5, label: '5 - Elegante / Sera', short: 'Elegante' },
+      { id: 6, label: '6 - Formale / Cerimonia', short: 'Formale' }
+    ];
+
+    const SEASONS = [
+      { id: 'tutte', label: "4 Stagioni (Tutto l'anno)" },
+      { id: 'primavera', label: 'Primavera' },
+      { id: 'estivo', label: 'Estate (Caldo)' },
+      { id: 'autunno', label: 'Autunno' },
+      { id: 'invernale', label: 'Inverno (Freddo)' },
+      { id: 'mezza', label: 'Mezza stagione (Prim./Aut.)' },
+      { id: 'primavera_estate', label: 'Primavera / Estate' },
+      { id: 'autunno_inverno', label: 'Autunno / Inverno' }
+    ];
+
+    const MATERIALS = [
+      { id: 'non_spec', label: 'Non specificato' },
+      { id: 'cotone', label: 'Cotone' },
+      { id: 'denim', label: 'Denim / Jeans' },
+      { id: 'lino', label: 'Lino' },
+      { id: 'lana', label: 'Lana / Merino' },
+      { id: 'cashmere', label: 'Cashmere' },
+      { id: 'felpa_cotone', label: 'Cotone felpato' },
+      { id: 'flanella', label: 'Flanella' },
+      { id: 'velluto', label: 'Velluto / Coste' },
+      { id: 'seta', label: 'Seta / Raso' },
+      { id: 'viscosa', label: 'Viscosa / Modal / Tencel' },
+      { id: 'sintetico', label: 'Poliestere / Nylon / Tecnico' },
+      { id: 'pile', label: 'Pile / Fleece' },
+      { id: 'pelle', label: 'Pelle / Ecopelle' },
+      { id: 'scamosciato', label: 'Scamosciato / Suede' },
+      { id: 'misto', label: 'Misto / Altro' }
+    ];
+
+    const PRESET_COLORS = [
+      { id: 'nero', label: 'Nero', hex: '#18181b' },
+      { id: 'antracite', label: 'Antracite', hex: '#4b5563' },
+      { id: 'grigio', label: 'Grigio chiaro', hex: '#d1d5db' },
+      { id: 'bianco', label: 'Bianco', hex: '#ffffff' },
+      { id: 'panna', label: 'Panna / Ecrù', hex: '#f5f0e6' },
+      { id: 'beige', label: 'Beige / Cammello', hex: '#d6c7b2' },
+      { id: 'tortora', label: 'Tortora', hex: '#9f9488' },
+      { id: 'marrone', label: 'Marrone', hex: '#6b4226' },
+      { id: 'navy', label: 'Blu Navy', hex: '#1e3a8a' },
+      { id: 'denim', label: 'Blu Denim', hex: '#3b82f6' },
+      { id: 'azzurro', label: 'Azzurro', hex: '#7dd3fc' },
+      { id: 'ottanio', label: 'Ottanio', hex: '#0f766e' },
+      { id: 'salvia', label: 'Verde Salvia', hex: '#84a98c' },
+      { id: 'oliva', label: 'Verde Oliva', hex: '#4d5d2b' },
+      { id: 'bordeaux', label: 'Bordeaux', hex: '#881337' },
+      { id: 'rosso', label: 'Rosso', hex: '#dc2626' },
+      { id: 'terracotta', label: 'Terracotta', hex: '#c2410c' },
+      { id: 'senape', label: 'Senape / Ocra', hex: '#ca8a04' },
+      { id: 'rosa', label: 'Rosa', hex: '#f472b6' },
+      { id: 'viola', label: 'Viola / Lilla', hex: '#7e22ce' }
+    ];
+
+    const COLOR_GROUPS = [
+      { id: 'nero', label: 'Nero' },
+      { id: 'bianco', label: 'Bianco / Panna' },
+      { id: 'grigio', label: 'Grigio / Antracite' },
+      { id: 'beige', label: 'Beige / Tortora' },
+      { id: 'marrone', label: 'Marrone' },
+      { id: 'blu', label: 'Blu / Azzurro / Denim' },
+      { id: 'verde', label: 'Verde / Salvia / Oliva' },
+      { id: 'rosso', label: 'Rosso / Bordeaux' },
+      { id: 'giallo', label: 'Giallo / Arancione / Senape' },
+      { id: 'rosa', label: 'Rosa / Viola' }
+    ];
+
+    // --- STATO GLOBALE ---
+    let auth = null;
+    let fs = null;
+    let currentUser = null;
+    let unsubClothes = null;
+    let unsubOutfits = null;
+
+    let wardrobe = [];
+    let savedOutfits = [];
+    let activeMacroFilter = 'all';
+    let currentImages = [];
+
+    let currentOutfit = { top: null, bottom: null, outer: null };
+    let locks = { top: false, bottom: false, outer: false };
+    let lastRerolledSlots = [];
+
+    let samplerState = { hex: '#1e3a8a', name: 'Blu Navy', photoIdx: 0 };
+    let lightboxState = { images: [], index: 0 };
+    let _confirmResolver = null;
+
+    // --- FIREBASE AUTH & FIRESTORE ---
+    function isFirebaseConfigured() {
+      return firebaseConfig && firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('INCOLLA_QUI');
+    }
+
+    function setSyncStatus(isSyncing, label = '☁️ Sync') {
+      const badge = document.getElementById('syncBadge');
+      if (!badge) return;
+      badge.textContent = isSyncing ? '⏳ Salvo...' : label;
+      badge.className = isSyncing ? 'sync-pill syncing' : 'sync-pill';
+    }
+
+    function clothesCol() {
+      return fs.collection('users').doc(currentUser.uid).collection('clothes');
+    }
+
+    function outfitsCol() {
+      return fs.collection('users').doc(currentUser.uid).collection('outfits');
+    }
+
+    function initFirebaseApp() {
+      if (!isFirebaseConfigured()) {
+        document.getElementById('configWarning').style.display = 'block';
+        document.getElementById('googleLoginBtn').disabled = true;
+        document.getElementById('googleLoginBtn').style.opacity = '0.5';
+        return;
+      }
+
+      firebase.initializeApp(firebaseConfig);
+      auth = firebase.auth();
+      fs = firebase.firestore();
+
+      // Abilita cache offline su telefono e PC
+      fs.enablePersistence({ synchronizeTabs: true }).catch(() => {});
+
+      auth.onAuthStateChanged((user) => {
+        if (user) {
+          currentUser = user;
+          showAppForUser(user);
+          startCloudListeners();
+        } else {
+          currentUser = null;
+          stopCloudListeners();
+          wardrobe = [];
+          savedOutfits = [];
+          document.getElementById('appShell').style.display = 'none';
+          document.getElementById('authScreen').style.display = 'flex';
+        }
+      });
+    }
+
+    function showAppForUser(user) {
+      document.getElementById('authScreen').style.display = 'none';
+      document.getElementById('appShell').style.display = 'block';
+
+      const avatarUrl = user.photoURL || './icon.png';
+      document.getElementById('headerAvatar').src = avatarUrl;
+      document.getElementById('settingsAvatar').src = avatarUrl;
+      document.getElementById('settingsUserName').textContent = user.displayName || 'Utente Google';
+      document.getElementById('settingsUserEmail').textContent = user.email || '';
+    }
+
+    async function loginWithGoogle() {
+      if (!auth) return;
+      const provider = new firebase.auth.GoogleAuthProvider();
+      try {
+        await auth.signInWithPopup(provider);
+      } catch (err) {
+        console.error(err);
+        if (err.code === 'auth/unauthorized-domain') {
+          showToast('Dominio non autorizzato su Firebase! Aggiungilo in Authentication -> Settings.');
+        } else if (err.code === 'auth/popup-blocked') {
+          showToast('Popup bloccato dal browser: consenti i popup e riprova.');
+        } else if (err.code !== 'auth/popup-closed-by-user') {
+          showToast('Errore durante l\'accesso con Google.');
+        }
+      }
+    }
+
+    async function logoutGoogle() {
+      const ok = await showConfirmModal('Esci dall\'account', 'Vuoi disconnetterti da questo dispositivo? I tuoi capi restano al sicuro sul Cloud.', 'Esci', false);
+      if (!ok) return;
+      await auth.signOut();
+    }
+
+    function startCloudListeners() {
+      stopCloudListeners();
+      setSyncStatus(true);
+
+      unsubClothes = clothesCol().onSnapshot((snap) => {
+        wardrobe = snap.docs.map(doc => normalizeItem(doc.data()));
+        wardrobe.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        updateBadge();
+        renderWardrobe();
+        setSyncStatus(false);
+      }, (err) => {
+        console.error(err);
+        if (err.code === 'permission-denied') {
+          showToast('Permesso negato: controlla le Regole di Firestore su Firebase.');
+        }
+      });
+
+      unsubOutfits = outfitsCol().onSnapshot((snap) => {
+        savedOutfits = snap.docs.map(doc => doc.data());
+        savedOutfits.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        renderSavedOutfits();
+      });
+    }
+
+    function stopCloudListeners() {
+      if (unsubClothes) { unsubClothes(); unsubClothes = null; }
+      if (unsubOutfits) { unsubOutfits(); unsubOutfits = null; }
+    }
+
+    // --- DIALOGHI INTERNI ---
+    function showConfirmModal(title, message, okText = 'Elimina', isDanger = true) {
+      return new Promise((resolve) => {
+        _confirmResolver = resolve;
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = message;
+        const okBtn = document.getElementById('confirmOkBtn');
+        okBtn.textContent = okText;
+        okBtn.className = isDanger ? 'btn btn-danger-solid' : 'btn btn-primary';
+        document.getElementById('confirmModal').classList.add('open');
+      });
+    }
+
+    function resolveConfirm(result) {
+      document.getElementById('confirmModal').classList.remove('open');
+      if (_confirmResolver) {
+        const res = _confirmResolver;
+        _confirmResolver = null;
+        res(result);
+      }
+    }
+
+    // --- NORMALIZZAZIONE / RETROCOMPATIBILITA ---
+    function normalizeItem(raw) {
+      const item = { ...raw };
+      if (!item.schemaV3) {
+        const legacyStyleMap = { 1: 1, 2: 2, 3: 4, 4: 5 };
+        item.style = legacyStyleMap[item.style] || Number(item.style) || 2;
+      }
+      if (typeof item.isFavorite !== 'boolean') item.isFavorite = false;
+      if (!item.material) item.material = 'non_spec';
+      return item;
+    }
+
+    function getCategoryInfo(catId) {
+      return ALL_CATEGORIES.find(c => c.id === catId) || { id: catId, label: catId, slot: 'top', macro: 'shirts' };
+    }
+
+    function getStyleInfo(styleId) {
+      return STYLES.find(s => s.id === Number(styleId)) || STYLES[1];
+    }
+
+    function getSeasonLabel(seasonId) {
+      return (SEASONS.find(s => s.id === seasonId) || { label: seasonId }).label;
+    }
+
+    function getMaterialLabel(matId) {
+      return (MATERIALS.find(m => m.id === matId) || { label: '' }).label;
+    }
+
+    // --- MOTORE MATEMATICO COLORI (HEX -> RGB -> HSL) ---
+    function hexToRgb(hex) {
+      if (!hex || typeof hex !== 'string') return { r: 128, g: 128, b: 128 };
+      let clean = hex.replace('#', '').trim();
+      if (clean.length === 3) clean = clean.split('').map(c => c + c).join('');
+      const num = parseInt(clean, 16);
+      if (isNaN(num)) return { r: 128, g: 128, b: 128 };
+      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+    }
+
+    function rgbToHex(r, g, b) {
+      return '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+    }
+
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+          case g: h = (b - r) / d + 2; break;
+          case b: h = (r - g) / d + 4; break;
+        }
+        h /= 6;
+      }
+      return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
+    }
+
+    function analyzeColor(hex) {
+      const { r, g, b } = hexToRgb(hex);
+      const { h, s, l } = rgbToHsl(r, g, b);
+
+      let label = 'Colore personalizzato';
+      let group = 'grigio';
+      let neutral = false;
+
+      if (l <= 14) {
+        label = 'Nero'; group = 'nero'; neutral = true;
+      } else if (l >= 91 && s <= 25) {
+        label = 'Bianco'; group = 'bianco'; neutral = true;
+      } else if (s <= 13) {
+        label = l < 38 ? 'Grigio scuro' : (l > 70 ? 'Grigio chiaro' : 'Grigio');
+        group = 'grigio'; neutral = true;
+      } else if (h >= 20 && h <= 52 && s <= 46 && l >= 48) {
+        label = l > 82 ? 'Panna / Ecrù' : (s < 24 ? 'Tortora' : 'Beige / Cammello');
+        group = l > 82 ? 'bianco' : 'beige'; neutral = true;
+      } else if (h >= 12 && h <= 42 && l < 48) {
+        label = l < 25 ? 'Marrone scuro' : 'Marrone';
+        group = 'marrone'; neutral = false;
+      } else if (h >= 200 && h <= 250) {
+        group = 'blu';
+        if (l <= 30) { label = 'Blu Navy'; neutral = true; }
+        else if (s <= 48 && l <= 60) { label = 'Blu Denim'; neutral = true; }
+        else if (l >= 65) { label = 'Azzurro'; }
+        else { label = 'Blu'; }
+      } else if (h >= 165 && h < 200) {
+        group = h > 182 ? 'blu' : 'verde';
+        label = l < 40 ? 'Ottanio' : 'Verde acqua';
+      } else if (h >= 75 && h < 165) {
+        group = 'verde';
+        if (s <= 32) label = 'Verde Salvia';
+        else if (h < 105 && l < 45) label = 'Verde Oliva';
+        else label = l < 35 ? 'Verde bosco' : 'Verde';
+      } else if (h >= 42 && h < 75) {
+        group = 'giallo';
+        label = l < 50 ? 'Senape / Ocra' : 'Giallo';
+      } else if (h >= 12 && h < 42 && l >= 48) {
+        group = 'giallo';
+        label = s > 60 ? 'Arancione' : 'Terracotta';
+      } else if (h >= 335 || h < 12) {
+        if (l < 38) { label = 'Bordeaux'; group = 'rosso'; }
+        else if (l >= 65 && s <= 75) { label = 'Rosa'; group = 'rosa'; }
+        else { label = 'Rosso'; group = 'rosso'; }
+      } else if (h >= 250 && h < 335) {
+        group = 'rosa';
+        label = h > 295 ? 'Rosa / Fucsia' : (l > 65 ? 'Lilla' : 'Viola');
+      }
+
+      return { h, s, l, label, group, neutral };
+    }
+
+    function getItemColorData(item) {
+      if (item.colorHex) {
+        const info = analyzeColor(item.colorHex);
+        return { hex: item.colorHex, name: item.colorName || info.label, ...info };
+      }
+      const legacy = PRESET_COLORS.find(c => c.id === item.color) || { hex: '#9ca3af', label: item.color || 'Grigio' };
+      const info = analyzeColor(legacy.hex);
+      return { hex: legacy.hex, name: legacy.label, ...info };
+    }
+
+    function getItemImages(item) {
+      if (Array.isArray(item.images) && item.images.length > 0) return item.images;
+      if (item.image) return [item.image];
+      return [];
+    }
+
+    // --- POPOLAMENTO MENU A TENDINA ---
+    function populateSelects() {
+      const itemCatSel = document.getElementById('itemCategory');
+      const filterCatSel = document.getElementById('filterExactCategory');
+      CATEGORY_GROUPS.forEach(group => {
+        const og1 = document.createElement('optgroup');
+        og1.label = group.groupLabel;
+        const og2 = document.createElement('optgroup');
+        og2.label = group.groupLabel;
+        group.items.forEach(cat => {
+          og1.appendChild(new Option(cat.label, cat.id));
+          og2.appendChild(new Option(cat.label, cat.id));
+        });
+        itemCatSel.appendChild(og1);
+        filterCatSel.appendChild(og2);
+      });
+
+      const itemStyleSel = document.getElementById('itemStyle');
+      const filterStyleSel = document.getElementById('filterStyle');
+      const genStyleSel = document.getElementById('genStyle');
+      STYLES.forEach(s => {
+        itemStyleSel.add(new Option(s.label, s.id));
+        filterStyleSel.add(new Option(s.label, s.id));
+        genStyleSel.add(new Option(s.label, s.id));
+      });
+      itemStyleSel.value = '2';
+
+      const itemSeasonSel = document.getElementById('itemSeason');
+      const filterSeasonSel = document.getElementById('filterSeason');
+      const genSeasonSel = document.getElementById('genSeason');
+      SEASONS.forEach(s => {
+        itemSeasonSel.add(new Option(s.label, s.id));
+        filterSeasonSel.add(new Option(s.label, s.id));
+        if (s.id !== 'tutte') genSeasonSel.add(new Option(s.label, s.id));
+      });
+      genSeasonSel.value = 'mezza';
+
+      const itemMatSel = document.getElementById('itemMaterial');
+      const filterMatSel = document.getElementById('filterMaterial');
+      MATERIALS.forEach(m => {
+        itemMatSel.add(new Option(m.label, m.id));
+        if (m.id !== 'non_spec') filterMatSel.add(new Option(m.label, m.id));
+      });
+
+      const filterColSel = document.getElementById('filterColor');
+      COLOR_GROUPS.forEach(g => filterColSel.add(new Option(g.label, g.id)));
+    }
+
+    function bootstrap() {
+      populateSelects();
+      renderPresetSwatches();
+      renderMacroPills();
+      initFirebaseApp();
+    }
+
+    function updateBadge() {
+      const favCount = wardrobe.filter(i => i.isFavorite).length;
+      document.getElementById('totalCountBadge').textContent =
+        `${wardrobe.length} ${wardrobe.length === 1 ? 'capo' : 'capi'}` +
+        (favCount > 0 ? ` · ${favCount} ⭐` : '');
+    }
+
+    function renderPresetSwatches() {
+      const box = document.getElementById('presetSwatches');
+      box.innerHTML = PRESET_COLORS.map(c => `
+        <button type="button" class="swatch-btn" title="${c.label}"
+          style="background:${c.hex}"
+          onclick="selectPresetColor('${c.hex}', '${c.label}')"></button>
+      `).join('');
+    }
+
+    function selectPresetColor(hex, label) {
+      document.getElementById('itemColorHex').value = hex;
+      document.getElementById('itemColorName').value = label;
+    }
+
+    function onManualColorPick(hex) {
+      document.getElementById('itemColorName').value = analyzeColor(hex).label;
+    }
+
+    function renderMacroPills() {
+      const container = document.getElementById('macroCategoryFilters');
+      container.innerHTML = MACRO_GROUPS.map(mg => `
+        <button type="button" class="pill ${mg.id === activeMacroFilter ? 'active' : ''}"
+          onclick="setMacroFilter('${mg.id}')">${mg.label}</button>
+      `).join('');
+    }
+
+    function setMacroFilter(macroId) {
+      activeMacroFilter = macroId;
+      document.getElementById('filterExactCategory').value = 'all';
+      renderMacroPills();
+      renderWardrobe();
+    }
+
+    function switchView(viewId, btnEl) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(`view-${viewId}`).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+    }
+
+    function switchToSettings() {
+      switchView('settings', document.getElementById('nav-settings'));
+    }
+
+    // --- TOGGLE RAPIDO PREFERITO ---
+    async function toggleFavorite(itemId, event) {
+      event.stopPropagation();
+      if (!currentUser) return;
+      const item = wardrobe.find(w => String(w.id) === String(itemId));
+      if (!item) return;
+
+      const updated = { ...item, isFavorite: !item.isFavorite, schemaV3: true };
+      setSyncStatus(true);
+      await clothesCol().doc(String(updated.id)).set(updated);
+      setSyncStatus(false);
+      showToast(updated.isFavorite ? 'Segnato tra i più usati ⭐' : 'Rimosso dai più usati');
+    }
+
+    // --- RENDER GUARDAROBA ---
+    function renderWardrobe() {
+      const grid = document.getElementById('wardrobeGrid');
+      const exactCatFilter = document.getElementById('filterExactCategory').value;
+      const usageFilter = document.getElementById('filterUsage').value;
+      const styleFilter = document.getElementById('filterStyle').value;
+      const seasonFilter = document.getElementById('filterSeason').value;
+      const matFilter = document.getElementById('filterMaterial').value;
+      const colorFilter = document.getElementById('filterColor').value;
+
+      const filtered = wardrobe.filter(item => {
+        const catInfo = getCategoryInfo(item.category);
+        if (activeMacroFilter === 'fav' && !item.isFavorite) return false;
+        else if (activeMacroFilter !== 'all' && activeMacroFilter !== 'fav' && catInfo.macro !== activeMacroFilter) return false;
+
+        if (exactCatFilter !== 'all' && item.category !== exactCatFilter) return false;
+        if (usageFilter === 'fav' && !item.isFavorite) return false;
+        if (usageFilter === 'nonfav' && item.isFavorite) return false;
+        if (styleFilter !== 'all' && String(item.style) !== styleFilter) return false;
+        if (seasonFilter !== 'all' && item.season !== seasonFilter) return false;
+        if (matFilter !== 'all' && item.material !== matFilter) return false;
+        if (colorFilter !== 'all' && getItemColorData(item).group !== colorFilter) return false;
+        return true;
+      });
+
+      if (wardrobe.length === 0) {
+        grid.style.display = 'block';
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h3>Il tuo armadio Cloud è vuoto</h3>
+            <p>Aggiungi i tuoi capi oppure importa il file di backup nella scheda <strong>Account</strong>!</p>
+            <button type="button" class="btn btn-primary" onclick="openModal()">+ Aggiungi il primo capo</button>
+          </div>`;
+        return;
+      }
+
+      if (filtered.length === 0) {
+        grid.style.display = 'block';
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h3>Nessun capo trovato</h3>
+            <p>Prova a cambiare i filtri selezionati.</p>
+          </div>`;
+        return;
+      }
+
+      grid.style.display = 'grid';
+      grid.innerHTML = filtered.map(item => {
+        const catObj = getCategoryInfo(item.category);
+        const colData = getItemColorData(item);
+        const styleObj = getStyleInfo(item.style);
+        const matLabel = item.material && item.material !== 'non_spec' ? getMaterialLabel(item.material) : '';
+        const imgs = getItemImages(item);
+        const cover = imgs[0] || '';
+
+        return `
+          <div class="item-card">
+            <div class="item-img-box" onclick="openLightbox('${item.id}')" title="Clicca per vedere tutte le foto">
+              <img src="${cover}" alt="${escapeHtml(item.name)}" loading="lazy" />
+              <button type="button" class="fav-toggle-btn ${item.isFavorite ? 'active' : ''}"
+                onclick="toggleFavorite('${item.id}', event)"
+                title="${item.isFavorite ? 'Tra i più usati (clicca per togliere)' : 'Segna tra i più usati'}">
+                ${item.isFavorite ? '⭐' : '☆'}
+              </button>
+              ${imgs.length > 1 ? `<span class="photo-count-badge">📷 ${imgs.length}</span>` : ''}
+            </div>
+            <div class="item-body">
+              <div class="item-title" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>
+              <div class="tags">
+                ${item.isFavorite ? `<span class="tag fav-tag">⭐ Più usato</span>` : ''}
+                <span class="tag">${catObj.label}</span>
+                <span class="tag"><span class="color-dot" style="background:${colData.hex}"></span> ${escapeHtml(colData.name)}</span>
+                <span class="tag">${styleObj.short}</span>
+                <span class="tag">${getSeasonLabel(item.season)}</span>
+                ${matLabel ? `<span class="tag">${matLabel}</span>` : ''}
+              </div>
+              <div class="item-actions">
+                <button type="button" class="btn btn-outline btn-sm" onclick="openModal('${item.id}')">Modifica</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteItem('${item.id}')">Elimina</button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // --- COMPRESSIONE FOTO OTTIMIZZATA PER CLOUD ---
+    function compressImageDataUrl(src, maxDim = 680, quality = 0.72) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = src;
+      });
+    }
+
+    function handleImagesUpload(event) {
+      const files = Array.from(event.target.files);
+      if (files.length === 0) return;
+
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+          const compressed = await compressImageDataUrl(e.target.result, 680, 0.72);
+          currentImages.push(compressed);
+          renderFormThumbs();
+        };
+        reader.readAsDataURL(file);
+      });
+      event.target.value = '';
+    }
+
+    function renderFormThumbs() {
+      const grid = document.getElementById('photoThumbsGrid');
+      const samplerBtn = document.getElementById('openSamplerBtn');
+
+      if (currentImages.length === 0) {
+        grid.style.display = 'none';
+        grid.innerHTML = '';
+        samplerBtn.disabled = true;
+        samplerBtn.style.opacity = '0.5';
+        return;
+      }
+
+      samplerBtn.disabled = false;
+      samplerBtn.style.opacity = '1';
+      grid.style.display = 'grid';
+      grid.innerHTML = currentImages.map((src, idx) => `
+        <div class="thumb-tile ${idx === 0 ? 'is-cover' : ''}">
+          ${idx === 0 ? '<span class="cover-pill">Principale</span>' : ''}
+          <img src="${src}" alt="Foto ${idx + 1}" />
+          <div class="thumb-actions">
+            ${idx !== 0 ? `<button type="button" class="thumb-btn" title="Imposta come principale" onclick="setCoverPhoto(${idx})">⭐</button>` : ''}
+            <button type="button" class="thumb-btn" title="Campiona colore da questa foto" onclick="openColorSampler(${idx})">🎯</button>
+            <button type="button" class="thumb-btn" title="Rimuovi foto" onclick="removeFormPhoto(${idx})">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setCoverPhoto(idx) {
+      const [chosen] = currentImages.splice(idx, 1);
+      currentImages.unshift(chosen);
+      renderFormThumbs();
+    }
+
+    function removeFormPhoto(idx) {
+      currentImages.splice(idx, 1);
+      renderFormThumbs();
+    }
+
+    // --- CAMPIONATORE COLORE (CONTAGOCCE SU CANVAS) ---
+    function openColorSampler(photoIdx = 0) {
+      if (currentImages.length === 0) {
+        showToast('Carica almeno una foto prima di campionare il colore!');
+        return;
+      }
+      samplerState.photoIdx = Math.min(photoIdx, currentImages.length - 1);
+      const currentHex = document.getElementById('itemColorHex').value;
+      const currentName = document.getElementById('itemColorName').value || analyzeColor(currentHex).label;
+      updateSamplerDisplay(currentHex, currentName);
+
+      renderSamplerTabs();
+      drawSamplerCanvas();
+      document.getElementById('samplerModal').classList.add('open');
+    }
+
+    function renderSamplerTabs() {
+      const tabs = document.getElementById('samplerPhotoTabs');
+      if (currentImages.length <= 1) { tabs.innerHTML = ''; return; }
+      tabs.innerHTML = currentImages.map((src, i) => `
+        <img src="${src}" class="${i === samplerState.photoIdx ? 'active' : ''}"
+          onclick="switchSamplerPhoto(${i})" alt="Foto ${i+1}" />
+      `).join('');
+    }
+
+    function switchSamplerPhoto(idx) {
+      samplerState.photoIdx = idx;
+      renderSamplerTabs();
+      drawSamplerCanvas();
+    }
+
+    function drawSamplerCanvas() {
+      const canvas = document.getElementById('samplerCanvas');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      const img = new Image();
+      img.onload = () => {
+        canvas.width = img.width;
+        canvas.height = img.height;
+        ctx.drawImage(img, 0, 0);
+      };
+      img.src = currentImages[samplerState.photoIdx];
+    }
+
+    function sampleCanvasAt(clientX, clientY) {
+      const canvas = document.getElementById('samplerCanvas');
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const x = Math.floor((clientX - rect.left) * (canvas.width / rect.width));
+      const y = Math.floor((clientY - rect.top) * (canvas.height / rect.height));
+      if (x < 0 || y < 0 || x >= canvas.width || y >= canvas.height) return;
+
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      const radius = 2;
+      const x0 = Math.max(0, x - radius);
+      const y0 = Math.max(0, y - radius);
+      const w = Math.min(canvas.width - x0, radius * 2 + 1);
+      const h = Math.min(canvas.height - y0, radius * 2 + 1);
+
+      const data = ctx.getImageData(x0, y0, w, h).data;
+      let rSum = 0, gSum = 0, bSum = 0, count = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        rSum += data[i];
+        gSum += data[i + 1];
+        bSum += data[i + 2];
+        count++;
+      }
+
+      const hex = rgbToHex(rSum / count, gSum / count, bSum / count);
+      const info = analyzeColor(hex);
+      updateSamplerDisplay(hex, info.label);
+    }
+
+    function updateSamplerDisplay(hex, name) {
+      samplerState.hex = hex;
+      samplerState.name = name;
+      document.getElementById('samplerPreviewSwatch').style.background = hex;
+      document.getElementById('samplerColorLabel').textContent = name;
+      document.getElementById('samplerHexLabel').textContent = hex.toUpperCase();
+    }
+
+    function confirmSampledColor() {
+      document.getElementById('itemColorHex').value = samplerState.hex;
+      document.getElementById('itemColorName').value = samplerState.name;
+      closeSampler();
+      showToast(`Colore "${samplerState.name}" selezionato!`);
+    }
+
+    function closeSampler() {
+      document.getElementById('samplerModal').classList.remove('open');
+    }
+
+    const samplerCanvasEl = document.getElementById('samplerCanvas');
+    samplerCanvasEl.addEventListener('click', (e) => sampleCanvasAt(e.clientX, e.clientY));
+    samplerCanvasEl.addEventListener('touchstart', (e) => {
+      if (e.touches.length > 0) sampleCanvasAt(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
+    // --- GALLERIA FOTO (LIGHTBOX) ---
+    function openLightbox(itemId) {
+      const item = wardrobe.find(w => String(w.id) === String(itemId));
+      if (!item) return;
+      const imgs = getItemImages(item);
+      if (imgs.length === 0) return;
+
+      lightboxState = { images: imgs, index: 0 };
+      document.getElementById('lbTitle').textContent = item.name;
+      renderLightbox();
+      document.getElementById('lightboxModal').classList.add('open');
+    }
+
+    function renderLightbox() {
+      const { images, index } = lightboxState;
+      document.getElementById('lbMainImg').src = images[index];
+      document.getElementById('lbPrevBtn').style.display = images.length > 1 ? 'block' : 'none';
+      document.getElementById('lbNextBtn').style.display = images.length > 1 ? 'block' : 'none';
+
+      document.getElementById('lbThumbs').innerHTML = images.length > 1
+        ? images.map((src, i) => `
+            <img src="${src}" class="${i === index ? 'active' : ''}" onclick="setLightboxIndex(${i})" />
+          `).join('')
+        : '';
+    }
+
+    function stepLightbox(delta) {
+      const len = lightboxState.images.length;
+      lightboxState.index = (lightboxState.index + delta + len) % len;
+      renderLightbox();
+    }
+
+    function setLightboxIndex(i) {
+      lightboxState.index = i;
+      renderLightbox();
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.remove('open');
+    }
+
+    // --- MODAL AGGIUNGI / MODIFICA ---
+    function openModal(itemId = null) {
+      const form = document.getElementById('itemForm');
+      form.reset();
+      document.getElementById('editItemId').value = '';
+      currentImages = [];
+
+      if (itemId) {
+        const item = wardrobe.find(i => String(i.id) === String(itemId));
+        if (!item) return;
+        const colData = getItemColorData(item);
+        document.getElementById('modalTitle').textContent = 'Modifica capo';
+        document.getElementById('editItemId').value = item.id;
+        document.getElementById('itemName').value = item.name;
+        document.getElementById('itemCategory').value = item.category;
+        document.getElementById('itemMaterial').value = item.material || 'non_spec';
+        document.getElementById('itemStyle').value = String(item.style);
+        document.getElementById('itemSeason').value = item.season;
+        document.getElementById('itemFavorite').checked = Boolean(item.isFavorite);
+        document.getElementById('itemColorHex').value = colData.hex;
+        document.getElementById('itemColorName').value = colData.name;
+        currentImages = [...getItemImages(item)];
+      } else {
+        document.getElementById('modalTitle').textContent = 'Aggiungi nuovo capo';
+        document.getElementById('itemCategory').value = 'tshirt';
+        document.getElementById('itemMaterial').value = 'cotone';
+        document.getElementById('itemStyle').value = '2';
+        document.getElementById('itemSeason').value = 'tutte';
+        document.getElementById('itemFavorite').checked = false;
+        document.getElementById('itemColorHex').value = '#1e3a8a';
+        document.getElementById('itemColorName').value = 'Blu Navy';
+      }
+
+      renderFormThumbs();
+      document.getElementById('itemModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('itemModal').classList.remove('open');
+    }
+
+    async function saveItem(event) {
+      event.preventDefault();
+      if (!currentUser) return;
+      if (currentImages.length === 0) {
+        showToast('Carica almeno una foto del capo!');
+        return;
+      }
+
+      const editId = document.getElementById('editItemId').value;
+      const existing = editId ? wardrobe.find(i => String(i.id) === String(editId)) : null;
+
+      let item = {
+        id: existing ? existing.id : 'item_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name: document.getElementById('itemName').value.trim(),
+        category: document.getElementById('itemCategory').value,
+        material: document.getElementById('itemMaterial').value,
+        colorHex: document.getElementById('itemColorHex').value,
+        colorName: document.getElementById('itemColorName').value.trim(),
+        style: Number(document.getElementById('itemStyle').value),
+        season: document.getElementById('itemSeason').value,
+        isFavorite: document.getElementById('itemFavorite').checked,
+        images: [...currentImages],
+        schemaV3: true,
+        createdAt: existing ? existing.createdAt : Date.now()
+      };
+
+      // Controllo limite 1 MB di Firestore
+      if (JSON.stringify(item).length > 900000) {
+        const recomp = [];
+        for (const imgSrc of item.images) {
+          recomp.push(await compressImageDataUrl(imgSrc, 560, 0.62));
+        }
+        item.images = recomp;
+        if (JSON.stringify(item).length > 920000) {
+          showToast('Troppe foto per un solo capo (limite Cloud 1MB): rimuovine qualcuna.');
+          return;
+        }
+      }
+
+      const submitBtn = document.getElementById('saveItemSubmitBtn');
+      submitBtn.disabled = true;
+      setSyncStatus(true);
+
+      try {
+        await clothesCol().doc(String(item.id)).set(item);
+        closeModal();
+        showToast(editId ? 'Capo aggiornato sul Cloud!' : 'Capo salvato sul Cloud!');
+      } catch (err) {
+        console.error(err);
+        showToast('Errore durante il salvataggio sul Cloud.');
+      } finally {
+        submitBtn.disabled = false;
+        setSyncStatus(false);
+      }
+    }
+
+    async function deleteItem(id) {
+      if (!currentUser) return;
+      const confirmed = await showConfirmModal('Elimina capo', 'Vuoi davvero eliminare questo capo dal tuo armadio Cloud?', 'Elimina', true);
+      if (!confirmed) return;
+
+      const target = wardrobe.find(i => String(i.id) === String(id));
+      const docId = String(target ? target.id : id);
+      setSyncStatus(true);
+      await clothesCol().doc(docId).delete();
+      setSyncStatus(false);
+      showToast('Capo eliminato.');
+    }
+
+    // --- MOTORE DI ABBINAMENTO E REROLL ---
+    function autoToggleJacket() {
+      const season = document.getElementById('genSeason').value;
+      document.getElementById('genIncludeJacket').checked = (season !== 'estivo');
+    }
+
+    function getColorScore(item1, item2) {
+      if (!item1 || !item2) return 0;
+      const c1 = getItemColorData(item1);
+      const c2 = getItemColorData(item2);
+
+      if ((c1.group === 'nero' && c2.group === 'marrone' && c2.l < 35) ||
+          (c2.group === 'nero' && c1.group === 'marrone' && c1.l < 35)) return -7;
+      if ((c1.group === 'marrone' && c2.group === 'grigio') ||
+          (c2.group === 'marrone' && c1.group === 'grigio')) return -5;
+      if ((c1.group === 'rosso' && c2.group === 'verde' && c2.s > 35) ||
+          (c2.group === 'rosso' && c1.group === 'verde' && c1.s > 35)) return -8;
+
+      if (c1.neutral && c2.neutral) {
+        if (c1.name === 'Blu Denim' && c2.name === 'Blu Denim') return 1;
+        return 5;
+      }
+      if (c1.neutral || c2.neutral) return 6;
+
+      const diff = Math.abs(c1.h - c2.h);
+      const hueDiff = Math.min(diff, 360 - diff);
+      const lightDiff = Math.abs(c1.l - c2.l);
+
+      if (hueDiff <= 18) return lightDiff >= 18 ? 5 : 0;
+      if (hueDiff <= 45) return 4;
+      if (hueDiff >= 145) return (c1.s > 70 && c2.s > 70) ? -2 : 4;
+      if (c1.s > 55 && c2.s > 55) return -5;
+      return 1;
+    }
+
+    function getSeasonScore(itemSeason, targetSeason) {
+      if (targetSeason === 'all') return 0;
+      if (itemSeason === targetSeason || itemSeason === 'tutte') return 5;
+
+      const compat = {
+        primavera: ['mezza', 'primavera_estate'],
+        estivo: ['primavera_estate'],
+        autunno: ['mezza', 'autunno_inverno'],
+        invernale: ['autunno_inverno'],
+        mezza: ['primavera', 'autunno', 'primavera_estate', 'autunno_inverno'],
+        primavera_estate: ['primavera', 'estivo', 'mezza'],
+        autunno_inverno: ['autunno', 'invernale', 'mezza']
+      };
+
+      if ((compat[targetSeason] || []).includes(itemSeason)) return 4;
+
+      if ((targetSeason === 'estivo' && ['invernale', 'autunno_inverno'].includes(itemSeason)) ||
+          (targetSeason === 'invernale' && ['estivo', 'primavera_estate'].includes(itemSeason))) {
+        return -12;
+      }
+      return -2;
+    }
+
+    function getUsageScore(item, usageMode) {
+      if (usageMode === 'most_used') return item.isFavorite ? 14 : -4;
+      if (usageMode === 'least_used') return !item.isFavorite ? 14 : -4;
+      return 0;
+    }
+
+    function scoreCombination(b, t, o, { targetStyle, targetSeason, usageMode }) {
+      let score = 0;
+
+      score += getSeasonScore(b.season, targetSeason);
+      score += getSeasonScore(t.season, targetSeason);
+      if (o) score += getSeasonScore(o.season, targetSeason);
+
+      if (targetStyle !== 'all') {
+        const ts = Number(targetStyle);
+        const diffB = Math.abs(b.style - ts);
+        const diffT = Math.abs(t.style - ts);
+        score += (diffB === 0 ? 5 : diffB === 1 ? 2 : -6);
+        score += (diffT === 0 ? 5 : diffT === 1 ? 2 : -6);
+        if (o) {
+          const diffO = Math.abs(o.style - ts);
+          score += (diffO === 0 ? 4 : diffO === 1 ? 1 : -5);
+        }
+      }
+      if (Math.abs(b.style - t.style) >= 2) score -= 7;
+      if (o && (Math.abs(o.style - t.style) >= 3 || Math.abs(o.style - b.style) >= 3)) score -= 5;
+
+      if (b.category === 'pantaloncini' && o && ['cappotti', 'giubbotti_invernali'].includes(o.category)) {
+        score -= 12;
+      }
+
+      score += getColorScore(t, b) * 1.5;
+      if (o) {
+        score += getColorScore(o, t);
+        score += getColorScore(o, b);
+      }
+
+      score += getUsageScore(b, usageMode);
+      score += getUsageScore(t, usageMode);
+      if (o) score += getUsageScore(o, usageMode);
+
+      return score;
+    }
+
+    function runOutfitEngine(customLocks = locks, onlySingleSlot = null) {
+      const targetStyle = document.getElementById('genStyle').value;
+      const targetSeason = document.getElementById('genSeason').value;
+      const usageMode = document.getElementById('genUsage').value;
+      const includeJacket = document.getElementById('genIncludeJacket').checked;
+
+      const bottoms = wardrobe.filter(i => getCategoryInfo(i.category).slot === 'bottom');
+      const tops = wardrobe.filter(i => getCategoryInfo(i.category).slot === 'top');
+      const outers = wardrobe.filter(i => getCategoryInfo(i.category).slot === 'outer');
+
+      if (tops.length === 0 || bottoms.length === 0) {
+        document.getElementById('outfitResultArea').innerHTML = `
+          <div class="empty-state">
+            <h3>Servono più capi per iniziare!</h3>
+            <p>Aggiungi almeno <strong>1 Pantalone/Shorts</strong> e <strong>1 Parte Superiore</strong> per generare abbinamenti.</p>
+          </div>`;
+        return;
+      }
+
+      const candBottoms = (customLocks.bottom && currentOutfit.bottom) ? [currentOutfit.bottom] : bottoms;
+      const candTops = (customLocks.top && currentOutfit.top) ? [currentOutfit.top] : tops;
+      const candOuters = (!includeJacket || outers.length === 0)
+        ? [null]
+        : ((customLocks.outer && currentOutfit.outer) ? [currentOutfit.outer] : outers);
+
+      let scoredCombos = [];
+      for (const b of candBottoms) {
+        for (const t of candTops) {
+          for (const o of candOuters) {
+            const score = scoreCombination(b, t, o, { targetStyle, targetSeason, usageMode });
+            scoredCombos.push({ top: t, bottom: b, outer: o, score });
+          }
+        }
+      }
+
+      scoredCombos.sort((a, b) => b.score - a.score);
+
+      let candidateCombos = scoredCombos;
+      if (currentOutfit.top && currentOutfit.bottom) {
+        const different = scoredCombos.filter(c => {
+          if (onlySingleSlot) {
+            return c[onlySingleSlot]?.id !== currentOutfit[onlySingleSlot]?.id;
+          }
+          return c.top.id !== currentOutfit.top.id ||
+                 c.bottom.id !== currentOutfit.bottom.id ||
+                 (c.outer?.id !== currentOutfit.outer?.id);
+        });
+
+        if (different.length > 0) {
+          candidateCombos = different;
+        } else {
+          showToast('Non ci sono altri capi alternativi disponibili in questa categoria!');
+          return;
+        }
+      }
+
+      const bestScore = candidateCombos[0].score;
+      let topPool = candidateCombos.filter(c => c.score >= bestScore - 3).slice(0, 8);
+      if (topPool.length === 0) topPool = candidateCombos.slice(0, 4);
+
+      const chosen = topPool[Math.floor(Math.random() * topPool.length)];
+
+      lastRerolledSlots = [];
+      if (chosen.top.id !== currentOutfit.top?.id) lastRerolledSlots.push('top');
+      if (chosen.bottom.id !== currentOutfit.bottom?.id) lastRerolledSlots.push('bottom');
+      if (chosen.outer?.id !== currentOutfit.outer?.id) lastRerolledSlots.push('outer');
+
+      currentOutfit = { top: chosen.top, bottom: chosen.bottom, outer: chosen.outer };
+      renderGeneratedOutfit(chosen.score);
+    }
+
+    function generateOutfit() {
+      runOutfitEngine(locks, null);
+    }
+
+    function rerollUnlocked() {
+      if (!currentOutfit.top || !currentOutfit.bottom) {
+        generateOutfit();
+        return;
+      }
+      const hasOuter = Boolean(currentOutfit.outer && document.getElementById('genIncludeJacket').checked);
+      const allLocked = locks.top && locks.bottom && (!hasOuter || locks.outer);
+      if (allLocked) {
+        showToast('Tutti i capi sono bloccati! Sblocca almeno un capo per fare il reroll.');
+        return;
+      }
+      runOutfitEngine(locks, null);
+    }
+
+    function rerollSingleSlot(slotKey) {
+      if (!currentOutfit.top || !currentOutfit.bottom) return;
+      if (locks[slotKey]) {
+        showToast('Questo capo è bloccato: sbloccalo prima di cambiarlo!');
+        return;
+      }
+      const tempLocks = {
+        top: slotKey !== 'top',
+        bottom: slotKey !== 'bottom',
+        outer: slotKey !== 'outer'
+      };
+      runOutfitEngine(tempLocks, slotKey);
+    }
+
+    function toggleLock(slot) {
+      locks[slot] = !locks[slot];
+      lastRerolledSlots = [];
+      renderGeneratedOutfit();
+    }
+
+    function renderGeneratedOutfit() {
+      const area = document.getElementById('outfitResultArea');
+      if (!currentOutfit.top || !currentOutfit.bottom) return;
+
+      const slots = [
+        { key: 'outer', label: 'Giubbotto / Esterno', item: currentOutfit.outer },
+        { key: 'top', label: 'Parte Superiore', item: currentOutfit.top },
+        { key: 'bottom', label: 'Parte Inferiore', item: currentOutfit.bottom }
+      ].filter(s => s.item !== null);
+
+      const styleLabel = document.getElementById('genStyle').selectedOptions[0].text;
+      const usageMode = document.getElementById('genUsage').value;
+      const usageBadge = usageMode === 'most_used'
+        ? ' · Priorità ai più usati ⭐'
+        : (usageMode === 'least_used' ? ' · Focus sui meno usati 🔄' : '');
+
+      const hasUnlocked = slots.some(s => !locks[s.key]);
+
+      area.innerHTML = `
+        <div class="match-banner">
+          <span>💡 Abbinamento per: <strong>${styleLabel}</strong>${usageBadge}</span>
+          <div class="match-actions">
+            <button type="button" class="btn btn-accent btn-sm" onclick="rerollUnlocked()" ${!hasUnlocked ? 'style="opacity:0.6"' : ''}>
+              🎲 Reroll sbloccati
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveCurrentOutfit()">❤️ Salva questo Look</button>
+          </div>
+        </div>
+
+        <div class="outfit-stage">
+          ${slots.map(s => {
+            const isLocked = locks[s.key];
+            const isRerolled = lastRerolledSlots.includes(s.key);
+            const colData = getItemColorData(s.item);
+            const catObj = getCategoryInfo(s.item.category);
+            const styleObj = getStyleInfo(s.item.style);
+            const matLabel = s.item.material && s.item.material !== 'non_spec' ? getMaterialLabel(s.item.material) : '';
+            const imgs = getItemImages(s.item);
+            return `
+              <div class="slot-card ${isLocked ? 'locked' : ''} ${isRerolled ? 'rerolled' : ''}">
+                <div class="slot-header">
+                  <span>${s.label}</span>
+                  <div class="slot-header-actions">
+                    ${!isLocked ? `<button type="button" class="lock-btn" onclick="rerollSingleSlot('${s.key}')" title="Cambia solo questo capo">🎲</button>` : ''}
+                    <button type="button" class="lock-btn" onclick="toggleLock('${s.key}')">
+                      ${isLocked ? '🔒 Bloccato' : '🔓 Blocca'}
+                    </button>
+                  </div>
+                </div>
+                <div class="item-img-box" onclick="openLightbox('${s.item.id}')">
+                  <img src="${imgs[0] || ''}" alt="${escapeHtml(s.item.name)}" />
+                  ${s.item.isFavorite ? `<span class="fav-toggle-btn active" style="cursor:default">⭐</span>` : ''}
+                  ${imgs.length > 1 ? `<span class="photo-count-badge">📷 ${imgs.length}</span>` : ''}
+                </div>
+                <div class="item-body">
+                  <div class="item-title">${escapeHtml(s.item.name)}</div>
+                  <div class="tags">
+                    <span class="tag">${catObj.label}</span>
+                    <span class="tag"><span class="color-dot" style="background:${colData.hex}"></span> ${escapeHtml(colData.name)}</span>
+                    <span class="tag">${styleObj.short}</span>
+                    ${matLabel ? `<span class="tag">${matLabel}</span>` : ''}
+                  </div>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+        <div style="text-align: center; color: var(--muted); font-size: 0.85rem;">
+          Suggerimento: usa <strong>🔒 Blocca</strong> per fissare i capi che ti piacciono e premi <strong>🎲 Reroll sbloccati</strong> (oppure <strong>🎲</strong> su una singola card per cambiare solo quella!).
+        </div>
+      `;
+    }
+
+    // --- SALVATAGGIO ED ELIMINAZIONE LOOK ---
+    function saveCurrentOutfit() {
+      if (!currentOutfit.top || !currentOutfit.bottom) return;
+      const defaultName = `Look ${document.getElementById('genStyle').selectedOptions[0].text}`;
+      const input = document.getElementById('saveLookNameInput');
+      input.value = defaultName;
+      document.getElementById('saveLookModal').classList.add('open');
+      setTimeout(() => { input.focus(); input.select(); }, 50);
+    }
+
+    function closeSaveLookModal() {
+      document.getElementById('saveLookModal').classList.remove('open');
+    }
+
+    async function confirmSaveLook(event) {
+      event.preventDefault();
+      if (!currentUser || !currentOutfit.top || !currentOutfit.bottom) return;
+      const name = document.getElementById('saveLookNameInput').value.trim();
+      if (!name) return;
+
+      const outfit = {
+        id: 'outfit_' + Date.now(),
+        name,
+        itemIds: [currentOutfit.outer?.id, currentOutfit.top.id, currentOutfit.bottom.id].filter(Boolean),
+        createdAt: Date.now()
+      };
+
+      setSyncStatus(true);
+      await outfitsCol().doc(outfit.id).set(outfit);
+      setSyncStatus(false);
+      closeSaveLookModal();
+      showToast('Look salvato sul Cloud! ❤️');
+    }
+
+    function renderSavedOutfits() {
+      const container = document.getElementById('savedOutfitsList');
+      if (savedOutfits.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>Nessun look salvato</h3>
+            <p>Vai nella sezione <strong>Abbina</strong>, genera un outfit che ti piace e clicca su <strong>Salva questo Look</strong>.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = savedOutfits.map(outfit => {
+        const items = (outfit.itemIds || []).map(id => wardrobe.find(w => String(w.id) === String(id))).filter(Boolean);
+        return `
+          <div class="saved-outfit-card">
+            <div class="saved-outfit-header">
+              <div>
+                <strong>${escapeHtml(outfit.name)}</strong>
+                <div style="font-size:0.78rem; color:var(--muted);">Salvato il ${new Date(outfit.createdAt).toLocaleDateString('it-IT')}</div>
+              </div>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteSavedOutfit('${outfit.id}')">Elimina</button>
+            </div>
+            <div class="saved-thumbs">
+              ${items.map(it => {
+                const imgs = getItemImages(it);
+                return `
+                  <div class="saved-thumb" onclick="openLightbox('${it.id}')">
+                    <img src="${imgs[0] || ''}" alt="${escapeHtml(it.name)}" />
+                    <span>${escapeHtml(it.name)}</span>
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function deleteSavedOutfit(id) {
+      if (!currentUser) return;
+      try {
+        const confirmed = await showConfirmModal('Elimina look salvato', 'Vuoi davvero eliminare questo look dai tuoi preferiti?', 'Elimina', true);
+        if (!confirmed) return;
+
+        const target = savedOutfits.find(o => String(o.id) === String(id));
+        const docId = String(target ? target.id : id);
+
+        setSyncStatus(true);
+        await outfitsCol().doc(docId).delete();
+        setSyncStatus(false);
+        showToast('Look rimosso.');
+      } catch (err) {
+        console.error(err);
+        showToast('Errore durante l\'eliminazione del look.');
+      }
+    }
+
+    // --- BACKUP ESPORTA / IMPORTA ---
+    function exportBackup() {
+      const data = {
+        version: 5,
+        exportedAt: new Date().toISOString(),
+        clothes: wardrobe,
+        outfits: savedOutfits
+      };
+      const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `backup-guardaroba-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup scaricato!');
+    }
+
+    async function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file || !currentUser) return;
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        if (!Array.isArray(data.clothes)) throw new Error('File non valido');
+
+        const confirmed = await showConfirmModal(
+          'Importa Backup nel Cloud',
+          `Trovati ${data.clothes.length} capi e ${(data.outfits || []).length} look salvati. Vuoi caricarli sul tuo account Cloud?`,
+          'Importa tutto',
+          false
+        );
+        if (!confirmed) return;
+
+        setSyncStatus(true);
+        let done = 0;
+        const total = data.clothes.length + (data.outfits || []).length;
+
+        for (const rawItem of data.clothes) {
+          let item = normalizeItem(rawItem);
+          // Ottimizza foto grandi dal vecchio backup locale se necessario per Firestore
+          if (JSON.stringify(item).length > 850000) {
+            const imgs = getItemImages(item);
+            const recomp = [];
+            for (const src of imgs) {
+              recomp.push(await compressImageDataUrl(src, 620, 0.68));
+            }
+            item.images = recomp;
+            delete item.image;
+          }
+          item.schemaV3 = true;
+          await clothesCol().doc(String(item.id)).set(item);
+          done++;
+          showToast(`Importazione Cloud: ${done}/${total}...`);
+        }
+
+        for (const outfit of (data.outfits || [])) {
+          await outfitsCol().doc(String(outfit.id)).set(outfit);
+          done++;
+          showToast(`Importazione Cloud: ${done}/${total}...`);
+        }
+
+        setSyncStatus(false);
+        showToast('Backup caricato sul Cloud con successo! ☁️');
+      } catch (err) {
+        console.error(err);
+        setSyncStatus(false);
+        showToast('Errore durante l\'importazione: file non valido o limite raggiunto.');
+      } finally {
+        event.target.value = '';
+      }
+    }
+
+    async function clearAllData() {
+      if (!currentUser) return;
+      const confirmed = await showConfirmModal(
+        'Svuota tutto il Cloud',
+        'ATTENZIONE: Questa operazione cancellerà TUTTI i capi e i look salvati dal tuo account Cloud. Vuoi continuare?',
+        'Svuota tutto',
+        true
+      );
+      if (!confirmed) return;
+
+      setSyncStatus(true);
+      const batchSize = 400;
+      const allDocs = [
+        ...(await clothesCol().get()).docs,
+        ...(await outfitsCol().get()).docs
+      ];
+
+      for (let i = 0; i < allDocs.length; i += batchSize) {
+        const batch = fs.batch();
+        allDocs.slice(i, i + batchSize).forEach(doc => batch.delete(doc.ref));
+        await batch.commit();
+      }
+
+      currentOutfit = { top: null, bottom: null, outer: null };
+      setSyncStatus(false);
+      showToast('Tutti i dati sono stati cancellati dal Cloud.');
+    }
+
+    // --- UTILITY ---
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    document.getElementById('itemModal').addEventListener('click', (e) => { if (e.target.id === 'itemModal') closeModal(); });
+    document.getElementById('samplerModal').addEventListener('click', (e) => { if (e.target.id === 'samplerModal') closeSampler(); });
+    document.getElementById('lightboxModal').addEventListener('click', (e) => { if (e.target.id === 'lightboxModal') closeLightbox(); });
+    document.getElementById('confirmModal').addEventListener('click', (e) => { if (e.target.id === 'confirmModal') resolveConfirm(false); });
+    document.getElementById('saveLookModal').addEventListener('click', (e) => { if (e.target.id === 'saveLookModal') closeSaveLookModal(); });
+
+    bootstrap();
+  </script>
+</body>
+</html>
