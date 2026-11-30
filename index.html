@@ -1,14 +1,17 @@
-html
 <!DOCTYPE html>
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" id="metaThemeColor" content="#f6f7f9" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Guardaroba" />
   <title>Il Mio Guardaroba</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon.png" />
-  <link rel="apple-touch-icon" href="./icon.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./icon.png" />
   <style>
     :root {
       --bg: #f6f7f9;
@@ -75,10 +78,107 @@ html
       transition: background-color 0.2s, color 0.2s;
     }
 
+    /* --- SPLASH SCREEN ANIMATA --- */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 24px;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .splash-screen.hidden {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .splash-logo-wrap {
+      width: 96px;
+      height: 96px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 14px 34px rgba(136, 19, 55, 0.32);
+      animation: splashPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .splash-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .splash-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      opacity: 0;
+      animation: splashSlideUp 0.55s 0.18s ease forwards;
+    }
+
+    .splash-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: -10px;
+      opacity: 0;
+      animation: splashSlideUp 0.55s 0.28s ease forwards;
+    }
+
+    .splash-bar-track {
+      width: 150px;
+      height: 4px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .splash-bar-fill {
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, #881337, var(--accent));
+      border-radius: 99px;
+      animation: splashSweep 1.1s ease-in-out infinite;
+    }
+
+    @keyframes splashPop {
+      0% { opacity: 0; transform: scale(0.65) rotate(-6deg); }
+      70% { opacity: 1; transform: scale(1.06) rotate(1deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0); }
+    }
+
+    @keyframes splashSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes splashSweep {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(260%); }
+    }
+
+    /* Preview Banner */
+    .preview-banner {
+      background: #881337;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+      padding: calc(6px + env(safe-area-inset-top)) 12px 6px;
+      display: none;
+    }
+
     /* Login Screen */
     .auth-screen {
       min-height: 100vh;
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
@@ -140,7 +240,7 @@ html
     }
 
     .header-inner {
-      max-width: 1050px;
+      max-width: 1080px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -213,7 +313,7 @@ html
     .desktop-only { display: inline; }
 
     main {
-      max-width: 1050px;
+      max-width: 1080px;
       margin: 16px auto;
       padding: 0 14px;
     }
@@ -282,7 +382,7 @@ html
     .btn-sm { padding: 7px 11px; font-size: 0.82rem; border-radius: 8px; height: 36px; }
 
     /* Views */
-    .view { display: none; animation: fadeIn 0.2s ease; }
+    .view { display: none; animation: fadeIn 0.22s ease; }
     .view.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes popCard { from { transform: scale(0.97); opacity: 0.6; } to { transform: scale(1); opacity: 1; } }
@@ -538,6 +638,23 @@ html
       align-items: end;
     }
 
+    .gen-extras-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .gen-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field label {
       font-size: 0.76rem;
@@ -548,19 +665,18 @@ html
     }
 
     .checkbox-row {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 0;
-      font-size: 0.9rem;
+      gap: 7px;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
     }
-    .checkbox-row input { width: 18px; height: 18px; cursor: pointer; }
+    .checkbox-row input { width: 17px; height: 17px; cursor: pointer; }
 
     .outfit-stage {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 14px;
       margin: 14px 0;
     }
@@ -579,13 +695,13 @@ html
     .slot-card.rerolled { animation: popCard 0.28s ease; }
 
     .slot-header {
-      padding: 9px 12px;
+      padding: 9px 11px;
       background: var(--surface-2);
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       gap: 6px;
     }
 
@@ -595,10 +711,10 @@ html
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 99px;
       cursor: pointer;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       transition: all 0.15s;
     }
@@ -643,7 +759,7 @@ html
     }
     .saved-thumbs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
       gap: 8px;
     }
     .saved-thumb {
@@ -653,10 +769,10 @@ html
       text-align: center;
       cursor: pointer;
     }
-    .saved-thumb img { width: 100%; height: 115px; object-fit: contain; }
+    .saved-thumb img { width: 100%; height: 110px; object-fit: contain; }
     .saved-thumb span {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       margin-top: 4px;
       white-space: nowrap;
@@ -664,7 +780,7 @@ html
       text-overflow: ellipsis;
     }
 
-    /* Account & Profile Card */
+    /* Account, Profile & Settings Rows */
     .account-row {
       display: flex;
       align-items: center;
@@ -678,11 +794,22 @@ html
     .account-info { display: flex; align-items: center; gap: 12px; }
     .account-info img { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border); object-fit: cover; }
 
+    .settings-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 15px;
+      margin-bottom: 15px;
+      border-bottom: 1px solid var(--border);
+    }
+
     .profile-summary-box {
       background: var(--surface-2);
       border-radius: 12px;
       padding: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -697,6 +824,71 @@ html
       border-radius: 8px;
       font-size: 0.78rem;
       font-weight: 600;
+    }
+
+    .ios-tip-box {
+      background: var(--banner-bg);
+      color: var(--banner-text);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.83rem;
+      margin-bottom: 16px;
+    }
+
+    /* Tutorial Modal */
+    .tut-slide-box {
+      text-align: center;
+      padding: 10px 6px 18px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .tut-emoji {
+      font-size: 3.1rem;
+      margin-bottom: 12px;
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tut-title { font-size: 1.18rem; font-weight: 800; margin-bottom: 8px; }
+    .tut-desc { color: var(--muted); font-size: 0.92rem; max-width: 390px; }
+    .tut-bullets {
+      text-align: left;
+      margin-top: 12px;
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 10px 14px;
+      width: 100%;
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tut-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tut-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--border);
+      transition: all 0.2s;
+    }
+    .tut-dot.active { width: 24px; background: var(--accent); }
+    .tut-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
 
     /* Modals */
@@ -726,7 +918,7 @@ html
       padding: 20px;
       box-shadow: 0 20px 40px rgba(0,0,0,0.35);
     }
-    .modal.modal-sm { max-width: 400px; }
+    .modal.modal-sm { max-width: 420px; }
 
     .modal-header {
       display: flex;
@@ -981,17 +1173,35 @@ html
       select, input[type="text"], textarea { font-size: 16px; }
       .match-banner { flex-direction: column; align-items: stretch; }
       .match-actions { display: grid; grid-template-columns: 1fr 1fr; }
+      .gen-extras-row { flex-direction: column; align-items: stretch; }
     }
   </style>
 </head>
 <body>
 
+  <!-- ANIMAZIONE DI APERTURA (SPLASH SCREEN) -->
+  <div id="splashScreen" class="splash-screen">
+    <div class="splash-logo-wrap">
+      <img id="splashLogoImg" src="./icon.png" alt="Logo" />
+    </div>
+    <div class="splash-title">Il Mio Guardaroba</div>
+    <div class="splash-subtitle" id="splashSubtitle">Caricamento del tuo stile...</div>
+    <div class="splash-bar-track">
+      <div class="splash-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- BANNER MODALITA ANTEPRIMA LOCALE -->
+  <div id="previewBanner" class="preview-banner">
+    👁️ Modalità Anteprima Locale (dati d'esempio) — Quando lo carichi su GitHub si collegherà automaticamente al tuo Cloud!
+  </div>
+
   <!-- SCHERMATA DI LOGIN -->
   <div id="authScreen" class="auth-screen">
     <div class="auth-card">
-      <img src="./icon.png" alt="Logo" class="auth-icon" onerror="this.style.display='none'" />
+      <img id="authLogoImg" src="./icon.png" alt="Logo" class="auth-icon" />
       <h1>Il Mio Guardaroba</h1>
-      <p>Accedi con la tua Gmail per sincronizzare vestiti, foto e outfit tra PC Windows e telefono Android.</p>
+      <p>Accedi con la tua Gmail per sincronizzare vestiti, scarpe, borse e outfit tra PC, Android e iPhone.</p>
 
       <button type="button" class="google-btn" id="googleLoginBtn" onclick="loginWithGoogle()">
         <svg width="20" height="20" viewBox="0 0 48 48">
@@ -1106,12 +1316,21 @@ html
                 <option value="least_used">🔄 Capi meno usati</option>
               </select>
             </div>
+          </div>
 
-            <div class="field">
-              <label>Strato Esterno</label>
+          <div class="gen-extras-row">
+            <div class="gen-toggles">
               <label class="checkbox-row">
                 <input type="checkbox" id="genIncludeJacket" checked />
-                Includi Giubbotto / Giacca
+                🧥 Giubbotto
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="genIncludeShoes" checked />
+                👟 Scarpe
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="genIncludeBag" />
+                👜 Borsa / Zaino
               </label>
             </div>
 
@@ -1124,7 +1343,7 @@ html
         <div id="outfitResultArea">
           <div class="empty-state">
             <h3>Pronto a creare il tuo look?</h3>
-            <p>Scegli stile, stagione e se dare priorità ai capi più usati o meno usati, poi premi <strong>Genera Abbinamento</strong>.</p>
+            <p>Scegli stile, stagione e se includere giubbotto, scarpe o borse, poi premi <strong>Genera Abbinamento</strong>.</p>
           </div>
         </div>
       </section>
@@ -1137,7 +1356,7 @@ html
         <div id="savedOutfitsList"></div>
       </section>
 
-      <!-- VIEW 4: ACCOUNT, PROFILO & BACKUP -->
+      <!-- VIEW 4: ACCOUNT, PROFILO, TUTORIAL & BACKUP -->
       <section id="view-settings" class="view">
         <div class="panel">
           <div class="account-row">
@@ -1150,7 +1369,7 @@ html
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="btn btn-accent btn-sm" id="installPwaBtn" style="display:none;" onclick="triggerPwaInstall()">📲 Installa App</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="logoutGoogle()">Esci</button>
+              <button type="button" class="btn btn-outline btn-sm" id="logoutBtn" onclick="logoutGoogle()">Esci</button>
             </div>
           </div>
 
@@ -1167,7 +1386,7 @@ html
           </div>
 
           <!-- ASPETTO / DARK MODE -->
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-bottom:16px; margin-bottom:16px; border-bottom:1px solid var(--border);">
+          <div class="settings-row">
             <div>
               <strong style="font-size:0.95rem;">Aspetto dell'app</strong>
               <div style="font-size:0.82rem; color:var(--muted);">Scegli tra tema Chiaro e Dark Mode</div>
@@ -1175,16 +1394,30 @@ html
             <button type="button" class="btn btn-outline btn-sm" id="settingsThemeBtn" onclick="toggleTheme()">🌙 Attiva Dark Mode</button>
           </div>
 
+          <!-- TUTORIAL GUIDA -->
+          <div class="settings-row">
+            <div>
+              <strong style="font-size:0.95rem;">Guida all'uso (Tutorial)</strong>
+              <div style="font-size:0.82rem; color:var(--muted);">Rivedi i comandi e tutte le funzioni dell'app</div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openTutorial(0)">📖 Rivedi Tutorial</button>
+          </div>
+
+          <!-- SUGGERIMENTO INSTALLAZIONE iOS -->
+          <div class="ios-tip-box">
+            <strong>🍏 Installazione su iPhone / iPad (iOS):</strong> apri il link su <strong>Safari</strong>, tocca il tasto <strong>Condividi (⬆️)</strong> in basso e seleziona <strong>"Aggiungi alla schermata Home"</strong>.
+          </div>
+
           <h2 style="margin-bottom: 8px; font-size: 1.02rem;">Backup e Trasferimento</h2>
           <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 14px;">
-            I tuoi dati si sincronizzano automaticamente tra PC e telefono. Puoi anche esportare o importare un file di backup manuale.
+            I tuoi dati si sincronizzano automaticamente tra PC, Android e iOS. Puoi anche esportare o importare un file di backup manuale.
           </p>
 
           <div style="display: flex; flex-wrap: wrap; gap: 10px;">
             <button type="button" class="btn btn-primary btn-sm" onclick="exportBackup()">⬇️ Esporta Backup</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('importFileInput').click()">⬆️ Importa Backup</button>
             <input type="file" id="importFileInput" accept=".json" style="display:none" onchange="importBackup(event)" />
-            <button type="button" class="btn btn-danger btn-sm" onclick="clearAllData()">🗑️ Svuota Cloud</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="clearAllData()">🗑️ Svuota tutto</button>
           </div>
         </div>
       </section>
@@ -1209,6 +1442,25 @@ html
         <span>Account</span>
       </button>
     </nav>
+  </div>
+
+  <!-- MODAL TUTORIAL INTERATTIVO -->
+  <div class="modal-backdrop dialog-layer" id="tutorialModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 style="font-size: 1rem; color: var(--muted);" id="tutStepCounter">Guida 1 / 4</h2>
+        <button type="button" class="close-btn" onclick="closeTutorial()">&times;</button>
+      </div>
+
+      <div id="tutSlideBody" class="tut-slide-box"></div>
+      <div id="tutDots" class="tut-dots"></div>
+
+      <div class="tut-footer">
+        <button type="button" class="btn btn-outline btn-sm" id="tutPrevBtn" onclick="stepTutorial(-1)">Indietro</button>
+        <button type="button" class="btn btn-outline btn-sm" id="tutSkipBtn" onclick="closeTutorial()">Salta</button>
+        <button type="button" class="btn btn-accent btn-sm" id="tutNextBtn" onclick="stepTutorial(1)">Avanti →</button>
+      </div>
+    </div>
   </div>
 
   <!-- MODAL PROFILO PERSONALE -->
@@ -1295,7 +1547,7 @@ html
         <div class="form-grid">
           <div class="field full-width">
             <label>Nome / Descrizione breve</label>
-            <input type="text" id="itemName" placeholder="es. Chino beige, Camicia di lino bianca..." required />
+            <input type="text" id="itemName" placeholder="es. Chino beige, Sneakers bianche, Zaino in pelle..." required />
           </div>
 
           <div class="field">
@@ -1452,6 +1704,19 @@ html
       measurementId: "G-4QNHZ8BBEF"
     };
 
+    const IS_LOCAL_PREVIEW = (window.location.protocol === 'file:');
+    const SPLASH_START = Date.now();
+
+    // Fallback SVG dell'icona bordeaux (utile se aperto come anteprima sul Desktop senza icon.png accanto)
+    const FALLBACK_ICON_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#881337"/><stop offset="100%" stop-color="#4c0519"/></linearGradient></defs><rect width="512" height="512" fill="url(#g)"/><path d="M230 186a26 26 0 1 1 48 14c-10 10-22 16-22 32m0 0L132 314c-14 10-12 22 2 22h244c14 0 16-12 2-22L256 232z" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M356 168q0 24 24 24-24 0-24 24 0-24-24-24 24 0 24-24z" fill="#fbbf24"/></svg>`
+    );
+
+    ['splashLogoImg', 'authLogoImg', 'headerAvatar', 'settingsAvatar'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.onerror = () => { el.onerror = null; el.src = FALLBACK_ICON_SVG; };
+    });
+
     // --- GESTIONE TEMA (CHIARO / DARK MODE) ---
     function applyTheme(theme) {
       const isDark = theme === 'dark';
@@ -1480,7 +1745,7 @@ html
     applyTheme(localStorage.getItem('guardaroba_theme') || 'light');
 
     // --- REGISTRAZIONE SERVICE WORKER (PWA) ---
-    if ('serviceWorker' in navigator) {
+    if (!IS_LOCAL_PREVIEW && 'serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js')
         .then((reg) => { reg.update().catch(() => {}); })
         .catch((err) => console.warn('SW:', err));
@@ -1509,7 +1774,9 @@ html
       { id: 'bottoms', label: 'Pantaloni & Shorts' },
       { id: 'shirts', label: 'Maglie & Camicie' },
       { id: 'knitwear', label: 'Felpe & Maglioni' },
-      { id: 'outerwear', label: 'Giubbotti & Cappotti' }
+      { id: 'outerwear', label: 'Giubbotti & Cappotti' },
+      { id: 'shoes', label: '👟 Scarpe' },
+      { id: 'bags', label: '👜 Borse & Zaini' }
     ];
 
     const CATEGORY_GROUPS = [
@@ -1554,6 +1821,29 @@ html
           { id: 'gilet', label: 'Gilet / Smanicato', slot: 'outer', macro: 'outerwear' },
           { id: 'kway', label: 'Impermeabile / Antivento', slot: 'outer', macro: 'outerwear' }
         ]
+      },
+      {
+        groupLabel: '👟 Scarpe',
+        items: [
+          { id: 'sneakers', label: 'Sneakers / Casual', slot: 'shoes', macro: 'shoes' },
+          { id: 'scarpe_eleganti', label: 'Scarpe Eleganti / Stringate', slot: 'shoes', macro: 'shoes' },
+          { id: 'mocassini', label: 'Mocassini / Loafers', slot: 'shoes', macro: 'shoes' },
+          { id: 'stivali', label: 'Stivali / Stivaletti', slot: 'shoes', macro: 'shoes' },
+          { id: 'sandali', label: 'Sandali / Espadrillas', slot: 'shoes', macro: 'shoes' },
+          { id: 'scarpe_sport', label: 'Scarpe Sportive / Running', slot: 'shoes', macro: 'shoes' }
+        ]
+      },
+      {
+        groupLabel: '👜 Borse & Zaini',
+        items: [
+          { id: 'zaino', label: 'Zaino', slot: 'bag', macro: 'bags' },
+          { id: 'tracolla', label: 'Borsa a tracolla', slot: 'bag', macro: 'bags' },
+          { id: 'marsupio', label: 'Marsupio', slot: 'bag', macro: 'bags' },
+          { id: 'borsa_mano', label: 'Borsa a mano / Tote', slot: 'bag', macro: 'bags' },
+          { id: 'borsa_pc', label: 'Borsa PC / Lavoro', slot: 'bag', macro: 'bags' },
+          { id: 'pochette', label: 'Pochette / Sera', slot: 'bag', macro: 'bags' },
+          { id: 'borsone', label: 'Borsone / Viaggio', slot: 'bag', macro: 'bags' }
+        ]
       }
     ];
 
@@ -1591,10 +1881,12 @@ html
       { id: 'velluto', label: 'Velluto / Coste' },
       { id: 'seta', label: 'Seta / Raso' },
       { id: 'viscosa', label: 'Viscosa / Modal / Tencel' },
+      { id: 'tela_canvas', label: 'Tela / Canvas' },
       { id: 'sintetico', label: 'Poliestere / Nylon / Tecnico' },
       { id: 'pile', label: 'Pile / Fleece' },
       { id: 'pelle', label: 'Pelle / Ecopelle' },
       { id: 'scamosciato', label: 'Scamosciato / Suede' },
+      { id: 'gomma', label: 'Gomma / Tessuto sportivo' },
       { id: 'misto', label: 'Misto / Altro' }
     ];
 
@@ -1634,6 +1926,48 @@ html
       { id: 'rosa', label: 'Rosa / Viola' }
     ];
 
+    const TUTORIAL_SLIDES = [
+      {
+        emoji: '🧥',
+        title: 'Benvenuto nel tuo Armadio Digitale',
+        desc: 'Organizza tutti i tuoi vestiti, scarpe e borse in un unico posto sempre a portata di mano.',
+        bullets: [
+          '📸 Carica <strong>più foto</strong> per ogni capo (davanti, dietro, indossato).',
+          '👟 Nuove sezioni dedicate per <strong>Scarpe</strong> e <strong>Borse & Zaini</strong>.',
+          '⭐ Tocca la <strong>stellina</strong> per segnare i capi che usi di più.'
+        ]
+      },
+      {
+        emoji: '🎯',
+        title: 'Campiona il Colore Reale',
+        desc: 'Ogni sfumatura del tuo armadio viene riconosciuta con precisione per creare abbinamenti armoniosi.',
+        bullets: [
+          '🎨 Premi <strong>🎯 Campiona</strong> e tocca direttamente la foto del vestito.',
+          '🧠 L\'app riconosce da sola il colore (salvia, ottanio, tortora, denim...) e lo usa negli abbinamenti!'
+        ]
+      },
+      {
+        emoji: '✨',
+        title: 'Abbina, Blocca e Reroll',
+        desc: 'Crea outfit completi dal più sportivo al più elegante in un secondo.',
+        bullets: [
+          '🔄 Scegli se pescare dai <strong>Più usati</strong>, dai <strong>Meno usati</strong> o da un <strong>Mix generale</strong>.',
+          '🔒 Usa <strong>Blocca</strong> sui capi che ti piacciono e premi <strong>🎲 Reroll</strong> per cambiare solo gli altri!',
+          '❤️ Salva i tuoi outfit migliori nella scheda <strong>Look</strong>.'
+        ]
+      },
+      {
+        emoji: '☁️',
+        title: 'Profilo, Dark Mode e Cloud',
+        desc: 'Tutto si sincronizza automaticamente tra PC Windows, Android e iPhone.',
+        bullets: [
+          '👤 Clicca sul tuo <strong>Profilo</strong> in alto per salvare taglie, stile preferito e note.',
+          '🌙 Attiva la <strong>Dark Mode</strong> quando preferisci dal tasto in alto.',
+          '📖 Puoi rivedere questa guida quando vuoi nella scheda <strong>Account</strong>!'
+        ]
+      }
+    ];
+
     // --- STATO GLOBALE ---
     let auth = null;
     let fs = null;
@@ -1641,6 +1975,9 @@ html
     let unsubClothes = null;
     let unsubOutfits = null;
     let unsubProfile = null;
+    let splashDismissed = false;
+    let tutorialAutoChecked = false;
+    let tutIndex = 0;
 
     let wardrobe = [];
     let savedOutfits = [];
@@ -1648,16 +1985,126 @@ html
     let activeMacroFilter = 'all';
     let currentImages = [];
 
-    let currentOutfit = { top: null, bottom: null, outer: null };
-    let locks = { top: false, bottom: false, outer: false };
+    let currentOutfit = { top: null, bottom: null, outer: null, shoes: null, bag: null };
+    let locks = { top: false, bottom: false, outer: false, shoes: false, bag: false };
     let lastRerolledSlots = [];
 
     let samplerState = { hex: '#1e3a8a', name: 'Blu Navy', photoIdx: 0 };
     let lightboxState = { images: [], index: 0 };
     let _confirmResolver = null;
 
+    // --- SPLASH SCREEN ---
+    function hideSplashAfterMinTime(callback) {
+      if (splashDismissed) {
+        if (callback) callback();
+        return;
+      }
+      const elapsed = Date.now() - SPLASH_START;
+      const wait = Math.max(0, 950 - elapsed);
+      setTimeout(() => {
+        if (callback) callback();
+        const splash = document.getElementById('splashScreen');
+        splash.classList.add('hidden');
+        setTimeout(() => { splash.style.display = 'none'; }, 480);
+        splashDismissed = true;
+      }, wait);
+    }
+
+    // --- TUTORIAL INTERATTIVO ---
+    function openTutorial(startIdx = 0) {
+      tutIndex = startIdx;
+      renderTutorialSlide();
+      document.getElementById('tutorialModal').classList.add('open');
+    }
+
+    function renderTutorialSlide() {
+      const slide = TUTORIAL_SLIDES[tutIndex];
+      document.getElementById('tutStepCounter').textContent = `Guida ${tutIndex + 1} / ${TUTORIAL_SLIDES.length}`;
+      document.getElementById('tutSlideBody').innerHTML = `
+        <div class="tut-emoji">${slide.emoji}</div>
+        <div class="tut-title">${slide.title}</div>
+        <div class="tut-desc">${slide.desc}</div>
+        <div class="tut-bullets">
+          ${slide.bullets.map(b => `<div>${b}</div>`).join('')}
+        </div>
+      `;
+
+      document.getElementById('tutDots').innerHTML = TUTORIAL_SLIDES.map((_, i) =>
+        `<span class="tut-dot ${i === tutIndex ? 'active' : ''}"></span>`
+      ).join('');
+
+      document.getElementById('tutPrevBtn').style.visibility = tutIndex === 0 ? 'hidden' : 'visible';
+      document.getElementById('tutNextBtn').textContent = tutIndex === TUTORIAL_SLIDES.length - 1 ? 'Inizia! 🚀' : 'Avanti →';
+    }
+
+    function stepTutorial(delta) {
+      const next = tutIndex + delta;
+      if (next >= TUTORIAL_SLIDES.length) {
+        closeTutorial();
+        return;
+      }
+      if (next >= 0) {
+        tutIndex = next;
+        renderTutorialSlide();
+      }
+    }
+
+    function closeTutorial() {
+      document.getElementById('tutorialModal').classList.remove('open');
+      localStorage.setItem('guardaroba_tutorial_seen', '1');
+      if (!IS_LOCAL_PREVIEW && currentUser && !userProfile.tutorialSeen) {
+        userProfile.tutorialSeen = true;
+        profileDoc().set({ tutorialSeen: true }, { merge: true }).catch(() => {});
+      }
+    }
+
+    function maybeShowFirstTimeTutorial() {
+      if (tutorialAutoChecked) return;
+      tutorialAutoChecked = true;
+      const seenLocal = localStorage.getItem('guardaroba_tutorial_seen') === '1';
+      const seenCloud = Boolean(userProfile.tutorialSeen);
+      if (IS_LOCAL_PREVIEW || (!seenLocal && !seenCloud)) {
+        setTimeout(() => openTutorial(0), 400);
+      } else if (seenCloud && !seenLocal) {
+        localStorage.setItem('guardaroba_tutorial_seen', '1');
+      }
+    }
+
+    // --- DATI DEMO PER ANTEPRIMA LOCALE ---
+    function makeDemoSvg(bg, emoji, label) {
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500"><rect width="400" height="500" fill="${bg}" rx="20"/><text x="200" y="235" text-anchor="middle" font-size="130">${emoji}</text><text x="200" y="340" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="700" fill="#ffffff" opacity="0.92">${label}</text></svg>`
+      );
+    }
+
+    function startLocalPreviewMode() {
+      document.getElementById('previewBanner').style.display = 'block';
+      document.getElementById('syncBadge').textContent = '👁️ Demo';
+      document.getElementById('logoutBtn').style.display = 'none';
+
+      currentUser = { uid: 'preview', displayName: 'Utente Anteprima', email: 'anteprima@locale.demo' };
+      userProfile = { displayName: 'Anteprima', sizeTop: 'M', sizeBottom: '46', sizeShoes: '42', preferredStyle: '3' };
+      wardrobe = [
+        { id: 'demo_1', name: 'Camicia di lino bianca', category: 'camicie', material: 'lino', colorHex: '#f5f0e6', colorName: 'Panna / Ecrù', style: 3, season: 'primavera_estate', isFavorite: true, images: [makeDemoSvg('#334155', '👔', 'Camicia Lino')], schemaV3: true, createdAt: Date.now() - 5000 },
+        { id: 'demo_2', name: 'Chino blu navy', category: 'pantaloni', material: 'cotone', colorHex: '#1e3a8a', colorName: 'Blu Navy', style: 3, season: 'tutte', isFavorite: true, images: [makeDemoSvg('#1e3a8a', '👖', 'Chino Navy')], schemaV3: true, createdAt: Date.now() - 4000 },
+        { id: 'demo_3', name: 'Giubbotto bomber oliva', category: 'giubbotti', material: 'sintetico', colorHex: '#4d5d2b', colorName: 'Verde Oliva', style: 3, season: 'mezza', isFavorite: false, images: [makeDemoSvg('#3f6212', '🧥', 'Bomber Oliva')], schemaV3: true, createdAt: Date.now() - 3000 },
+        { id: 'demo_4', name: 'Sneakers in pelle bianche', category: 'sneakers', material: 'pelle', colorHex: '#ffffff', colorName: 'Bianco', style: 3, season: 'tutte', isFavorite: true, images: [makeDemoSvg('#475569', '👟', 'Sneakers Bianche')], schemaV3: true, createdAt: Date.now() - 2000 },
+        { id: 'demo_5', name: 'Zaino minimal nero', category: 'zaino', material: 'pelle', colorHex: '#18181b', colorName: 'Nero', style: 3, season: 'tutte', isFavorite: false, images: [makeDemoSvg('#18181b', '🎒', 'Zaino Nero')], schemaV3: true, createdAt: Date.now() - 1000 }
+      ];
+
+      hideSplashAfterMinTime(() => {
+        showAppForUser(currentUser);
+        renderProfileUI();
+        updateBadge();
+        renderWardrobe();
+        renderSavedOutfits();
+        maybeShowFirstTimeTutorial();
+      });
+    }
+
     // --- FIREBASE AUTH & FIRESTORE ---
     function setSyncStatus(isSyncing, label = '☁️ Sync') {
+      if (IS_LOCAL_PREVIEW) return;
       const badge = document.getElementById('syncBadge');
       if (!badge) return;
       badge.textContent = isSyncing ? '⏳ Salvo...' : label;
@@ -1669,25 +2116,35 @@ html
     function profileDoc() { return fs.collection('users').doc(currentUser.uid).collection('profile').doc('info'); }
 
     function initFirebaseApp() {
+      if (IS_LOCAL_PREVIEW) {
+        startLocalPreviewMode();
+        return;
+      }
+
       firebase.initializeApp(firebaseConfig);
       auth = firebase.auth();
       fs = firebase.firestore();
 
+      auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
       fs.enablePersistence({ synchronizeTabs: true }).catch(() => {});
 
       auth.onAuthStateChanged((user) => {
         if (user) {
           currentUser = user;
-          showAppForUser(user);
-          startCloudListeners();
+          hideSplashAfterMinTime(() => {
+            showAppForUser(user);
+            startCloudListeners();
+          });
         } else {
           currentUser = null;
           stopCloudListeners();
           wardrobe = [];
           savedOutfits = [];
           userProfile = {};
-          document.getElementById('appShell').style.display = 'none';
-          document.getElementById('authScreen').style.display = 'flex';
+          hideSplashAfterMinTime(() => {
+            document.getElementById('appShell').style.display = 'none';
+            document.getElementById('authScreen').style.display = 'flex';
+          });
         }
       });
     }
@@ -1696,31 +2153,31 @@ html
       document.getElementById('authScreen').style.display = 'none';
       document.getElementById('appShell').style.display = 'block';
 
-      const avatarUrl = user.photoURL || './icon.png';
+      const avatarUrl = user.photoURL || (IS_LOCAL_PREVIEW ? FALLBACK_ICON_SVG : './icon.png');
       document.getElementById('headerAvatar').src = avatarUrl;
       document.getElementById('settingsAvatar').src = avatarUrl;
       document.getElementById('settingsUserName').textContent = user.displayName || 'Utente Google';
       document.getElementById('settingsUserEmail').textContent = user.email || '';
     }
 
-    async function loginWithGoogle() {
+    function loginWithGoogle() {
       if (!auth) return;
       const provider = new firebase.auth.GoogleAuthProvider();
-      try {
-        await auth.signInWithPopup(provider);
-      } catch (err) {
+      // Chiamata diretta nel click (fondamentale per iOS Safari PWA)
+      auth.signInWithPopup(provider).catch((err) => {
         console.error(err);
         if (err.code === 'auth/unauthorized-domain') {
           showToast('Dominio non autorizzato su Firebase!');
         } else if (err.code === 'auth/popup-blocked') {
-          showToast('Popup bloccato dal browser: consenti i popup e riprova.');
+          showToast('Popup bloccato: consenti i popup nelle impostazioni del browser.');
         } else if (err.code !== 'auth/popup-closed-by-user') {
           showToast('Errore durante l\'accesso con Google.');
         }
-      }
+      });
     }
 
     async function logoutGoogle() {
+      if (IS_LOCAL_PREVIEW) return;
       const ok = await showConfirmModal('Esci dall\'account', 'Vuoi disconnetterti da questo dispositivo? I tuoi capi restano al sicuro sul Cloud.', 'Esci', false);
       if (!ok) return;
       await auth.signOut();
@@ -1752,6 +2209,7 @@ html
       unsubProfile = profileDoc().onSnapshot((doc) => {
         userProfile = doc.exists ? doc.data() : {};
         renderProfileUI();
+        maybeShowFirstTimeTutorial();
       });
     }
 
@@ -1816,10 +2274,6 @@ html
       event.preventDefault();
       if (!currentUser) return;
 
-      const btn = document.getElementById('saveProfileBtn');
-      btn.disabled = true;
-      setSyncStatus(true);
-
       const data = {
         displayName: document.getElementById('profDisplayName').value.trim(),
         preferredStyle: document.getElementById('profPreferredStyle').value,
@@ -1832,8 +2286,19 @@ html
         updatedAt: Date.now()
       };
 
+      if (IS_LOCAL_PREVIEW) {
+        userProfile = { ...userProfile, ...data };
+        renderProfileUI();
+        closeProfileModal();
+        showToast('Profilo aggiornato in anteprima! 👤');
+        return;
+      }
+
+      const btn = document.getElementById('saveProfileBtn');
+      btn.disabled = true;
+      setSyncStatus(true);
       try {
-        await profileDoc().set(data);
+        await profileDoc().set(data, { merge: true });
         closeProfileModal();
         showToast('Profilo salvato sul Cloud! 👤');
       } catch (err) {
@@ -1931,7 +2396,7 @@ html
       return (MATERIALS.find(m => m.id === matId) || { label: '' }).label;
     }
 
-    // --- MOTORE MATEMATICO COLORI (HEX -> RGB -> HSL) ---
+    // --- MOTORE MATEMATICO COLORI ---
     function hexToRgb(hex) {
       if (!hex || typeof hex !== 'string') return { r: 128, g: 128, b: 128 };
       let clean = hex.replace('#', '').trim();
@@ -2145,9 +2610,15 @@ html
       if (!item) return;
 
       const updated = { ...item, isFavorite: !item.isFavorite, schemaV3: true };
-      setSyncStatus(true);
-      await clothesCol().doc(String(updated.id)).set(updated);
-      setSyncStatus(false);
+      if (IS_LOCAL_PREVIEW) {
+        wardrobe = wardrobe.map(w => String(w.id) === String(itemId) ? updated : w);
+        updateBadge();
+        renderWardrobe();
+      } else {
+        setSyncStatus(true);
+        await clothesCol().doc(String(updated.id)).set(updated);
+        setSyncStatus(false);
+      }
       showToast(updated.isFavorite ? 'Segnato tra i più usati ⭐' : 'Rimosso dai più usati');
     }
 
@@ -2180,8 +2651,8 @@ html
         grid.style.display = 'block';
         grid.innerHTML = `
           <div class="empty-state">
-            <h3>Il tuo armadio Cloud è vuoto</h3>
-            <p>Aggiungi i tuoi capi oppure importa il file di backup nella scheda <strong>Account</strong>!</p>
+            <h3>Il tuo armadio è vuoto</h3>
+            <p>Aggiungi vestiti, scarpe o borse oppure importa il tuo backup nella scheda <strong>Account</strong>!</p>
             <button type="button" class="btn btn-primary" onclick="openModal()">+ Aggiungi il primo capo</button>
           </div>`;
         return;
@@ -2236,7 +2707,7 @@ html
       }).join('');
     }
 
-    // --- COMPRESSIONE FOTO OTTIMIZZATA PER CLOUD ---
+    // --- COMPRESSIONE FOTO ---
     function compressImageDataUrl(src, maxDim = 680, quality = 0.72) {
       return new Promise((resolve) => {
         const img = new Image();
@@ -2314,7 +2785,7 @@ html
       renderFormThumbs();
     }
 
-    // --- CAMPIONATORE COLORE (CONTAGOCCE SU CANVAS) ---
+    // --- CAMPIONATORE COLORE ---
     function openColorSampler(photoIdx = 0) {
       if (currentImages.length === 0) {
         showToast('Carica almeno una foto prima di campionare il colore!');
@@ -2477,7 +2948,7 @@ html
         currentImages = [...getItemImages(item)];
       } else {
         document.getElementById('modalTitle').textContent = 'Aggiungi nuovo capo';
-        document.getElementById('itemCategory').value = 'tshirt';
+        document.getElementById('itemCategory').value = activeMacroFilter === 'shoes' ? 'sneakers' : (activeMacroFilter === 'bags' ? 'zaino' : 'tshirt');
         document.getElementById('itemMaterial').value = 'cotone';
         document.getElementById('itemStyle').value = userProfile.preferredStyle && userProfile.preferredStyle !== 'all' ? String(userProfile.preferredStyle) : '2';
         document.getElementById('itemSeason').value = 'tutte';
@@ -2520,6 +2991,16 @@ html
         createdAt: existing ? existing.createdAt : Date.now()
       };
 
+      if (IS_LOCAL_PREVIEW) {
+        if (existing) wardrobe = wardrobe.map(w => String(w.id) === String(item.id) ? item : w);
+        else wardrobe.unshift(item);
+        closeModal();
+        updateBadge();
+        renderWardrobe();
+        showToast('Salvato in anteprima!');
+        return;
+      }
+
       if (JSON.stringify(item).length > 900000) {
         const recomp = [];
         for (const imgSrc of item.images) {
@@ -2551,8 +3032,16 @@ html
 
     async function deleteItem(id) {
       if (!currentUser) return;
-      const confirmed = await showConfirmModal('Elimina capo', 'Vuoi davvero eliminare questo capo dal tuo armadio Cloud?', 'Elimina', true);
+      const confirmed = await showConfirmModal('Elimina capo', 'Vuoi davvero eliminare questo capo dal tuo armadio?', 'Elimina', true);
       if (!confirmed) return;
+
+      if (IS_LOCAL_PREVIEW) {
+        wardrobe = wardrobe.filter(i => String(i.id) !== String(id));
+        updateBadge();
+        renderWardrobe();
+        showToast('Capo rimosso in anteprima.');
+        return;
+      }
 
       const target = wardrobe.find(i => String(i.id) === String(id));
       const docId = String(target ? target.id : id);
@@ -2562,7 +3051,7 @@ html
       showToast('Capo eliminato.');
     }
 
-    // --- MOTORE DI ABBINAMENTO E REROLL ---
+    // --- MOTORE DI ABBINAMENTO (CON SCARPE E BORSE, OTTIMIZZATO) ---
     function autoToggleJacket() {
       const season = document.getElementById('genSeason').value;
       document.getElementById('genIncludeJacket').checked = (season !== 'estivo');
@@ -2612,11 +3101,8 @@ html
       };
 
       if ((compat[targetSeason] || []).includes(itemSeason)) return 4;
-
       if ((targetSeason === 'estivo' && ['invernale', 'autunno_inverno'].includes(itemSeason)) ||
-          (targetSeason === 'invernale' && ['estivo', 'primavera_estate'].includes(itemSeason))) {
-        return -12;
-      }
+          (targetSeason === 'invernale' && ['estivo', 'primavera_estate'].includes(itemSeason))) return -12;
       return -2;
     }
 
@@ -2626,53 +3112,60 @@ html
       return 0;
     }
 
-    function scoreCombination(b, t, o, { targetStyle, targetSeason, usageMode }) {
-      let score = 0;
-
-      score += getSeasonScore(b.season, targetSeason);
-      score += getSeasonScore(t.season, targetSeason);
-      if (o) score += getSeasonScore(o.season, targetSeason);
-
+    function scoreIndividualItem(item, { targetStyle, targetSeason, usageMode }) {
+      let s = getSeasonScore(item.season, targetSeason) + getUsageScore(item, usageMode);
       if (targetStyle !== 'all') {
-        const ts = Number(targetStyle);
-        const diffB = Math.abs(b.style - ts);
-        const diffT = Math.abs(t.style - ts);
-        score += (diffB === 0 ? 5 : diffB === 1 ? 2 : -6);
-        score += (diffT === 0 ? 5 : diffT === 1 ? 2 : -6);
-        if (o) {
-          const diffO = Math.abs(o.style - ts);
-          score += (diffO === 0 ? 4 : diffO === 1 ? 1 : -5);
-        }
+        const diff = Math.abs(item.style - Number(targetStyle));
+        s += (diff === 0 ? 5 : diff === 1 ? 2 : -6);
       }
+      return s;
+    }
+
+    function scoreFullCombo(combo, opts) {
+      const { bottom: b, top: t, outer: o, shoes: sh, bag: bg } = combo;
+      let score = scoreIndividualItem(b, opts) + scoreIndividualItem(t, opts);
       if (Math.abs(b.style - t.style) >= 2) score -= 7;
-      if (o && (Math.abs(o.style - t.style) >= 3 || Math.abs(o.style - b.style) >= 3)) score -= 5;
-
-      if (b.category === 'pantaloncini' && o && ['cappotti', 'giubbotti_invernali'].includes(o.category)) {
-        score -= 12;
-      }
-
       score += getColorScore(t, b) * 1.5;
+
       if (o) {
-        score += getColorScore(o, t);
-        score += getColorScore(o, b);
+        score += scoreIndividualItem(o, opts);
+        if (Math.abs(o.style - t.style) >= 3 || Math.abs(o.style - b.style) >= 3) score -= 5;
+        if (b.category === 'pantaloncini' && ['cappotti', 'giubbotti_invernali'].includes(o.category)) score -= 12;
+        score += getColorScore(o, t) + getColorScore(o, b);
       }
 
-      score += getUsageScore(b, usageMode);
-      score += getUsageScore(t, usageMode);
-      if (o) score += getUsageScore(o, usageMode);
+      if (sh) {
+        score += scoreIndividualItem(sh, opts);
+        if (Math.abs(sh.style - b.style) >= 2) score -= 6;
+        if (sh.category === 'sandali' && o && ['cappotti', 'giubbotti_invernali'].includes(o.category)) score -= 12;
+        score += getColorScore(sh, b) + getColorScore(sh, t) * 0.6;
+      }
+
+      if (bg) {
+        score += scoreIndividualItem(bg, opts);
+        if (Math.abs(bg.style - t.style) >= 3) score -= 5;
+        score += getColorScore(bg, t) * 0.8 + (sh ? getColorScore(bg, sh) * 0.9 : 0);
+      }
 
       return score;
     }
 
     function runOutfitEngine(customLocks = locks, onlySingleSlot = null) {
-      const targetStyle = document.getElementById('genStyle').value;
-      const targetSeason = document.getElementById('genSeason').value;
-      const usageMode = document.getElementById('genUsage').value;
+      const opts = {
+        targetStyle: document.getElementById('genStyle').value,
+        targetSeason: document.getElementById('genSeason').value,
+        usageMode: document.getElementById('genUsage').value
+      };
       const includeJacket = document.getElementById('genIncludeJacket').checked;
+      const includeShoes = document.getElementById('genIncludeShoes').checked;
+      const includeBag = document.getElementById('genIncludeBag').checked;
 
-      const bottoms = wardrobe.filter(i => getCategoryInfo(i.category).slot === 'bottom');
-      const tops = wardrobe.filter(i => getCategoryInfo(i.category).slot === 'top');
-      const outers = wardrobe.filter(i => getCategoryInfo(i.category).slot === 'outer');
+      const bySlot = (slot) => wardrobe.filter(i => getCategoryInfo(i.category).slot === slot);
+      const bottoms = bySlot('bottom');
+      const tops = bySlot('top');
+      const outers = bySlot('outer');
+      const shoesList = bySlot('shoes');
+      const bagsList = bySlot('bag');
 
       if (tops.length === 0 || bottoms.length === 0) {
         document.getElementById('outfitResultArea').innerHTML = `
@@ -2685,16 +3178,45 @@ html
 
       const candBottoms = (customLocks.bottom && currentOutfit.bottom) ? [currentOutfit.bottom] : bottoms;
       const candTops = (customLocks.top && currentOutfit.top) ? [currentOutfit.top] : tops;
-      const candOuters = (!includeJacket || outers.length === 0)
-        ? [null]
-        : ((customLocks.outer && currentOutfit.outer) ? [currentOutfit.outer] : outers);
+      const candOuters = (!includeJacket || outers.length === 0) ? [null] : ((customLocks.outer && currentOutfit.outer) ? [currentOutfit.outer] : outers);
+      const candShoes = (!includeShoes || shoesList.length === 0) ? [null] : ((customLocks.shoes && currentOutfit.shoes) ? [currentOutfit.shoes] : shoesList);
+      const candBags = (!includeBag || bagsList.length === 0) ? [null] : ((customLocks.bag && currentOutfit.bag) ? [currentOutfit.bag] : bagsList);
 
-      let scoredCombos = [];
+      // Step 1: migliori coppie base (bottom + top) per velocità istantanea
+      let basePairs = [];
       for (const b of candBottoms) {
         for (const t of candTops) {
-          for (const o of candOuters) {
-            const score = scoreCombination(b, t, o, { targetStyle, targetSeason, usageMode });
-            scoredCombos.push({ top: t, bottom: b, outer: o, score });
+          let pairScore = scoreIndividualItem(b, opts) + scoreIndividualItem(t, opts) + getColorScore(t, b) * 1.5;
+          if (Math.abs(b.style - t.style) >= 2) pairScore -= 7;
+          basePairs.push({ bottom: b, top: t, score: pairScore });
+        }
+      }
+      basePairs.sort((a, b) => b.score - a.score);
+      const topBasePairs = basePairs.slice(0, 24);
+
+      const pickTopN = (list, n, refTop, refBottom) => {
+        if (list.length <= n) return list;
+        return [...list].sort((a, b) => {
+          const sa = scoreIndividualItem(a, opts) + getColorScore(a, refTop) + getColorScore(a, refBottom);
+          const sb = scoreIndividualItem(b, opts) + getColorScore(b, refTop) + getColorScore(b, refBottom);
+          return sb - sa;
+        }).slice(0, n);
+      };
+
+      // Step 2: combinazioni complete con giubbotto, scarpe e borsa
+      let scoredCombos = [];
+      const limitExtra = onlySingleSlot ? 20 : 4;
+      for (const pair of topBasePairs) {
+        const subOuters = candOuters[0] === null ? [null] : pickTopN(candOuters, limitExtra, pair.top, pair.bottom);
+        const subShoes = candShoes[0] === null ? [null] : pickTopN(candShoes, limitExtra, pair.top, pair.bottom);
+        const subBags = candBags[0] === null ? [null] : pickTopN(candBags, limitExtra, pair.top, pair.bottom);
+
+        for (const o of subOuters) {
+          for (const sh of subShoes) {
+            for (const bg of subBags) {
+              const combo = { top: pair.top, bottom: pair.bottom, outer: o, shoes: sh, bag: bg };
+              scoredCombos.push({ ...combo, score: scoreFullCombo(combo, opts) });
+            }
           }
         }
       }
@@ -2704,12 +3226,12 @@ html
       let candidateCombos = scoredCombos;
       if (currentOutfit.top && currentOutfit.bottom) {
         const different = scoredCombos.filter(c => {
-          if (onlySingleSlot) {
-            return c[onlySingleSlot]?.id !== currentOutfit[onlySingleSlot]?.id;
-          }
+          if (onlySingleSlot) return c[onlySingleSlot]?.id !== currentOutfit[onlySingleSlot]?.id;
           return c.top.id !== currentOutfit.top.id ||
                  c.bottom.id !== currentOutfit.bottom.id ||
-                 (c.outer?.id !== currentOutfit.outer?.id);
+                 c.outer?.id !== currentOutfit.outer?.id ||
+                 c.shoes?.id !== currentOutfit.shoes?.id ||
+                 c.bag?.id !== currentOutfit.bag?.id;
         });
 
         if (different.length > 0) {
@@ -2727,11 +3249,11 @@ html
       const chosen = topPool[Math.floor(Math.random() * topPool.length)];
 
       lastRerolledSlots = [];
-      if (chosen.top.id !== currentOutfit.top?.id) lastRerolledSlots.push('top');
-      if (chosen.bottom.id !== currentOutfit.bottom?.id) lastRerolledSlots.push('bottom');
-      if (chosen.outer?.id !== currentOutfit.outer?.id) lastRerolledSlots.push('outer');
+      ['top', 'bottom', 'outer', 'shoes', 'bag'].forEach(k => {
+        if (chosen[k]?.id !== currentOutfit[k]?.id) lastRerolledSlots.push(k);
+      });
 
-      currentOutfit = { top: chosen.top, bottom: chosen.bottom, outer: chosen.outer };
+      currentOutfit = { top: chosen.top, bottom: chosen.bottom, outer: chosen.outer, shoes: chosen.shoes, bag: chosen.bag };
       renderGeneratedOutfit();
     }
 
@@ -2739,8 +3261,8 @@ html
 
     function rerollUnlocked() {
       if (!currentOutfit.top || !currentOutfit.bottom) { generateOutfit(); return; }
-      const hasOuter = Boolean(currentOutfit.outer && document.getElementById('genIncludeJacket').checked);
-      const allLocked = locks.top && locks.bottom && (!hasOuter || locks.outer);
+      const activeKeys = ['top', 'bottom', 'outer', 'shoes', 'bag'].filter(k => Boolean(currentOutfit[k]));
+      const allLocked = activeKeys.every(k => locks[k]);
       if (allLocked) {
         showToast('Tutti i capi sono bloccati! Sblocca almeno un capo per fare il reroll.');
         return;
@@ -2754,7 +3276,13 @@ html
         showToast('Questo capo è bloccato: sbloccalo prima di cambiarlo!');
         return;
       }
-      const tempLocks = { top: slotKey !== 'top', bottom: slotKey !== 'bottom', outer: slotKey !== 'outer' };
+      const tempLocks = {
+        top: slotKey !== 'top',
+        bottom: slotKey !== 'bottom',
+        outer: slotKey !== 'outer',
+        shoes: slotKey !== 'shoes',
+        bag: slotKey !== 'bag'
+      };
       runOutfitEngine(tempLocks, slotKey);
     }
 
@@ -2769,9 +3297,11 @@ html
       if (!currentOutfit.top || !currentOutfit.bottom) return;
 
       const slots = [
-        { key: 'outer', label: 'Giubbotto / Esterno', item: currentOutfit.outer },
-        { key: 'top', label: 'Parte Superiore', item: currentOutfit.top },
-        { key: 'bottom', label: 'Parte Inferiore', item: currentOutfit.bottom }
+        { key: 'outer', label: '🧥 Giubbotto', item: currentOutfit.outer },
+        { key: 'top', label: '👕 Parte Superiore', item: currentOutfit.top },
+        { key: 'bottom', label: '👖 Parte Inferiore', item: currentOutfit.bottom },
+        { key: 'shoes', label: '👟 Scarpe', item: currentOutfit.shoes },
+        { key: 'bag', label: '👜 Borsa / Zaino', item: currentOutfit.bag }
       ].filter(s => s.item !== null);
 
       const styleLabel = document.getElementById('genStyle').selectedOptions[0].text;
@@ -2809,7 +3339,7 @@ html
                   <div class="slot-header-actions">
                     ${!isLocked ? `<button type="button" class="lock-btn" onclick="rerollSingleSlot('${s.key}')" title="Cambia solo questo capo">🎲</button>` : ''}
                     <button type="button" class="lock-btn" onclick="toggleLock('${s.key}')">
-                      ${isLocked ? '🔒 Bloccato' : '🔓 Blocca'}
+                      ${isLocked ? '🔒' : '🔓'}
                     </button>
                   </div>
                 </div>
@@ -2856,9 +3386,23 @@ html
       const outfit = {
         id: 'outfit_' + Date.now(),
         name,
-        itemIds: [currentOutfit.outer?.id, currentOutfit.top.id, currentOutfit.bottom.id].filter(Boolean),
+        itemIds: [
+          currentOutfit.outer?.id,
+          currentOutfit.top.id,
+          currentOutfit.bottom.id,
+          currentOutfit.shoes?.id,
+          currentOutfit.bag?.id
+        ].filter(Boolean),
         createdAt: Date.now()
       };
+
+      if (IS_LOCAL_PREVIEW) {
+        savedOutfits.unshift(outfit);
+        closeSaveLookModal();
+        renderSavedOutfits();
+        showToast('Look salvato in anteprima! ❤️');
+        return;
+      }
 
       setSyncStatus(true);
       await outfitsCol().doc(outfit.id).set(outfit);
@@ -2909,6 +3453,13 @@ html
         const confirmed = await showConfirmModal('Elimina look salvato', 'Vuoi davvero eliminare questo look dai tuoi preferiti?', 'Elimina', true);
         if (!confirmed) return;
 
+        if (IS_LOCAL_PREVIEW) {
+          savedOutfits = savedOutfits.filter(o => String(o.id) !== String(id));
+          renderSavedOutfits();
+          showToast('Look rimosso.');
+          return;
+        }
+
         const target = savedOutfits.find(o => String(o.id) === String(id));
         const docId = String(target ? target.id : id);
 
@@ -2925,7 +3476,7 @@ html
     // --- BACKUP ESPORTA / IMPORTA ---
     function exportBackup() {
       const data = {
-        version: 6,
+        version: 7,
         exportedAt: new Date().toISOString(),
         profile: userProfile,
         clothes: wardrobe,
@@ -2950,19 +3501,31 @@ html
         if (!Array.isArray(data.clothes)) throw new Error('File non valido');
 
         const confirmed = await showConfirmModal(
-          'Importa Backup nel Cloud',
-          `Trovati ${data.clothes.length} capi e ${(data.outfits || []).length} look salvati. Vuoi caricarli sul tuo account Cloud?`,
+          'Importa Backup',
+          `Trovati ${data.clothes.length} capi e ${(data.outfits || []).length} look salvati. Vuoi importarli?`,
           'Importa tutto',
           false
         );
         if (!confirmed) return;
+
+        if (IS_LOCAL_PREVIEW) {
+          wardrobe = data.clothes.map(normalizeItem);
+          savedOutfits = data.outfits || [];
+          if (data.profile) userProfile = data.profile;
+          renderProfileUI();
+          updateBadge();
+          renderWardrobe();
+          renderSavedOutfits();
+          showToast('Backup caricato in anteprima!');
+          return;
+        }
 
         setSyncStatus(true);
         let done = 0;
         const total = data.clothes.length + (data.outfits || []).length;
 
         if (data.profile && Object.keys(data.profile).length > 0) {
-          await profileDoc().set(data.profile);
+          await profileDoc().set(data.profile, { merge: true });
         }
 
         for (const rawItem of data.clothes) {
@@ -2970,9 +3533,7 @@ html
           if (JSON.stringify(item).length > 850000) {
             const imgs = getItemImages(item);
             const recomp = [];
-            for (const src of imgs) {
-              recomp.push(await compressImageDataUrl(src, 620, 0.68));
-            }
+            for (const src of imgs) recomp.push(await compressImageDataUrl(src, 620, 0.68));
             item.images = recomp;
             delete item.image;
           }
@@ -3002,12 +3563,23 @@ html
     async function clearAllData() {
       if (!currentUser) return;
       const confirmed = await showConfirmModal(
-        'Svuota tutto il Cloud',
-        'ATTENZIONE: Questa operazione cancellerà TUTTI i capi e i look salvati dal tuo account Cloud. Vuoi continuare?',
+        'Svuota tutto',
+        'ATTENZIONE: Questa operazione cancellerà TUTTI i capi e i look salvati. Vuoi continuare?',
         'Svuota tutto',
         true
       );
       if (!confirmed) return;
+
+      if (IS_LOCAL_PREVIEW) {
+        wardrobe = [];
+        savedOutfits = [];
+        currentOutfit = { top: null, bottom: null, outer: null, shoes: null, bag: null };
+        updateBadge();
+        renderWardrobe();
+        renderSavedOutfits();
+        showToast('Dati di anteprima svuotati.');
+        return;
+      }
 
       setSyncStatus(true);
       const batchSize = 400;
@@ -3022,7 +3594,7 @@ html
         await batch.commit();
       }
 
-      currentOutfit = { top: null, bottom: null, outer: null };
+      currentOutfit = { top: null, bottom: null, outer: null, shoes: null, bag: null };
       setSyncStatus(false);
       showToast('Tutti i dati sono stati cancellati dal Cloud.');
     }
