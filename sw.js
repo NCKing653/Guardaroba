@@ -1,4 +1,4 @@
-const CACHE_NAME = 'guardaroba-shell-v1';
+const CACHE_NAME = 'guardaroba-shell-v2';
 const SHELL_FILES = [
   './',
   './index.html',
@@ -32,7 +32,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    fetch(req)
+    fetch(req.url, { cache: 'no-cache' })
       .then((res) => {
         if (res && res.status === 200) {
           const copy = res.clone();
