@@ -1,4 +1,4 @@
-```html
+html
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -149,7 +149,7 @@
     }
 
     .logo {
-      font-size: 1.08rem;
+      font-size: 1.1rem;
       font-weight: 800;
       letter-spacing: -0.4px;
       display: flex;
@@ -171,52 +171,50 @@
     .header-right {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       flex-shrink: 0;
     }
-
-    .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 1.05rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.12s;
-    }
-    .icon-btn:active { transform: scale(0.94); }
 
     .sync-pill {
       font-size: 0.72rem;
       font-weight: 600;
-      padding: 4px 8px;
+      padding: 4px 9px;
       border-radius: 99px;
       background: var(--sync-bg);
       color: var(--sync-text);
     }
     .sync-pill.syncing { background: var(--fav-tag-bg); color: var(--fav-tag-text); }
 
-    .user-avatar-btn {
-      width: 36px;
+    .user-profile-chip {
       height: 36px;
-      border-radius: 50%;
-      border: 2px solid var(--border);
-      overflow: hidden;
-      cursor: pointer;
+      border-radius: 99px;
+      border: 1px solid var(--border);
       background: var(--surface-2);
-      padding: 0;
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 2px;
+      font-size: 0.82rem;
+      font-weight: 600;
       flex-shrink: 0;
+      transition: background 0.15s;
     }
-    .user-avatar-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .user-profile-chip:hover { filter: brightness(0.95); }
+    .user-profile-chip img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .desktop-only { display: inline; }
 
     main {
       max-width: 1050px;
-      margin: 14px auto;
+      margin: 16px auto;
       padding: 0 14px;
     }
 
@@ -281,7 +279,7 @@
     .btn-danger { background: var(--danger-soft); color: var(--danger-text); }
     .btn-danger:hover { filter: brightness(0.95); }
     .btn-danger-solid { background: var(--danger); color: #fff; }
-    .btn-sm { padding: 7px 11px; font-size: 0.82rem; border-radius: 8px; }
+    .btn-sm { padding: 7px 11px; font-size: 0.82rem; border-radius: 8px; height: 36px; }
 
     /* Views */
     .view { display: none; animation: fadeIn 0.2s ease; }
@@ -298,7 +296,7 @@
       margin-bottom: 14px;
     }
 
-    /* Filter Bar Mobile-First */
+    /* Filter Bar */
     .wardrobe-top-bar {
       display: flex;
       align-items: center;
@@ -510,7 +508,7 @@
       margin-top: auto;
       padding-top: 6px;
     }
-    .item-actions button { flex: 1; }
+    .item-actions button { flex: 1; height: auto; }
 
     .empty-state {
       text-align: center;
@@ -963,6 +961,10 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
+    @media (min-width: 601px) {
+      .user-profile-chip { padding-right: 11px; }
+    }
+
     @media (min-width: 720px) {
       .filter-pills { flex-wrap: wrap; }
       .sub-filters-panel { display: block; }
@@ -973,7 +975,7 @@
       .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .form-grid { grid-template-columns: 1fr; }
       .sync-pill { display: none; }
-      .logo-text { display: none; }
+      .desktop-only { display: none; }
       .outfit-stage { grid-template-columns: 1fr; }
       .modal { padding: 16px; max-height: 92vh; }
       select, input[type="text"], textarea { font-size: 16px; }
@@ -1013,15 +1015,20 @@
       <div class="header-inner">
         <div class="logo">
           <span>🧥</span>
-          <span class="logo-text">Guardaroba</span>
+          <span class="desktop-only">Il Mio Guardaroba</span>
           <span class="stats-badge" id="totalCountBadge">0 capi</span>
         </div>
         <div class="header-right">
           <span class="sync-pill" id="syncBadge">☁️ Sync</span>
-          <button type="button" class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Cambia tema Chiaro/Scuro">🌙</button>
-          <button type="button" class="btn btn-primary btn-sm" onclick="openModal()">+ Capo</button>
-          <button type="button" class="user-avatar-btn" onclick="openProfileModal()" title="Il Mio Profilo">
+          <button type="button" class="btn btn-outline btn-sm" id="themeToggleBtn" onclick="toggleTheme()" title="Cambia tema Chiaro/Scuro">
+            🌙 <span class="desktop-only">Dark Mode</span>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openModal()">
+            + <span class="desktop-only">Aggiungi </span>Capo
+          </button>
+          <button type="button" class="user-profile-chip" onclick="openProfileModal()" title="Il Mio Profilo">
             <img id="headerAvatar" src="./icon.png" alt="Profilo" />
+            <span class="desktop-only" id="headerProfileLabel">Profilo</span>
           </button>
         </div>
       </div>
@@ -1435,7 +1442,6 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 
   <script>
-    // Configurazione Firebase personale
     const firebaseConfig = {
       apiKey: "AIzaSyBRfmdUxPj0MRH7ZXu8Efd0BJoHQByxYO4",
       authDomain: "mio-guardaroba.firebaseapp.com",
@@ -1456,7 +1462,11 @@
       if (meta) meta.setAttribute('content', isDark ? '#181b22' : '#f6f7f9');
 
       const headerBtn = document.getElementById('themeToggleBtn');
-      if (headerBtn) headerBtn.textContent = isDark ? '☀️' : '🌙';
+      if (headerBtn) {
+        headerBtn.innerHTML = isDark
+          ? '☀️ <span class="desktop-only">Tema Chiaro</span>'
+          : '🌙 <span class="desktop-only">Dark Mode</span>';
+      }
 
       const settingsBtn = document.getElementById('settingsThemeBtn');
       if (settingsBtn) settingsBtn.textContent = isDark ? '☀️ Passa a Tema Chiaro' : '🌙 Attiva Dark Mode';
@@ -1471,7 +1481,9 @@
 
     // --- REGISTRAZIONE SERVICE WORKER (PWA) ---
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch((err) => console.warn('SW:', err));
+      navigator.serviceWorker.register('./sw.js')
+        .then((reg) => { reg.update().catch(() => {}); })
+        .catch((err) => console.warn('SW:', err));
     }
 
     let deferredInstallPrompt = null;
@@ -1753,8 +1765,8 @@
     function renderProfileUI() {
       const nameToDisplay = userProfile.displayName || currentUser?.displayName || 'Utente Google';
       document.getElementById('settingsUserName').textContent = nameToDisplay;
+      document.getElementById('headerProfileLabel').textContent = userProfile.displayName ? userProfile.displayName.split(' ')[0] : 'Profilo';
 
-      // Imposta stile preferito nel generatore se definito
       if (userProfile.preferredStyle) {
         const genStyle = document.getElementById('genStyle');
         if (genStyle) genStyle.value = String(userProfile.preferredStyle);
@@ -3039,4 +3051,3 @@
   </script>
 </body>
 </html>
-```
