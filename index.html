@@ -1,9 +1,10 @@
+```html
 <!DOCTYPE html>
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" id="metaThemeColor" content="#f6f7f9" />
+  <meta name="theme-color" id="metaThemeColor" content="#faf9f7" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -12,73 +13,98 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon.png" />
   <link rel="apple-touch-icon" sizes="512x512" href="./icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f7f9;
+      --bg: #faf9f7;
       --card: #ffffff;
-      --surface-2: #f1f3f5;
-      --text: #18181b;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --primary: #18181b;
+      --surface-2: #f3f1ee;
+      --surface-3: #e8e5e0;
+      --glass: rgba(250, 249, 247, 0.82);
+      --glass-strong: rgba(255, 255, 255, 0.88);
+      --text: #141416;
+      --muted: #71717a;
+      --border: rgba(20, 20, 22, 0.08);
+      --border-strong: rgba(20, 20, 22, 0.14);
+      --primary: #141416;
       --primary-text: #ffffff;
-      --primary-hover: #3f3f46;
-      --accent: #2563eb;
-      --gold: #eab308;
+      --primary-hover: #2c2c30;
+      --accent: #881337;
+      --accent-soft: rgba(136, 19, 55, 0.09);
+      --accent-text: #881337;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
       --danger: #dc2626;
-      --danger-soft: #fee2e2;
-      --danger-text: #dc2626;
-      --banner-bg: #eff6ff;
-      --banner-text: #1e40af;
-      --fav-box-bg: #fefce8;
-      --fav-box-border: #fde047;
-      --fav-tag-bg: #fef9c3;
-      --fav-tag-text: #854d0e;
-      --sync-bg: #dcfce7;
-      --sync-text: #166534;
-      --radius: 14px;
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      --danger-soft: rgba(220, 38, 38, 0.09);
+      --danger-text: #b91c1c;
+      --sync-dot: #16a34a;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow-sm: 0 2px 10px rgba(20, 20, 22, 0.04);
+      --shadow: 0 8px 28px rgba(20, 20, 22, 0.06);
+      --shadow-float: 0 12px 36px rgba(20, 20, 22, 0.12);
       color-scheme: light;
     }
 
     [data-theme="dark"] {
-      --bg: #0f1115;
-      --card: #181b22;
-      --surface-2: #222631;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --border: #2c313d;
-      --primary: #f3f4f6;
-      --primary-text: #111827;
-      --primary-hover: #d1d5db;
-      --accent: #3b82f6;
+      --bg: #0b0c0e;
+      --card: #13151a;
+      --surface-2: #1c1f26;
+      --surface-3: #262a34;
+      --glass: rgba(11, 12, 14, 0.82);
+      --glass-strong: rgba(19, 21, 26, 0.88);
+      --text: #f4f4f5;
+      --muted: #8e929c;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --primary: #f4f4f5;
+      --primary-text: #0b0c0e;
+      --primary-hover: #d4d4d8;
+      --accent: #e11d48;
+      --accent-soft: rgba(225, 29, 72, 0.14);
+      --accent-text: #fb7185;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.16);
       --danger: #ef4444;
-      --danger-soft: #451a1a;
+      --danger-soft: rgba(239, 68, 68, 0.14);
       --danger-text: #fca5a5;
-      --banner-bg: #172554;
-      --banner-text: #bfdbfe;
-      --fav-box-bg: #2e2612;
-      --fav-box-border: #854d0e;
-      --fav-tag-bg: #422006;
-      --fav-tag-text: #fde047;
-      --sync-bg: #064e3b;
-      --sync-text: #a7f3d0;
-      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      --sync-dot: #22c55e;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
+      --shadow-float: 0 14px 40px rgba(0, 0, 0, 0.55);
       color-scheme: dark;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: calc(88px + env(safe-area-inset-bottom));
-      transition: background-color 0.2s, color 0.2s;
+      padding-bottom: calc(104px + env(safe-area-inset-bottom));
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* --- SPLASH SCREEN ANIMATA --- */
+    .ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ico svg {
+      display: block;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* --- SPLASH SCREEN --- */
     .splash-screen {
       position: fixed;
       inset: 0;
@@ -88,90 +114,84 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 16px;
+      gap: 18px;
       padding: 24px;
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1), transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .splash-screen.hidden {
       opacity: 0;
-      transform: scale(1.04);
+      transform: scale(1.03);
       pointer-events: none;
     }
 
     .splash-logo-wrap {
-      width: 96px;
-      height: 96px;
+      width: 84px;
+      height: 84px;
       border-radius: 24px;
       overflow: hidden;
-      box-shadow: 0 14px 34px rgba(136, 19, 55, 0.32);
-      animation: splashPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      box-shadow: 0 16px 40px rgba(136, 19, 55, 0.28);
+      animation: splashPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-
-    .splash-logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .splash-logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .splash-title {
-      font-size: 1.4rem;
-      font-weight: 800;
-      letter-spacing: -0.4px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
       opacity: 0;
-      animation: splashSlideUp 0.55s 0.18s ease forwards;
+      animation: splashSlideUp 0.55s 0.16s ease forwards;
     }
 
     .splash-subtitle {
-      font-size: 0.85rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--muted);
-      margin-top: -10px;
+      margin-top: -12px;
       opacity: 0;
-      animation: splashSlideUp 0.55s 0.28s ease forwards;
+      animation: splashSlideUp 0.55s 0.26s ease forwards;
     }
 
     .splash-bar-track {
-      width: 150px;
-      height: 4px;
-      background: var(--border);
+      width: 120px;
+      height: 2px;
+      background: var(--border-strong);
       border-radius: 99px;
       overflow: hidden;
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
     .splash-bar-fill {
-      width: 45%;
+      width: 42%;
       height: 100%;
-      background: linear-gradient(90deg, #881337, var(--accent));
+      background: var(--accent);
       border-radius: 99px;
-      animation: splashSweep 1.1s ease-in-out infinite;
+      animation: splashSweep 1.05s ease-in-out infinite;
     }
 
     @keyframes splashPop {
-      0% { opacity: 0; transform: scale(0.65) rotate(-6deg); }
-      70% { opacity: 1; transform: scale(1.06) rotate(1deg); }
-      100% { opacity: 1; transform: scale(1) rotate(0); }
+      0% { opacity: 0; transform: scale(0.72); }
+      100% { opacity: 1; transform: scale(1); }
     }
-
     @keyframes splashSlideUp {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
     @keyframes splashSweep {
       0% { transform: translateX(-110%); }
-      100% { transform: translateX(260%); }
+      100% { transform: translateX(270%); }
     }
 
     /* Preview Banner */
     .preview-banner {
-      background: #881337;
+      background: var(--accent);
       color: #fff;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 600;
+      letter-spacing: 0.01em;
       text-align: center;
-      padding: calc(6px + env(safe-area-inset-top)) 12px 6px;
+      padding: calc(7px + env(safe-area-inset-top)) 14px 7px;
       display: none;
     }
 
@@ -187,82 +207,108 @@
     .auth-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 34px 26px;
+      border-radius: 26px;
+      padding: 40px 28px;
       width: 100%;
-      max-width: 420px;
+      max-width: 400px;
       text-align: center;
       box-shadow: var(--shadow);
     }
 
     .auth-icon {
-      width: 76px;
-      height: 76px;
-      border-radius: 18px;
-      margin: 0 auto 16px;
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      margin: 0 auto 20px;
       display: block;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+      box-shadow: 0 10px 26px rgba(136, 19, 55, 0.22);
     }
 
-    .auth-card h1 { font-size: 1.45rem; margin-bottom: 8px; }
-    .auth-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 24px; }
+    .auth-card h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
+    .auth-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 28px; }
 
     .google-btn {
       width: 100%;
       padding: 13px 18px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
       background: var(--card);
       color: var(--text);
-      font-size: 0.96rem;
-      font-weight: 700;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-      transition: background 0.15s, transform 0.1s;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.18s;
     }
-    .google-btn:hover { background: var(--surface-2); }
-    .google-btn:active { transform: scale(0.99); }
+    .google-btn:hover { background: var(--surface-2); transform: translateY(-1px); }
 
-    .auth-note { margin-top: 18px; font-size: 0.78rem; color: var(--muted); }
+    .auth-note {
+      margin-top: 22px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
 
-    /* Header */
+    /* Header (Frosted Minimal) */
     header {
-      background: var(--card);
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 50;
-      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
     }
 
     .header-inner {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .logo {
-      font-size: 1.1rem;
-      font-weight: 800;
-      letter-spacing: -0.4px;
+    .brand {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 10px;
       min-width: 0;
     }
 
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #881337, #4c0519);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(136, 19, 55, 0.24);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
     .stats-badge {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       background: var(--surface-2);
       color: var(--muted);
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 99px;
       font-weight: 600;
       white-space: nowrap;
@@ -275,36 +321,50 @@
       flex-shrink: 0;
     }
 
-    .sync-pill {
-      font-size: 0.72rem;
+    .sync-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
       font-weight: 600;
-      padding: 4px 9px;
+      color: var(--muted);
+      padding: 5px 10px;
       border-radius: 99px;
-      background: var(--sync-bg);
-      color: var(--sync-text);
+      background: var(--surface-2);
     }
-    .sync-pill.syncing { background: var(--fav-tag-bg); color: var(--fav-tag-text); }
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sync-dot);
+    }
+    .sync-indicator.syncing .sync-dot {
+      background: var(--gold);
+      animation: pulseDot 0.9s infinite;
+    }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
     .user-profile-chip {
       height: 36px;
       border-radius: 99px;
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: var(--card);
       color: var(--text);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 2px;
+      gap: 8px;
+      padding: 3px;
+      font-family: inherit;
       font-size: 0.82rem;
       font-weight: 600;
       flex-shrink: 0;
-      transition: background 0.15s;
+      transition: all 0.15s;
     }
-    .user-profile-chip:hover { filter: brightness(0.95); }
+    .user-profile-chip:hover { border-color: var(--border-strong); background: var(--surface-2); }
     .user-profile-chip img {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       object-fit: cover;
       display: block;
@@ -313,86 +373,106 @@
     .desktop-only { display: inline; }
 
     main {
-      max-width: 1080px;
-      margin: 16px auto;
-      padding: 0 14px;
+      max-width: 1120px;
+      margin: 20px auto;
+      padding: 0 16px;
     }
 
-    /* Navigation Tabs */
-    .nav-bar {
+    /* Floating Glass Bottom Dock */
+    .nav-dock-wrap {
       position: fixed;
-      bottom: 0;
+      bottom: calc(12px + env(safe-area-inset-bottom));
       left: 0;
       right: 0;
-      background: var(--card);
-      border-top: 1px solid var(--border);
+      z-index: 60;
       display: flex;
       justify-content: center;
-      gap: 6px;
-      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
-      z-index: 60;
-      box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+      padding: 0 16px;
+      pointer-events: none;
+    }
+
+    .nav-bar {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 440px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-strong);
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px;
+      box-shadow: var(--shadow-float);
     }
 
     .nav-btn {
       flex: 1;
-      max-width: 180px;
       background: transparent;
       border: none;
-      padding: 7px 6px;
-      border-radius: 10px;
-      font-size: 0.78rem;
+      padding: 8px 6px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 0.72rem;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
-      transition: all 0.2s;
+      gap: 3px;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .nav-btn span.icon { font-size: 1.25rem; }
-    .nav-btn.active { background: var(--surface-2); color: var(--text); }
+    .nav-btn:hover { color: var(--text); }
+    .nav-btn.active {
+      background: var(--primary);
+      color: var(--primary-text);
+      box-shadow: var(--shadow-sm);
+    }
 
     /* Buttons */
     .btn {
       border: none;
-      border-radius: 10px;
-      padding: 10px 15px;
-      font-size: 0.88rem;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      transition: all 0.15s;
+      transition: all 0.16s ease;
     }
+    .btn:active { transform: scale(0.97); }
 
     .btn-primary { background: var(--primary); color: var(--primary-text); }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-accent { background: var(--accent); color: #fff; }
-    .btn-accent:hover { filter: brightness(0.92); }
-    .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-accent:hover { filter: brightness(1.08); }
+    .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border-strong); }
     .btn-outline:hover { background: var(--surface-2); }
+    .btn-ghost { background: transparent; color: var(--muted); }
+    .btn-ghost:hover { background: var(--surface-2); color: var(--text); }
     .btn-danger { background: var(--danger-soft); color: var(--danger-text); }
-    .btn-danger:hover { filter: brightness(0.95); }
+    .btn-danger:hover { filter: brightness(0.96); }
     .btn-danger-solid { background: var(--danger); color: #fff; }
-    .btn-sm { padding: 7px 11px; font-size: 0.82rem; border-radius: 8px; height: 36px; }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; border-radius: 10px; height: 36px; }
+    .btn-icon { width: 36px; height: 36px; padding: 0; border-radius: 10px; }
 
     /* Views */
-    .view { display: none; animation: fadeIn 0.22s ease; }
+    .view { display: none; animation: fadeIn 0.24s ease; }
     .view.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes popCard { from { transform: scale(0.97); opacity: 0.6; } to { transform: scale(1); opacity: 1; } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes popCard { from { transform: scale(0.96); opacity: 0.55; } to { transform: scale(1); opacity: 1; } }
 
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
+    .section-heading {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
       margin-bottom: 14px;
     }
 
@@ -401,34 +481,38 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
     .filter-pills {
       display: flex;
       flex-wrap: nowrap;
       overflow-x: auto;
-      gap: 7px;
-      padding-bottom: 2px;
+      gap: 6px;
+      padding: 2px 0;
       flex: 1;
       scrollbar-width: none;
     }
     .filter-pills::-webkit-scrollbar { display: none; }
 
     .pill {
-      padding: 7px 13px;
+      padding: 8px 14px;
       border-radius: 99px;
       border: 1px solid var(--border);
       background: var(--card);
-      font-size: 0.83rem;
+      font-family: inherit;
+      font-size: 0.81rem;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s;
     }
-
+    .pill:hover { border-color: var(--border-strong); color: var(--text); }
     .pill.active {
       background: var(--primary);
       color: var(--primary-text);
@@ -436,65 +520,72 @@
     }
 
     .filter-toggle-btn {
-      padding: 7px 12px;
+      padding: 8px 13px;
       border-radius: 99px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--card);
       color: var(--text);
-      font-size: 0.83rem;
-      font-weight: 700;
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
     .filter-toggle-btn.has-active {
       border-color: var(--accent);
-      color: var(--accent);
+      color: var(--accent-text);
+      background: var(--accent-soft);
     }
 
     .sub-filters-panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--radius);
       padding: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
       display: none;
     }
     .sub-filters-panel.open { display: block; }
 
     .sub-filters {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
       gap: 8px;
     }
 
     .sub-filters-footer {
       display: flex;
       justify-content: flex-end;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     select, input[type="text"], textarea {
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--card);
-      font-size: 0.92rem;
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      background: var(--bg);
+      font-size: 0.88rem;
       color: var(--text);
       outline: none;
       font-family: inherit;
       width: 100%;
+      transition: border-color 0.15s, background-color 0.15s;
     }
-    select:focus, input:focus, textarea:focus { border-color: var(--accent); }
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--accent);
+      background: var(--card);
+    }
 
-    /* Wardrobe Grid */
+    /* Editorial Lookbook Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
     }
 
     .item-card {
@@ -502,12 +593,15 @@
       border-radius: var(--radius);
       border: 1px solid var(--border);
       overflow: hidden;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      transition: transform 0.15s;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s;
     }
-    .item-card:hover { transform: translateY(-2px); }
+    .item-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
 
     .item-img-box {
       width: 100%;
@@ -525,110 +619,141 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      padding: 6px;
+      padding: 8px;
+      transition: transform 0.3s ease;
     }
+    .item-card:hover .item-img-box img { transform: scale(1.03); }
 
     .fav-toggle-btn {
       position: absolute;
-      top: 8px;
-      left: 8px;
-      width: 32px;
-      height: 32px;
+      top: 10px;
+      left: 10px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: 1px solid var(--border);
-      background: var(--card);
+      background: var(--glass-strong);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--muted);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.95rem;
-      transition: transform 0.15s;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+      transition: all 0.16s;
     }
-    .fav-toggle-btn:hover { transform: scale(1.1); }
-    .fav-toggle-btn.active { background: var(--fav-tag-bg); border-color: var(--gold); }
+    .fav-toggle-btn:hover { transform: scale(1.08); color: var(--gold); }
+    .fav-toggle-btn.active {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-color: rgba(217, 119, 6, 0.35);
+    }
+    .fav-toggle-btn.active svg { fill: currentColor; }
 
     .photo-count-badge {
       position: absolute;
-      bottom: 8px;
-      right: 8px;
-      background: rgba(15, 17, 21, 0.78);
+      bottom: 10px;
+      right: 10px;
+      background: rgba(11, 12, 14, 0.72);
+      backdrop-filter: blur(8px);
       color: #fff;
       font-size: 0.7rem;
-      font-weight: 700;
-      padding: 3px 8px;
+      font-weight: 600;
+      padding: 4px 8px;
       border-radius: 99px;
-      backdrop-filter: blur(4px);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .color-dot {
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      border: 1px solid rgba(128,128,128,0.45);
+      border: 1px solid rgba(128,128,128,0.4);
       display: inline-block;
-      vertical-align: middle;
       flex-shrink: 0;
     }
 
     .item-body {
-      padding: 10px 11px;
+      padding: 12px 13px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
       flex: 1;
     }
 
     .item-title {
       font-weight: 700;
       font-size: 0.9rem;
+      letter-spacing: -0.01em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .item-subtitle {
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: -4px;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; }
 
     .tag {
       font-size: 0.69rem;
-      padding: 2px 6px;
-      border-radius: 6px;
+      padding: 3px 8px;
+      border-radius: 99px;
       background: var(--surface-2);
       color: var(--muted);
       font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
-    .tag.fav-tag { background: var(--fav-tag-bg); color: var(--fav-tag-text); }
 
     .item-actions {
       display: flex;
       gap: 6px;
       margin-top: auto;
-      padding-top: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
     }
-    .item-actions button { flex: 1; height: auto; }
+    .item-actions button { flex: 1; height: 32px; font-size: 0.76rem; padding: 0 8px; border-radius: 9px; }
 
     .empty-state {
       text-align: center;
-      padding: 44px 18px;
+      padding: 52px 20px;
       background: var(--card);
       border-radius: var(--radius);
-      border: 1px dashed var(--border);
+      border: 1px dashed var(--border-strong);
       color: var(--muted);
     }
-    .empty-state h3 { color: var(--text); margin-bottom: 8px; }
-    .empty-state p { margin-bottom: 18px; font-size: 0.9rem; }
+    .empty-icon-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .empty-state h3 { color: var(--text); font-size: 1.05rem; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .empty-state p { margin-bottom: 20px; font-size: 0.88rem; max-width: 360px; margin-left: auto; margin-right: auto; }
 
-    /* Generator Section */
+    /* Panels & Generator */
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
     }
 
     .gen-controls {
@@ -642,37 +767,45 @@
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      margin-top: 12px;
-      padding-top: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
       align-items: center;
       justify-content: space-between;
     }
 
-    .gen-toggles {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
+    .gen-toggles { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-
-    .checkbox-row {
+    .toggle-chip {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      font-size: 0.88rem;
+      padding: 7px 13px;
+      border-radius: 99px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 0.82rem;
       font-weight: 600;
+      color: var(--muted);
       cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
     }
-    .checkbox-row input { width: 17px; height: 17px; cursor: pointer; }
+    .toggle-chip input { display: none; }
+    .toggle-chip:has(input:checked) {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
 
     .outfit-stage {
       display: grid;
@@ -683,11 +816,12 @@
 
     .slot-card {
       background: var(--card);
-      border: 2px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      box-shadow: var(--shadow-sm);
       transition: border-color 0.2s;
     }
 
@@ -695,50 +829,56 @@
     .slot-card.rerolled { animation: popCard 0.28s ease; }
 
     .slot-header {
-      padding: 9px 11px;
+      padding: 10px 12px;
       background: var(--surface-2);
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.01em;
       gap: 6px;
     }
 
+    .slot-title-wrap { display: inline-flex; align-items: center; gap: 6px; }
     .slot-header-actions { display: flex; align-items: center; gap: 5px; }
 
-    .lock-btn {
-      border: 1px solid var(--border);
+    .micro-btn {
+      border: 1px solid var(--border-strong);
       background: var(--card);
       color: var(--text);
-      padding: 4px 8px;
-      border-radius: 99px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
       cursor: pointer;
-      font-size: 0.75rem;
-      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: all 0.15s;
     }
-    .lock-btn:hover { background: var(--surface-2); }
-    .slot-card.locked .lock-btn {
+    .micro-btn:hover { background: var(--surface-3); }
+    .slot-card.locked .micro-btn.lock-toggle {
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
     }
 
     .match-banner {
-      background: var(--banner-bg);
-      color: var(--banner-text);
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 0.88rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.86rem;
       font-weight: 600;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      box-shadow: var(--shadow-sm);
     }
 
+    .match-meta { display: inline-flex; align-items: center; gap: 8px; }
     .match-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
     /* Saved Outfits */
@@ -746,9 +886,9 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 16px;
       margin-bottom: 14px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
     }
     .saved-outfit-header {
       display: flex;
@@ -764,138 +904,129 @@
     }
     .saved-thumb {
       background: var(--surface-2);
-      border-radius: 10px;
-      padding: 6px;
+      border-radius: 12px;
+      padding: 8px;
       text-align: center;
       cursor: pointer;
+      transition: transform 0.15s;
     }
-    .saved-thumb img { width: 100%; height: 110px; object-fit: contain; }
+    .saved-thumb:hover { transform: translateY(-2px); }
+    .saved-thumb img { width: 100%; height: 108px; object-fit: contain; }
     .saved-thumb span {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      margin-top: 4px;
+      margin-top: 5px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Account, Profile & Settings Rows */
+    /* Account & Settings */
     .account-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      padding-bottom: 16px;
-      margin-bottom: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
       border-bottom: 1px solid var(--border);
     }
-    .account-info { display: flex; align-items: center; gap: 12px; }
-    .account-info img { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border); object-fit: cover; }
+    .account-info { display: flex; align-items: center; gap: 14px; }
+    .account-info img { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--border-strong); object-fit: cover; }
 
     .settings-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      padding-bottom: 15px;
-      margin-bottom: 15px;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
       border-bottom: 1px solid var(--border);
     }
 
     .profile-summary-box {
       background: var(--surface-2);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 16px;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       flex-wrap: wrap;
       gap: 12px;
     }
-    .profile-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .profile-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .profile-badge {
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 3px 9px;
-      border-radius: 8px;
-      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.75rem;
       font-weight: 600;
     }
 
     .ios-tip-box {
-      background: var(--banner-bg);
-      color: var(--banner-text);
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 0.83rem;
-      margin-bottom: 16px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      margin-bottom: 18px;
+      line-height: 1.5;
     }
 
     /* Tutorial Modal */
     .tut-slide-box {
       text-align: center;
-      padding: 10px 6px 18px;
-      min-height: 220px;
+      padding: 6px 4px 18px;
+      min-height: 230px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
     }
-    .tut-emoji {
-      font-size: 3.1rem;
-      margin-bottom: 12px;
-      width: 78px;
-      height: 78px;
-      border-radius: 22px;
-      background: var(--surface-2);
+    .tut-icon-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
       display: flex;
       align-items: center;
       justify-content: center;
+      margin-bottom: 16px;
     }
-    .tut-title { font-size: 1.18rem; font-weight: 800; margin-bottom: 8px; }
-    .tut-desc { color: var(--muted); font-size: 0.92rem; max-width: 390px; }
+    .tut-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .tut-desc { color: var(--muted); font-size: 0.88rem; max-width: 360px; }
     .tut-bullets {
       text-align: left;
-      margin-top: 12px;
+      margin-top: 14px;
       background: var(--surface-2);
-      border-radius: 10px;
-      padding: 10px 14px;
+      border-radius: 12px;
+      padding: 12px 14px;
       width: 100%;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-    }
-    .tut-dots {
-      display: flex;
-      justify-content: center;
       gap: 8px;
-      margin-bottom: 18px;
     }
-    .tut-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 99px;
-      background: var(--border);
-      transition: all 0.2s;
-    }
+    .tut-bullet-row { display: flex; align-items: flex-start; gap: 9px; }
+    .tut-bullet-row .ico { color: var(--accent-text); margin-top: 2px; }
+    .tut-dots { display: flex; justify-content: center; gap: 7px; margin-bottom: 18px; }
+    .tut-dot { width: 7px; height: 7px; border-radius: 99px; background: var(--border-strong); transition: all 0.25s; }
     .tut-dot.active { width: 24px; background: var(--accent); }
-    .tut-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
+    .tut-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
     /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(11, 12, 14, 0.56);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -903,54 +1034,63 @@
       padding: 14px;
     }
     .modal-backdrop.open { display: flex; }
-    .modal-backdrop.top-layer { z-index: 130; background: rgba(0,0,0,0.8); }
-    .modal-backdrop.dialog-layer { z-index: 160; background: rgba(0,0,0,0.7); }
+    .modal-backdrop.top-layer { z-index: 130; background: rgba(11, 12, 14, 0.72); }
+    .modal-backdrop.dialog-layer { z-index: 160; background: rgba(11, 12, 14, 0.65); }
 
     .modal {
       background: var(--card);
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
       width: 100%;
-      max-width: 560px;
+      max-width: 540px;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 20px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      padding: 22px;
+      box-shadow: var(--shadow-float);
+      animation: modalIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .modal.modal-sm { max-width: 420px; }
+    .modal.modal-sm { max-width: 410px; }
+    @keyframes modalIn { from { opacity: 0; transform: scale(0.95) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
 
     .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
-    .modal-header h2 { font-size: 1.12rem; }
+    .modal-header h2 { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
     .close-btn {
-      background: none;
+      background: var(--surface-2);
       border: none;
-      width: 36px;
-      height: 36px;
-      font-size: 1.6rem;
-      line-height: 1;
+      width: 34px;
+      height: 34px;
       cursor: pointer;
       color: var(--muted);
-      border-radius: 8px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
     }
+    .close-btn:hover { color: var(--text); background: var(--surface-3); }
 
-    /* Multi-Photo Upload Area */
+    /* Multi-Photo Upload */
     .upload-zone {
-      border: 2px dashed var(--border);
-      border-radius: 12px;
-      padding: 14px;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 14px;
+      padding: 18px 14px;
       text-align: center;
       cursor: pointer;
-      background: var(--surface-2);
+      background: var(--bg);
       margin-bottom: 12px;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, background-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
     }
-    .upload-zone:hover { border-color: var(--accent); }
+    .upload-zone:hover { border-color: var(--accent); background: var(--accent-soft); }
 
     .photo-thumbs-grid {
       display: grid;
@@ -962,7 +1102,7 @@
     .thumb-tile {
       position: relative;
       border: 2px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
       background: var(--surface-2);
       aspect-ratio: 1 / 1;
@@ -973,7 +1113,8 @@
     .thumb-actions {
       position: absolute;
       inset: auto 0 0 0;
-      background: rgba(0,0,0,0.7);
+      background: rgba(11, 12, 14, 0.75);
+      backdrop-filter: blur(4px);
       display: flex;
       justify-content: space-around;
       padding: 4px;
@@ -982,20 +1123,24 @@
       background: none;
       border: none;
       color: #fff;
-      font-size: 0.8rem;
       cursor: pointer;
-      padding: 2px 6px;
-      border-radius: 4px;
+      padding: 3px 5px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
     }
+    .thumb-btn:hover { background: rgba(255,255,255,0.2); }
     .cover-pill {
       position: absolute;
-      top: 4px;
-      left: 4px;
+      top: 5px;
+      left: 5px;
       background: var(--accent);
       color: #fff;
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 700;
-      padding: 2px 6px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 2px 7px;
       border-radius: 99px;
     }
 
@@ -1003,9 +1148,9 @@
     .color-box-panel {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 14px;
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 16px;
     }
 
     .color-selected-row {
@@ -1017,34 +1162,36 @@
     }
 
     input[type="color"] {
-      width: 44px;
+      width: 42px;
       height: 38px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 2px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 3px;
       background: var(--card);
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    .preset-swatches { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .preset-swatches { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
     .swatch-btn {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
-      border: 2px solid rgba(128,128,128,0.35);
+      border: 1.5px solid rgba(128,128,128,0.35);
       cursor: pointer;
+      transition: transform 0.14s;
     }
+    .swatch-btn:hover { transform: scale(1.18); }
 
-    /* Sampler Canvas Modal */
+    /* Sampler Canvas */
     .sampler-stage {
-      background: #0f1115;
-      border-radius: 12px;
+      background: #0b0c0e;
+      border-radius: 14px;
       padding: 10px;
       text-align: center;
       margin-bottom: 12px;
     }
-    #samplerCanvas { max-width: 100%; max-height: 50vh; cursor: crosshair; border-radius: 6px; touch-action: none; }
+    #samplerCanvas { max-width: 100%; max-height: 50vh; cursor: crosshair; border-radius: 8px; touch-action: none; }
     .sampler-live-bar {
       display: flex;
       align-items: center;
@@ -1052,31 +1199,31 @@
       gap: 12px;
       background: var(--surface-2);
       padding: 10px 14px;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid var(--border);
     }
     .sampler-preview-swatch {
       width: 36px;
       height: 36px;
-      border-radius: 8px;
-      border: 1px solid rgba(128,128,128,0.4);
+      border-radius: 10px;
+      border: 1px solid rgba(128,128,128,0.35);
       flex-shrink: 0;
     }
     .sampler-photo-tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; }
     .sampler-photo-tabs img {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       object-fit: cover;
-      border-radius: 8px;
+      border-radius: 10px;
       border: 2px solid transparent;
       cursor: pointer;
     }
     .sampler-photo-tabs img.active { border-color: var(--accent); }
 
-    /* Lightbox Gallery */
+    /* Lightbox */
     .lightbox-main {
       background: var(--surface-2);
-      border-radius: 12px;
+      border-radius: 14px;
       height: 52vh;
       display: flex;
       align-items: center;
@@ -1090,71 +1237,75 @@
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      background: rgba(15,17,21,0.7);
+      background: rgba(11,12,14,0.68);
+      backdrop-filter: blur(6px);
       color: #fff;
       border: none;
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      font-size: 1.2rem;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .lb-arrow.prev { left: 10px; }
     .lb-arrow.next { right: 10px; }
     .lb-thumbs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
     .lb-thumbs img {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       object-fit: cover;
-      border-radius: 8px;
+      border-radius: 10px;
       border: 2px solid transparent;
       cursor: pointer;
-      opacity: 0.65;
+      opacity: 0.6;
     }
     .lb-thumbs img.active { border-color: var(--accent); opacity: 1; }
 
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-bottom: 14px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
     .full-width { grid-column: 1 / -1; }
 
     .fav-modal-box {
-      background: var(--fav-box-bg);
-      border: 1px solid var(--fav-box-border);
-      border-radius: 10px;
-      padding: 9px 12px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(217, 119, 6, 0.3);
+      border-radius: 12px;
+      padding: 10px 13px;
       display: flex;
       align-items: center;
       gap: 10px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
+      color: var(--text);
     }
-    .fav-modal-box input { width: 18px; height: 18px; cursor: pointer; }
+    .fav-modal-box input { width: 17px; height: 17px; accent-color: var(--gold); cursor: pointer; }
 
     .toast {
       position: fixed;
       top: calc(16px + env(safe-area-inset-top));
       right: 16px;
       left: 16px;
-      max-width: 420px;
+      max-width: 380px;
       margin: 0 auto;
       background: var(--primary);
       color: var(--primary-text);
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-size: 0.88rem;
+      padding: 11px 18px;
+      border-radius: 99px;
+      font-size: 0.84rem;
       font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      box-shadow: var(--shadow-float);
       z-index: 250;
       opacity: 0;
       transform: translateY(-10px);
       pointer-events: none;
       text-align: center;
-      transition: all 0.25s;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
     @media (min-width: 601px) {
-      .user-profile-chip { padding-right: 11px; }
+      .user-profile-chip { padding-right: 12px; }
     }
 
     @media (min-width: 720px) {
@@ -1166,10 +1317,10 @@
     @media (max-width: 600px) {
       .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .form-grid { grid-template-columns: 1fr; }
-      .sync-pill { display: none; }
+      .sync-indicator { display: none; }
       .desktop-only { display: none; }
       .outfit-stage { grid-template-columns: 1fr; }
-      .modal { padding: 16px; max-height: 92vh; }
+      .modal { padding: 18px; max-height: 92vh; }
       select, input[type="text"], textarea { font-size: 16px; }
       .match-banner { flex-direction: column; align-items: stretch; }
       .match-actions { display: grid; grid-template-columns: 1fr 1fr; }
@@ -1179,13 +1330,13 @@
 </head>
 <body>
 
-  <!-- ANIMAZIONE DI APERTURA (SPLASH SCREEN) -->
+  <!-- ANIMAZIONE DI APERTURA -->
   <div id="splashScreen" class="splash-screen">
     <div class="splash-logo-wrap">
       <img id="splashLogoImg" src="./icon.png" alt="Logo" />
     </div>
     <div class="splash-title">Il Mio Guardaroba</div>
-    <div class="splash-subtitle" id="splashSubtitle">Caricamento del tuo stile...</div>
+    <div class="splash-subtitle">Personal Wardrobe Studio</div>
     <div class="splash-bar-track">
       <div class="splash-bar-fill"></div>
     </div>
@@ -1193,7 +1344,7 @@
 
   <!-- BANNER MODALITA ANTEPRIMA LOCALE -->
   <div id="previewBanner" class="preview-banner">
-    👁️ Modalità Anteprima Locale (dati d'esempio) — Quando lo carichi su GitHub si collegherà automaticamente al tuo Cloud!
+    Modalità Anteprima Locale (dati d'esempio) — Su GitHub si collegherà automaticamente al tuo Cloud
   </div>
 
   <!-- SCHERMATA DI LOGIN -->
@@ -1201,10 +1352,10 @@
     <div class="auth-card">
       <img id="authLogoImg" src="./icon.png" alt="Logo" class="auth-icon" />
       <h1>Il Mio Guardaroba</h1>
-      <p>Accedi con la tua Gmail per sincronizzare vestiti, scarpe, borse e outfit tra PC, Android e iPhone.</p>
+      <p>Accedi con Google per sincronizzare vestiti, scarpe, borse e look tra PC, Android e iPhone.</p>
 
       <button type="button" class="google-btn" id="googleLoginBtn" onclick="loginWithGoogle()">
-        <svg width="20" height="20" viewBox="0 0 48 48">
+        <svg width="19" height="19" viewBox="0 0 48 48">
           <path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/>
           <path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/>
           <path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/>
@@ -1214,7 +1365,8 @@
       </button>
 
       <div class="auth-note">
-        🔒 I tuoi dati sono privati e salvati esclusivamente sul tuo spazio personale.
+        <span class="ico" data-icon="lock" data-size="13"></span>
+        <span>Dati privati sul tuo spazio personale</span>
       </div>
     </div>
   </div>
@@ -1223,18 +1375,23 @@
   <div id="appShell" style="display: none;">
     <header>
       <div class="header-inner">
-        <div class="logo">
-          <span>🧥</span>
-          <span class="desktop-only">Il Mio Guardaroba</span>
+        <div class="brand">
+          <div class="brand-mark">
+            <span class="ico" data-icon="hanger" data-size="19"></span>
+          </div>
+          <span class="brand-title desktop-only">Guardaroba</span>
           <span class="stats-badge" id="totalCountBadge">0 capi</span>
         </div>
+
         <div class="header-right">
-          <span class="sync-pill" id="syncBadge">☁️ Sync</span>
-          <button type="button" class="btn btn-outline btn-sm" id="themeToggleBtn" onclick="toggleTheme()" title="Cambia tema Chiaro/Scuro">
-            🌙 <span class="desktop-only">Dark Mode</span>
-          </button>
+          <span class="sync-indicator" id="syncBadge">
+            <span class="sync-dot"></span>
+            <span id="syncText">Cloud</span>
+          </span>
+          <button type="button" class="btn btn-outline btn-sm" id="themeToggleBtn" onclick="toggleTheme()" title="Cambia tema"></button>
           <button type="button" class="btn btn-primary btn-sm" onclick="openModal()">
-            + <span class="desktop-only">Aggiungi </span>Capo
+            <span class="ico" data-icon="plus" data-size="16"></span>
+            <span><span class="desktop-only">Aggiungi </span>Capo</span>
           </button>
           <button type="button" class="user-profile-chip" onclick="openProfileModal()" title="Il Mio Profilo">
             <img id="headerAvatar" src="./icon.png" alt="Profilo" />
@@ -1249,9 +1406,7 @@
       <section id="view-wardrobe" class="view active">
         <div class="wardrobe-top-bar">
           <div class="filter-pills" id="macroCategoryFilters"></div>
-          <button type="button" class="filter-toggle-btn" id="filterToggleBtn" onclick="toggleFiltersPanel()">
-            🎛️ Filtri
-          </button>
+          <button type="button" class="filter-toggle-btn" id="filterToggleBtn" onclick="toggleFiltersPanel()"></button>
         </div>
 
         <div class="sub-filters-panel" id="subFiltersPanel">
@@ -1261,9 +1416,9 @@
             </select>
 
             <select id="filterUsage" onchange="onSubFilterChange()">
-              <option value="all">Tutti (Preferiti e non)</option>
-              <option value="fav">⭐ Solo più usati (Preferiti)</option>
-              <option value="nonfav">🔄 Solo meno usati</option>
+              <option value="all">Tutti i capi</option>
+              <option value="fav">Solo più usati (Preferiti)</option>
+              <option value="nonfav">Solo meno usati</option>
             </select>
 
             <select id="filterStyle" onchange="onSubFilterChange()">
@@ -1295,7 +1450,7 @@
         <div class="panel">
           <div class="gen-controls">
             <div class="field">
-              <label>Livello di Stile</label>
+              <label>Stile / Occasione</label>
               <select id="genStyle">
                 <option value="all">Qualsiasi stile</option>
               </select>
@@ -1309,50 +1464,55 @@
             </div>
 
             <div class="field">
-              <label>Selezione Capi</label>
+              <label>Rotazione Capi</label>
               <select id="genUsage">
                 <option value="mix">Mix generale (Tutti)</option>
-                <option value="most_used">⭐ Capi più usati (Preferiti)</option>
-                <option value="least_used">🔄 Capi meno usati</option>
+                <option value="most_used">Capi più usati (Preferiti)</option>
+                <option value="least_used">Capi meno usati</option>
               </select>
             </div>
           </div>
 
           <div class="gen-extras-row">
             <div class="gen-toggles">
-              <label class="checkbox-row">
+              <label class="toggle-chip">
                 <input type="checkbox" id="genIncludeJacket" checked />
-                🧥 Giubbotto
+                <span class="ico" data-icon="jacket" data-size="15"></span>
+                <span>Giubbotto</span>
               </label>
-              <label class="checkbox-row">
+              <label class="toggle-chip">
                 <input type="checkbox" id="genIncludeShoes" checked />
-                👟 Scarpe
+                <span class="ico" data-icon="shoe" data-size="15"></span>
+                <span>Scarpe</span>
               </label>
-              <label class="checkbox-row">
+              <label class="toggle-chip">
                 <input type="checkbox" id="genIncludeBag" />
-                👜 Borsa / Zaino
+                <span class="ico" data-icon="bag" data-size="15"></span>
+                <span>Borsa / Zaino</span>
               </label>
             </div>
 
-            <button type="button" class="btn btn-accent" style="height: 42px;" onclick="generateOutfit()">
-              ✨ Genera Abbinamento
+            <button type="button" class="btn btn-accent" style="height: 42px; padding: 0 20px;" onclick="generateOutfit()">
+              <span class="ico" data-icon="sparkles" data-size="16"></span>
+              <span>Genera Abbinamento</span>
             </button>
           </div>
         </div>
 
         <div id="outfitResultArea">
           <div class="empty-state">
-            <h3>Pronto a creare il tuo look?</h3>
-            <p>Scegli stile, stagione e se includere giubbotto, scarpe o borse, poi premi <strong>Genera Abbinamento</strong>.</p>
+            <div class="empty-icon-circle">
+              <span class="ico" data-icon="sparkles" data-size="24"></span>
+            </div>
+            <h3>Crea il tuo prossimo outfit</h3>
+            <p>Scegli lo stile, la stagione e gli elementi da includere, poi premi <strong>Genera Abbinamento</strong>.</p>
           </div>
         </div>
       </section>
 
       <!-- VIEW 3: LOOK SALVATI -->
       <section id="view-saved" class="view">
-        <div class="toolbar">
-          <h2>I tuoi Look Salvati</h2>
-        </div>
+        <h2 class="section-heading">Look Salvati</h2>
         <div id="savedOutfitsList"></div>
       </section>
 
@@ -1363,102 +1523,126 @@
             <div class="account-info">
               <img id="settingsAvatar" src="./icon.png" alt="Profilo" />
               <div>
-                <strong id="settingsUserName">Utente Google</strong>
-                <div id="settingsUserEmail" style="font-size: 0.84rem; color: var(--muted);"></div>
+                <strong id="settingsUserName" style="font-size:1rem;">Utente Google</strong>
+                <div id="settingsUserEmail" style="font-size: 0.82rem; color: var(--muted);"></div>
               </div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-accent btn-sm" id="installPwaBtn" style="display:none;" onclick="triggerPwaInstall()">📲 Installa App</button>
-              <button type="button" class="btn btn-outline btn-sm" id="logoutBtn" onclick="logoutGoogle()">Esci</button>
+              <button type="button" class="btn btn-accent btn-sm" id="installPwaBtn" style="display:none;" onclick="triggerPwaInstall()">
+                <span class="ico" data-icon="download" data-size="15"></span>
+                <span>Installa App</span>
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" id="logoutBtn" onclick="logoutGoogle()">
+                <span class="ico" data-icon="logout" data-size="15"></span>
+                <span>Esci</span>
+              </button>
             </div>
           </div>
 
-          <!-- RIEPILOGO PROFILO -->
           <div class="profile-summary-box">
             <div>
-              <div style="font-weight:700; font-size:0.95rem;">👤 Il Mio Profilo</div>
-              <div id="profileSummaryText" style="font-size:0.84rem; color:var(--muted); margin-top:2px;">
+              <div style="font-weight:700; font-size:0.94rem; display:flex; align-items:center; gap:7px;">
+                <span class="ico" data-icon="user" data-size="16"></span>
+                <span>Il Mio Profilo</span>
+              </div>
+              <div id="profileSummaryText" style="font-size:0.83rem; color:var(--muted); margin-top:4px;">
                 Compila le tue taglie, lo stile preferito e le note di vestibilità.
               </div>
               <div id="profileBadgesContainer" class="profile-badges"></div>
             </div>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openProfileModal()">✏️ Gestisci Profilo</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openProfileModal()">
+              <span class="ico" data-icon="pencil" data-size="14"></span>
+              <span>Gestisci</span>
+            </button>
           </div>
 
-          <!-- ASPETTO / DARK MODE -->
           <div class="settings-row">
             <div>
-              <strong style="font-size:0.95rem;">Aspetto dell'app</strong>
-              <div style="font-size:0.82rem; color:var(--muted);">Scegli tra tema Chiaro e Dark Mode</div>
+              <strong style="font-size:0.92rem;">Aspetto dell'app</strong>
+              <div style="font-size:0.8rem; color:var(--muted);">Alterna tra tema Chiaro e Dark Mode</div>
             </div>
-            <button type="button" class="btn btn-outline btn-sm" id="settingsThemeBtn" onclick="toggleTheme()">🌙 Attiva Dark Mode</button>
+            <button type="button" class="btn btn-outline btn-sm" id="settingsThemeBtn" onclick="toggleTheme()"></button>
           </div>
 
-          <!-- TUTORIAL GUIDA -->
           <div class="settings-row">
             <div>
-              <strong style="font-size:0.95rem;">Guida all'uso (Tutorial)</strong>
-              <div style="font-size:0.82rem; color:var(--muted);">Rivedi i comandi e tutte le funzioni dell'app</div>
+              <strong style="font-size:0.92rem;">Guida rapida (Tutorial)</strong>
+              <div style="font-size:0.8rem; color:var(--muted);">Rivedi i comandi principali dell'app</div>
             </div>
-            <button type="button" class="btn btn-outline btn-sm" onclick="openTutorial(0)">📖 Rivedi Tutorial</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openTutorial(0)">
+              <span class="ico" data-icon="book" data-size="15"></span>
+              <span>Rivedi Tutorial</span>
+            </button>
           </div>
 
-          <!-- SUGGERIMENTO INSTALLAZIONE iOS -->
           <div class="ios-tip-box">
-            <strong>🍏 Installazione su iPhone / iPad (iOS):</strong> apri il link su <strong>Safari</strong>, tocca il tasto <strong>Condividi (⬆️)</strong> in basso e seleziona <strong>"Aggiungi alla schermata Home"</strong>.
+            <strong>Installazione su iPhone / iPad (iOS):</strong> apri il link in <strong>Safari</strong>, tocca <strong>Condividi</strong> in basso e scegli <strong>Aggiungi alla schermata Home</strong>.
           </div>
 
-          <h2 style="margin-bottom: 8px; font-size: 1.02rem;">Backup e Trasferimento</h2>
-          <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 14px;">
-            I tuoi dati si sincronizzano automaticamente tra PC, Android e iOS. Puoi anche esportare o importare un file di backup manuale.
+          <h3 style="margin-bottom: 6px; font-size: 0.96rem; font-weight: 700;">Backup e Dati</h3>
+          <p style="color: var(--muted); font-size: 0.84rem; margin-bottom: 14px;">
+            I capi si sincronizzano sul Cloud. Puoi sempre salvare o importare una copia locale in formato JSON.
           </p>
 
-          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <button type="button" class="btn btn-primary btn-sm" onclick="exportBackup()">⬇️ Esporta Backup</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('importFileInput').click()">⬆️ Importa Backup</button>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="exportBackup()">
+              <span class="ico" data-icon="download" data-size="15"></span>
+              <span>Esporta Backup</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('importFileInput').click()">
+              <span class="ico" data-icon="upload" data-size="15"></span>
+              <span>Importa Backup</span>
+            </button>
             <input type="file" id="importFileInput" accept=".json" style="display:none" onchange="importBackup(event)" />
-            <button type="button" class="btn btn-danger btn-sm" onclick="clearAllData()">🗑️ Svuota tutto</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="clearAllData()">
+              <span class="ico" data-icon="trash" data-size="15"></span>
+              <span>Svuota tutto</span>
+            </button>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- BOTTOM NAVIGATION -->
-    <nav class="nav-bar">
-      <button type="button" class="nav-btn active" id="nav-wardrobe" onclick="switchView('wardrobe', this)">
-        <span class="icon">👕</span>
-        <span>Armadio</span>
-      </button>
-      <button type="button" class="nav-btn" id="nav-generator" onclick="switchView('generator', this)">
-        <span class="icon">✨</span>
-        <span>Abbina</span>
-      </button>
-      <button type="button" class="nav-btn" id="nav-saved" onclick="switchView('saved', this)">
-        <span class="icon">❤️</span>
-        <span>Look</span>
-      </button>
-      <button type="button" class="nav-btn" id="nav-settings" onclick="switchView('settings', this)">
-        <span class="icon">⚙️</span>
-        <span>Account</span>
-      </button>
-    </nav>
+    <!-- FLOATING GLASS NAVIGATION DOCK -->
+    <div class="nav-dock-wrap">
+      <nav class="nav-bar">
+        <button type="button" class="nav-btn active" id="nav-wardrobe" onclick="switchView('wardrobe', this)">
+          <span class="ico" data-icon="shirt" data-size="19"></span>
+          <span>Armadio</span>
+        </button>
+        <button type="button" class="nav-btn" id="nav-generator" onclick="switchView('generator', this)">
+          <span class="ico" data-icon="sparkles" data-size="19"></span>
+          <span>Abbina</span>
+        </button>
+        <button type="button" class="nav-btn" id="nav-saved" onclick="switchView('saved', this)">
+          <span class="ico" data-icon="heart" data-size="19"></span>
+          <span>Look</span>
+        </button>
+        <button type="button" class="nav-btn" id="nav-settings" onclick="switchView('settings', this)">
+          <span class="ico" data-icon="user" data-size="19"></span>
+          <span>Account</span>
+        </button>
+      </nav>
+    </div>
   </div>
 
-  <!-- MODAL TUTORIAL INTERATTIVO -->
+  <!-- MODAL TUTORIAL -->
   <div class="modal-backdrop dialog-layer" id="tutorialModal">
     <div class="modal modal-sm">
       <div class="modal-header">
-        <h2 style="font-size: 1rem; color: var(--muted);" id="tutStepCounter">Guida 1 / 4</h2>
-        <button type="button" class="close-btn" onclick="closeTutorial()">&times;</button>
+        <h2 style="font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em;" id="tutStepCounter">Guida 1 / 4</h2>
+        <button type="button" class="close-btn" onclick="closeTutorial()">
+          <span class="ico" data-icon="close" data-size="18"></span>
+        </button>
       </div>
 
       <div id="tutSlideBody" class="tut-slide-box"></div>
       <div id="tutDots" class="tut-dots"></div>
 
       <div class="tut-footer">
-        <button type="button" class="btn btn-outline btn-sm" id="tutPrevBtn" onclick="stepTutorial(-1)">Indietro</button>
-        <button type="button" class="btn btn-outline btn-sm" id="tutSkipBtn" onclick="closeTutorial()">Salta</button>
-        <button type="button" class="btn btn-accent btn-sm" id="tutNextBtn" onclick="stepTutorial(1)">Avanti →</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="tutPrevBtn" onclick="stepTutorial(-1)">Indietro</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeTutorial()">Salta</button>
+        <button type="button" class="btn btn-accent btn-sm" id="tutNextBtn" onclick="stepTutorial(1)">Avanti</button>
       </div>
     </div>
   </div>
@@ -1467,8 +1651,13 @@
   <div class="modal-backdrop" id="profileModal">
     <div class="modal">
       <div class="modal-header">
-        <h2>👤 Il Mio Profilo</h2>
-        <button type="button" class="close-btn" onclick="closeProfileModal()">&times;</button>
+        <h2>
+          <span class="ico" data-icon="user" data-size="18"></span>
+          <span>Il Mio Profilo</span>
+        </h2>
+        <button type="button" class="close-btn" onclick="closeProfileModal()">
+          <span class="ico" data-icon="close" data-size="18"></span>
+        </button>
       </div>
 
       <form onsubmit="saveProfile(event)">
@@ -1512,7 +1701,7 @@
 
           <div class="field full-width">
             <label>Note personali / Vestibilità</label>
-            <textarea id="profNotes" rows="3" placeholder="es. Preferisco vestibilità slim, colori freddi, camicie in lino d'estate..."></textarea>
+            <textarea id="profNotes" rows="3" placeholder="es. Preferisco vestibilità slim, colori freddi, tessuti naturali..."></textarea>
           </div>
         </div>
 
@@ -1529,16 +1718,18 @@
     <div class="modal">
       <div class="modal-header">
         <h2 id="modalTitle">Aggiungi nuovo capo</h2>
-        <button type="button" class="close-btn" onclick="closeModal()">&times;</button>
+        <button type="button" class="close-btn" onclick="closeModal()">
+          <span class="ico" data-icon="close" data-size="18"></span>
+        </button>
       </div>
 
       <form id="itemForm" onsubmit="saveItem(event)">
         <input type="hidden" id="editItemId" />
 
         <div class="upload-zone" onclick="document.getElementById('photoInput').click()">
-          <div style="font-size: 1.6rem; margin-bottom: 4px;">📷</div>
-          <strong>Clicca per aggiungere una o più foto</strong>
-          <div style="font-size: 0.78rem; color: var(--muted);">Da telefono puoi scattare al volo o scegliere dalla galleria</div>
+          <span class="ico" data-icon="camera" data-size="24" style="color: var(--accent-text); margin-bottom: 4px;"></span>
+          <strong style="font-size: 0.9rem;">Aggiungi una o più foto</strong>
+          <div style="font-size: 0.76rem; color: var(--muted);">Scatta al volo o seleziona dalla galleria</div>
           <input type="file" id="photoInput" accept="image/*" multiple style="display:none" onchange="handleImagesUpload(event)" />
         </div>
 
@@ -1547,7 +1738,7 @@
         <div class="form-grid">
           <div class="field full-width">
             <label>Nome / Descrizione breve</label>
-            <input type="text" id="itemName" placeholder="es. Chino beige, Sneakers bianche, Zaino in pelle..." required />
+            <input type="text" id="itemName" placeholder="es. Chino beige, Sneakers bianche, Zaino nero..." required />
           </div>
 
           <div class="field">
@@ -1573,12 +1764,12 @@
           <div class="field full-width">
             <label class="fav-modal-box">
               <input type="checkbox" id="itemFavorite" />
-              <span>⭐ Segna tra i capi più usati (Preferito)</span>
+              <span class="ico" data-icon="star" data-size="16" style="color: var(--gold);"></span>
+              <span>Segna tra i capi più usati (Preferito)</span>
             </label>
           </div>
         </div>
 
-        <!-- SELEZIONE & CAMPIONAMENTO COLORE -->
         <div class="color-box-panel">
           <div class="field" style="margin-bottom: 8px;">
             <label>Colore del capo</label>
@@ -1588,17 +1779,18 @@
             <input type="color" id="itemColorHex" value="#1e3a8a" oninput="onManualColorPick(this.value)" title="Scegli sfumatura" />
             <input type="text" id="itemColorName" placeholder="Nome colore (es. Verde salvia)" style="flex:1; min-width: 130px;" required />
             <button type="button" class="btn btn-accent btn-sm" id="openSamplerBtn" onclick="openColorSampler(0)">
-              🎯 Campiona
+              <span class="ico" data-icon="pipette" data-size="15"></span>
+              <span>Campiona</span>
             </button>
           </div>
 
-          <div style="font-size: 0.75rem; color: var(--muted);">Oppure scegli rapidamente una tinta base:</div>
+          <div style="font-size: 0.74rem; color: var(--muted);">Oppure seleziona una tinta base:</div>
           <div class="preset-swatches" id="presetSwatches"></div>
         </div>
 
         <div style="display: flex; gap: 10px; justify-content: flex-end;">
           <button type="button" class="btn btn-outline" onclick="closeModal()">Annulla</button>
-          <button type="submit" class="btn btn-primary" id="saveItemSubmitBtn">Salva nel Cloud</button>
+          <button type="submit" class="btn btn-primary" id="saveItemSubmitBtn">Salva capo</button>
         </div>
       </form>
     </div>
@@ -1608,12 +1800,17 @@
   <div class="modal-backdrop top-layer" id="samplerModal">
     <div class="modal">
       <div class="modal-header">
-        <h2>🎯 Campiona colore dalla foto</h2>
-        <button type="button" class="close-btn" onclick="closeSampler()">&times;</button>
+        <h2>
+          <span class="ico" data-icon="pipette" data-size="18"></span>
+          <span>Campiona colore</span>
+        </h2>
+        <button type="button" class="close-btn" onclick="closeSampler()">
+          <span class="ico" data-icon="close" data-size="18"></span>
+        </button>
       </div>
 
-      <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 10px;">
-        Tocca un punto ben illuminato del vestito per catturarne il colore reale.
+      <p style="font-size: 0.83rem; color: var(--muted); margin-bottom: 10px;">
+        Tocca un punto ben illuminato del capo per catturarne il colore reale.
       </p>
 
       <div id="samplerPhotoTabs" class="sampler-photo-tabs"></div>
@@ -1626,39 +1823,47 @@
         <div style="display:flex; align-items:center; gap:10px;">
           <div id="samplerPreviewSwatch" class="sampler-preview-swatch"></div>
           <div>
-            <div id="samplerColorLabel" style="font-weight:700; font-size:0.95rem;">Tocca la foto...</div>
-            <div id="samplerHexLabel" style="font-size:0.78rem; color:var(--muted);"></div>
+            <div id="samplerColorLabel" style="font-weight:700; font-size:0.92rem;">Tocca la foto...</div>
+            <div id="samplerHexLabel" style="font-size:0.75rem; color:var(--muted);"></div>
           </div>
         </div>
-        <button type="button" class="btn btn-primary btn-sm" onclick="confirmSampledColor()">Usa colore</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="confirmSampledColor()">Applica</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL GALLERIA FOTO (LIGHTBOX) -->
+  <!-- MODAL GALLERIA FOTO -->
   <div class="modal-backdrop top-layer" id="lightboxModal">
     <div class="modal">
       <div class="modal-header">
         <h2 id="lbTitle">Foto del capo</h2>
-        <button type="button" class="close-btn" onclick="closeLightbox()">&times;</button>
+        <button type="button" class="close-btn" onclick="closeLightbox()">
+          <span class="ico" data-icon="close" data-size="18"></span>
+        </button>
       </div>
       <div class="lightbox-main">
         <img id="lbMainImg" src="" alt="Foto capo" />
-        <button type="button" class="lb-arrow prev" id="lbPrevBtn" onclick="stepLightbox(-1)">&#10094;</button>
-        <button type="button" class="lb-arrow next" id="lbNextBtn" onclick="stepLightbox(1)">&#10095;</button>
+        <button type="button" class="lb-arrow prev" id="lbPrevBtn" onclick="stepLightbox(-1)">
+          <span class="ico" data-icon="chevronLeft" data-size="20"></span>
+        </button>
+        <button type="button" class="lb-arrow next" id="lbNextBtn" onclick="stepLightbox(1)">
+          <span class="ico" data-icon="chevronRight" data-size="20"></span>
+        </button>
       </div>
       <div id="lbThumbs" class="lb-thumbs"></div>
     </div>
   </div>
 
-  <!-- MODAL CONFERMA INTERNO -->
+  <!-- MODAL CONFERMA -->
   <div class="modal-backdrop dialog-layer" id="confirmModal">
     <div class="modal modal-sm">
       <div class="modal-header">
         <h2 id="confirmTitle">Conferma</h2>
-        <button type="button" class="close-btn" onclick="resolveConfirm(false)">&times;</button>
+        <button type="button" class="close-btn" onclick="resolveConfirm(false)">
+          <span class="ico" data-icon="close" data-size="18"></span>
+        </button>
       </div>
-      <p id="confirmMessage" style="color: var(--muted); font-size: 0.94rem; margin-bottom: 20px;"></p>
+      <p id="confirmMessage" style="color: var(--muted); font-size: 0.9rem; margin-bottom: 20px;"></p>
       <div style="display: flex; gap: 10px; justify-content: flex-end;">
         <button type="button" class="btn btn-outline" onclick="resolveConfirm(false)">Annulla</button>
         <button type="button" class="btn btn-danger-solid" id="confirmOkBtn" onclick="resolveConfirm(true)">Conferma</button>
@@ -1670,8 +1875,13 @@
   <div class="modal-backdrop dialog-layer" id="saveLookModal">
     <div class="modal modal-sm">
       <div class="modal-header">
-        <h2>❤️ Salva questo Look</h2>
-        <button type="button" class="close-btn" onclick="closeSaveLookModal()">&times;</button>
+        <h2>
+          <span class="ico" data-icon="heart" data-size="18" style="color: var(--accent-text);"></span>
+          <span>Salva questo Look</span>
+        </h2>
+        <button type="button" class="close-btn" onclick="closeSaveLookModal()">
+          <span class="ico" data-icon="close" data-size="18"></span>
+        </button>
       </div>
       <form onsubmit="confirmSaveLook(event)">
         <div class="field" style="margin-bottom: 18px;">
@@ -1704,10 +1914,55 @@
       measurementId: "G-4QNHZ8BBEF"
     };
 
+    // --- SET ICONE VETTORIALI MINIMAL (SVG) ---
+    const SVG_PATHS = {
+      hanger: '<path d="M10.5 6.5a1.8 1.8 0 1 1 3.2 1.1c-.7.7-1.7 1.1-1.7 2.4m0 0-8.2 5.4a1.4 1.4 0 0 0 .8 2.6h14.8a1.4 1.4 0 0 0 .8-2.6L12 10z"/>',
+      shirt: '<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>',
+      pants: '<path d="M6 3h12l1.5 18h-5l-2.5-10-2.5 10h-5L6 3z"/><path d="M6 7h12"/>',
+      jacket: '<path d="M15 3h3l3 4-2.5 3.5L17 9v12H7V9L5.5 10.5 3 7l3-4h3l3 4 3-4z"/><path d="M12 7v14"/>',
+      shoe: '<path d="M3 16.5V19a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-1.2a2.5 2.5 0 0 0-2-2.45l-3.6-.8L12.5 10 9 11.5 7 9 3.6 13.8A4 4 0 0 0 3 16.5z"/><path d="M3 17h18"/>',
+      bag: '<path d="M6 8h12l1 12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+      sparkles: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 3v3m1.5-1.5h-3"/><path d="M5 17v3m1.5-1.5h-3"/>',
+      heart: '<path d="M19.5 12.57 12 20l-7.5-7.43A5 5 0 1 1 12 6.01a5 5 0 1 1 7.5 6.56z"/>',
+      user: '<circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/>',
+      plus: '<path d="M12 5v14M5 12h14"/>',
+      moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>',
+      sliders: '<path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M2 14h4m4-6h4m4 8h4"/>',
+      star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+      lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+      unlock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-1.8"/>',
+      shuffle: '<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
+      camera: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+      pipette: '<path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4z"/>',
+      pencil: '<path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>',
+      trash: '<path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z"/>',
+      download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+      upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
+      book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+      logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+      cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/>',
+      close: '<path d="M18 6 6 18M6 6l12 12"/>',
+      chevronLeft: '<path d="m15 18-6-6 6-6"/>',
+      chevronRight: '<path d="m9 18 6-6-6-6"/>'
+    };
+
+    function iconSvg(name, size = 16) {
+      const path = SVG_PATHS[name] || '';
+      return `<span class="ico"><svg width="${size}" height="${size}" viewBox="0 0 24 24">${path}</svg></span>`;
+    }
+
+    function hydrateStaticIcons() {
+      document.querySelectorAll('.ico[data-icon]').forEach(el => {
+        const name = el.getAttribute('data-icon');
+        const size = Number(el.getAttribute('data-size') || 16);
+        el.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24">${SVG_PATHS[name] || ''}</svg>`;
+      });
+    }
+
     const IS_LOCAL_PREVIEW = (window.location.protocol === 'file:');
     const SPLASH_START = Date.now();
 
-    // Fallback SVG dell'icona bordeaux (utile se aperto come anteprima sul Desktop senza icon.png accanto)
     const FALLBACK_ICON_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#881337"/><stop offset="100%" stop-color="#4c0519"/></linearGradient></defs><rect width="512" height="512" fill="url(#g)"/><path d="M230 186a26 26 0 1 1 48 14c-10 10-22 16-22 32m0 0L132 314c-14 10-12 22 2 22h244c14 0 16-12 2-22L256 232z" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M356 168q0 24 24 24-24 0-24 24 0-24-24-24 24 0 24-24z" fill="#fbbf24"/></svg>`
     );
@@ -1717,24 +1972,28 @@
       if (el) el.onerror = () => { el.onerror = null; el.src = FALLBACK_ICON_SVG; };
     });
 
-    // --- GESTIONE TEMA (CHIARO / DARK MODE) ---
+    // --- TEMA CHIARO / DARK MODE ---
     function applyTheme(theme) {
       const isDark = theme === 'dark';
       document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
       localStorage.setItem('guardaroba_theme', isDark ? 'dark' : 'light');
 
       const meta = document.getElementById('metaThemeColor');
-      if (meta) meta.setAttribute('content', isDark ? '#181b22' : '#f6f7f9');
+      if (meta) meta.setAttribute('content', isDark ? '#0b0c0e' : '#faf9f7');
 
       const headerBtn = document.getElementById('themeToggleBtn');
       if (headerBtn) {
         headerBtn.innerHTML = isDark
-          ? '☀️ <span class="desktop-only">Tema Chiaro</span>'
-          : '🌙 <span class="desktop-only">Dark Mode</span>';
+          ? `${iconSvg('sun', 15)} <span class="desktop-only">Chiaro</span>`
+          : `${iconSvg('moon', 15)} <span class="desktop-only">Dark</span>`;
       }
 
       const settingsBtn = document.getElementById('settingsThemeBtn');
-      if (settingsBtn) settingsBtn.textContent = isDark ? '☀️ Passa a Tema Chiaro' : '🌙 Attiva Dark Mode';
+      if (settingsBtn) {
+        settingsBtn.innerHTML = isDark
+          ? `${iconSvg('sun', 15)} <span>Tema Chiaro</span>`
+          : `${iconSvg('moon', 15)} <span>Dark Mode</span>`;
+      }
     }
 
     function toggleTheme() {
@@ -1744,7 +2003,7 @@
 
     applyTheme(localStorage.getItem('guardaroba_theme') || 'light');
 
-    // --- REGISTRAZIONE SERVICE WORKER (PWA) ---
+    // --- SERVICE WORKER ---
     if (!IS_LOCAL_PREVIEW && 'serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js')
         .then((reg) => { reg.update().catch(() => {}); })
@@ -1767,16 +2026,16 @@
       document.getElementById('installPwaBtn').style.display = 'none';
     }
 
-    // --- CONFIGURAZIONE CATEGORIE, STILI, STAGIONI, MATERIALI ---
+    // --- CATEGORIE, STILI, STAGIONI, MATERIALI ---
     const MACRO_GROUPS = [
-      { id: 'all', label: 'Tutti' },
-      { id: 'fav', label: '⭐ Più usati' },
-      { id: 'bottoms', label: 'Pantaloni & Shorts' },
-      { id: 'shirts', label: 'Maglie & Camicie' },
-      { id: 'knitwear', label: 'Felpe & Maglioni' },
-      { id: 'outerwear', label: 'Giubbotti & Cappotti' },
-      { id: 'shoes', label: '👟 Scarpe' },
-      { id: 'bags', label: '👜 Borse & Zaini' }
+      { id: 'all', label: 'Tutti', icon: null },
+      { id: 'fav', label: 'Più usati', icon: 'star' },
+      { id: 'bottoms', label: 'Pantaloni', icon: 'pants' },
+      { id: 'shirts', label: 'Maglie & Camicie', icon: 'shirt' },
+      { id: 'knitwear', label: 'Felpe & Maglioni', icon: 'hanger' },
+      { id: 'outerwear', label: 'Capispalla', icon: 'jacket' },
+      { id: 'shoes', label: 'Scarpe', icon: 'shoe' },
+      { id: 'bags', label: 'Borse & Zaini', icon: 'bag' }
     ];
 
     const CATEGORY_GROUPS = [
@@ -1823,7 +2082,7 @@
         ]
       },
       {
-        groupLabel: '👟 Scarpe',
+        groupLabel: 'Scarpe',
         items: [
           { id: 'sneakers', label: 'Sneakers / Casual', slot: 'shoes', macro: 'shoes' },
           { id: 'scarpe_eleganti', label: 'Scarpe Eleganti / Stringate', slot: 'shoes', macro: 'shoes' },
@@ -1834,7 +2093,7 @@
         ]
       },
       {
-        groupLabel: '👜 Borse & Zaini',
+        groupLabel: 'Borse & Zaini',
         items: [
           { id: 'zaino', label: 'Zaino', slot: 'bag', macro: 'bags' },
           { id: 'tracolla', label: 'Borsa a tracolla', slot: 'bag', macro: 'bags' },
@@ -1928,42 +2187,42 @@
 
     const TUTORIAL_SLIDES = [
       {
-        emoji: '🧥',
-        title: 'Benvenuto nel tuo Armadio Digitale',
-        desc: 'Organizza tutti i tuoi vestiti, scarpe e borse in un unico posto sempre a portata di mano.',
+        icon: 'hanger',
+        title: 'Il tuo Armadio Digitale',
+        desc: 'Cataloga vestiti, scarpe e borse in un unico lookbook personale.',
         bullets: [
-          '📸 Carica <strong>più foto</strong> per ogni capo (davanti, dietro, indossato).',
-          '👟 Nuove sezioni dedicate per <strong>Scarpe</strong> e <strong>Borse & Zaini</strong>.',
-          '⭐ Tocca la <strong>stellina</strong> per segnare i capi che usi di più.'
+          { icon: 'camera', text: 'Carica <strong>più foto</strong> per ogni capo e sfogliale nella galleria.' },
+          { icon: 'shoe', text: 'Sezioni dedicate per <strong>Scarpe</strong> e <strong>Borse & Zaini</strong>.' },
+          { icon: 'star', text: 'Tocca la <strong>stella</strong> su una foto per segnare i capi più usati.' }
         ]
       },
       {
-        emoji: '🎯',
+        icon: 'pipette',
         title: 'Campiona il Colore Reale',
-        desc: 'Ogni sfumatura del tuo armadio viene riconosciuta con precisione per creare abbinamenti armoniosi.',
+        desc: 'Cattura la sfumatura esatta del tessuto direttamente dalla fotografia.',
         bullets: [
-          '🎨 Premi <strong>🎯 Campiona</strong> e tocca direttamente la foto del vestito.',
-          '🧠 L\'app riconosce da sola il colore (salvia, ottanio, tortora, denim...) e lo usa negli abbinamenti!'
+          { icon: 'pipette', text: 'Premi <strong>Campiona</strong> e tocca il vestito per rilevare la tinta esatta.' },
+          { icon: 'sparkles', text: 'Il motore cromatico usa quel colore reale per suggerire abbinamenti armoniosi.' }
         ]
       },
       {
-        emoji: '✨',
+        icon: 'sparkles',
         title: 'Abbina, Blocca e Reroll',
-        desc: 'Crea outfit completi dal più sportivo al più elegante in un secondo.',
+        desc: 'Genera look completi dal più sportivo al formale in un istante.',
         bullets: [
-          '🔄 Scegli se pescare dai <strong>Più usati</strong>, dai <strong>Meno usati</strong> o da un <strong>Mix generale</strong>.',
-          '🔒 Usa <strong>Blocca</strong> sui capi che ti piacciono e premi <strong>🎲 Reroll</strong> per cambiare solo gli altri!',
-          '❤️ Salva i tuoi outfit migliori nella scheda <strong>Look</strong>.'
+          { icon: 'sliders', text: 'Scegli stile, stagione e rotazione (<strong>Più usati</strong>, <strong>Meno usati</strong> o <strong>Mix</strong>).' },
+          { icon: 'lock', text: '<strong>Blocca</strong> i capi che ami e usa il <strong>Reroll</strong> per cambiare solo gli altri.' },
+          { icon: 'heart', text: 'Salva i tuoi abbinamenti migliori nella scheda <strong>Look</strong>.' }
         ]
       },
       {
-        emoji: '☁️',
+        icon: 'cloud',
         title: 'Profilo, Dark Mode e Cloud',
-        desc: 'Tutto si sincronizza automaticamente tra PC Windows, Android e iPhone.',
+        desc: 'Tutto sincronizzato automaticamente su PC Windows, Android e iPhone.',
         bullets: [
-          '👤 Clicca sul tuo <strong>Profilo</strong> in alto per salvare taglie, stile preferito e note.',
-          '🌙 Attiva la <strong>Dark Mode</strong> quando preferisci dal tasto in alto.',
-          '📖 Puoi rivedere questa guida quando vuoi nella scheda <strong>Account</strong>!'
+          { icon: 'user', text: 'Compila il <strong>Profilo</strong> con le tue taglie e lo stile preferito.' },
+          { icon: 'moon', text: 'Attiva la <strong>Dark Mode</strong> in qualsiasi momento dalla barra in alto.' },
+          { icon: 'book', text: 'Puoi rivedere questa guida quando vuoi dalla scheda <strong>Account</strong>.' }
         ]
       }
     ];
@@ -2000,7 +2259,7 @@
         return;
       }
       const elapsed = Date.now() - SPLASH_START;
-      const wait = Math.max(0, 950 - elapsed);
+      const wait = Math.max(0, 900 - elapsed);
       setTimeout(() => {
         if (callback) callback();
         const splash = document.getElementById('splashScreen');
@@ -2010,7 +2269,7 @@
       }, wait);
     }
 
-    // --- TUTORIAL INTERATTIVO ---
+    // --- TUTORIAL ---
     function openTutorial(startIdx = 0) {
       tutIndex = startIdx;
       renderTutorialSlide();
@@ -2021,11 +2280,16 @@
       const slide = TUTORIAL_SLIDES[tutIndex];
       document.getElementById('tutStepCounter').textContent = `Guida ${tutIndex + 1} / ${TUTORIAL_SLIDES.length}`;
       document.getElementById('tutSlideBody').innerHTML = `
-        <div class="tut-emoji">${slide.emoji}</div>
+        <div class="tut-icon-box">${iconSvg(slide.icon, 30)}</div>
         <div class="tut-title">${slide.title}</div>
         <div class="tut-desc">${slide.desc}</div>
         <div class="tut-bullets">
-          ${slide.bullets.map(b => `<div>${b}</div>`).join('')}
+          ${slide.bullets.map(b => `
+            <div class="tut-bullet-row">
+              ${iconSvg(b.icon, 15)}
+              <span>${b.text}</span>
+            </div>
+          `).join('')}
         </div>
       `;
 
@@ -2034,19 +2298,13 @@
       ).join('');
 
       document.getElementById('tutPrevBtn').style.visibility = tutIndex === 0 ? 'hidden' : 'visible';
-      document.getElementById('tutNextBtn').textContent = tutIndex === TUTORIAL_SLIDES.length - 1 ? 'Inizia! 🚀' : 'Avanti →';
+      document.getElementById('tutNextBtn').textContent = tutIndex === TUTORIAL_SLIDES.length - 1 ? 'Inizia' : 'Avanti';
     }
 
     function stepTutorial(delta) {
       const next = tutIndex + delta;
-      if (next >= TUTORIAL_SLIDES.length) {
-        closeTutorial();
-        return;
-      }
-      if (next >= 0) {
-        tutIndex = next;
-        renderTutorialSlide();
-      }
+      if (next >= TUTORIAL_SLIDES.length) { closeTutorial(); return; }
+      if (next >= 0) { tutIndex = next; renderTutorialSlide(); }
     }
 
     function closeTutorial() {
@@ -2070,26 +2328,27 @@
       }
     }
 
-    // --- DATI DEMO PER ANTEPRIMA LOCALE ---
-    function makeDemoSvg(bg, emoji, label) {
+    // --- DEMO ANTEPRIMA LOCALE ---
+    function makeDemoSvg(bg, iconKey, label) {
+      const path = SVG_PATHS[iconKey] || SVG_PATHS.shirt;
       return 'data:image/svg+xml;utf8,' + encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500"><rect width="400" height="500" fill="${bg}" rx="20"/><text x="200" y="235" text-anchor="middle" font-size="130">${emoji}</text><text x="200" y="340" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="700" fill="#ffffff" opacity="0.92">${label}</text></svg>`
+        `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500"><rect width="400" height="500" fill="${bg}" rx="20"/><g transform="translate(120, 145) scale(6.6)" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">${path}</g><text x="200" y="385" text-anchor="middle" font-family="system-ui,sans-serif" font-size="21" font-weight="600" fill="#ffffff" opacity="0.86">${label}</text></svg>`
       );
     }
 
     function startLocalPreviewMode() {
       document.getElementById('previewBanner').style.display = 'block';
-      document.getElementById('syncBadge').textContent = '👁️ Demo';
+      document.getElementById('syncText').textContent = 'Anteprima';
       document.getElementById('logoutBtn').style.display = 'none';
 
       currentUser = { uid: 'preview', displayName: 'Utente Anteprima', email: 'anteprima@locale.demo' };
       userProfile = { displayName: 'Anteprima', sizeTop: 'M', sizeBottom: '46', sizeShoes: '42', preferredStyle: '3' };
       wardrobe = [
-        { id: 'demo_1', name: 'Camicia di lino bianca', category: 'camicie', material: 'lino', colorHex: '#f5f0e6', colorName: 'Panna / Ecrù', style: 3, season: 'primavera_estate', isFavorite: true, images: [makeDemoSvg('#334155', '👔', 'Camicia Lino')], schemaV3: true, createdAt: Date.now() - 5000 },
-        { id: 'demo_2', name: 'Chino blu navy', category: 'pantaloni', material: 'cotone', colorHex: '#1e3a8a', colorName: 'Blu Navy', style: 3, season: 'tutte', isFavorite: true, images: [makeDemoSvg('#1e3a8a', '👖', 'Chino Navy')], schemaV3: true, createdAt: Date.now() - 4000 },
-        { id: 'demo_3', name: 'Giubbotto bomber oliva', category: 'giubbotti', material: 'sintetico', colorHex: '#4d5d2b', colorName: 'Verde Oliva', style: 3, season: 'mezza', isFavorite: false, images: [makeDemoSvg('#3f6212', '🧥', 'Bomber Oliva')], schemaV3: true, createdAt: Date.now() - 3000 },
-        { id: 'demo_4', name: 'Sneakers in pelle bianche', category: 'sneakers', material: 'pelle', colorHex: '#ffffff', colorName: 'Bianco', style: 3, season: 'tutte', isFavorite: true, images: [makeDemoSvg('#475569', '👟', 'Sneakers Bianche')], schemaV3: true, createdAt: Date.now() - 2000 },
-        { id: 'demo_5', name: 'Zaino minimal nero', category: 'zaino', material: 'pelle', colorHex: '#18181b', colorName: 'Nero', style: 3, season: 'tutte', isFavorite: false, images: [makeDemoSvg('#18181b', '🎒', 'Zaino Nero')], schemaV3: true, createdAt: Date.now() - 1000 }
+        { id: 'demo_1', name: 'Camicia di lino ecrù', category: 'camicie', material: 'lino', colorHex: '#f5f0e6', colorName: 'Panna / Ecrù', style: 3, season: 'primavera_estate', isFavorite: true, images: [makeDemoSvg('#3f3f46', 'shirt', 'Camicia Lino')], schemaV3: true, createdAt: Date.now() - 5000 },
+        { id: 'demo_2', name: 'Chino blu navy', category: 'pantaloni', material: 'cotone', colorHex: '#1e3a8a', colorName: 'Blu Navy', style: 3, season: 'tutte', isFavorite: true, images: [makeDemoSvg('#1e3a8a', 'pants', 'Chino Navy')], schemaV3: true, createdAt: Date.now() - 4000 },
+        { id: 'demo_3', name: 'Bomber verde oliva', category: 'giubbotti', material: 'sintetico', colorHex: '#4d5d2b', colorName: 'Verde Oliva', style: 3, season: 'mezza', isFavorite: false, images: [makeDemoSvg('#3f6212', 'jacket', 'Bomber Oliva')], schemaV3: true, createdAt: Date.now() - 3000 },
+        { id: 'demo_4', name: 'Sneakers minimal bianche', category: 'sneakers', material: 'pelle', colorHex: '#ffffff', colorName: 'Bianco', style: 3, season: 'tutte', isFavorite: true, images: [makeDemoSvg('#52525b', 'shoe', 'Sneakers')], schemaV3: true, createdAt: Date.now() - 2000 },
+        { id: 'demo_5', name: 'Zaino pelle bordeaux', category: 'zaino', material: 'pelle', colorHex: '#881337', colorName: 'Bordeaux', style: 3, season: 'tutte', isFavorite: false, images: [makeDemoSvg('#881337', 'bag', 'Zaino Pelle')], schemaV3: true, createdAt: Date.now() - 1000 }
       ];
 
       hideSplashAfterMinTime(() => {
@@ -2103,12 +2362,13 @@
     }
 
     // --- FIREBASE AUTH & FIRESTORE ---
-    function setSyncStatus(isSyncing, label = '☁️ Sync') {
+    function setSyncStatus(isSyncing, label = 'Cloud') {
       if (IS_LOCAL_PREVIEW) return;
       const badge = document.getElementById('syncBadge');
-      if (!badge) return;
-      badge.textContent = isSyncing ? '⏳ Salvo...' : label;
-      badge.className = isSyncing ? 'sync-pill syncing' : 'sync-pill';
+      const txt = document.getElementById('syncText');
+      if (!badge || !txt) return;
+      txt.textContent = isSyncing ? 'Salvataggio' : label;
+      badge.className = isSyncing ? 'sync-indicator syncing' : 'sync-indicator';
     }
 
     function clothesCol() { return fs.collection('users').doc(currentUser.uid).collection('clothes'); }
@@ -2116,10 +2376,7 @@
     function profileDoc() { return fs.collection('users').doc(currentUser.uid).collection('profile').doc('info'); }
 
     function initFirebaseApp() {
-      if (IS_LOCAL_PREVIEW) {
-        startLocalPreviewMode();
-        return;
-      }
+      if (IS_LOCAL_PREVIEW) { startLocalPreviewMode(); return; }
 
       firebase.initializeApp(firebaseConfig);
       auth = firebase.auth();
@@ -2163,16 +2420,11 @@
     function loginWithGoogle() {
       if (!auth) return;
       const provider = new firebase.auth.GoogleAuthProvider();
-      // Chiamata diretta nel click (fondamentale per iOS Safari PWA)
       auth.signInWithPopup(provider).catch((err) => {
         console.error(err);
-        if (err.code === 'auth/unauthorized-domain') {
-          showToast('Dominio non autorizzato su Firebase!');
-        } else if (err.code === 'auth/popup-blocked') {
-          showToast('Popup bloccato: consenti i popup nelle impostazioni del browser.');
-        } else if (err.code !== 'auth/popup-closed-by-user') {
-          showToast('Errore durante l\'accesso con Google.');
-        }
+        if (err.code === 'auth/unauthorized-domain') showToast('Dominio non autorizzato su Firebase.');
+        else if (err.code === 'auth/popup-blocked') showToast('Popup bloccato: consenti i popup nelle impostazioni.');
+        else if (err.code !== 'auth/popup-closed-by-user') showToast('Errore durante l\'accesso con Google.');
       });
     }
 
@@ -2195,9 +2447,7 @@
         setSyncStatus(false);
       }, (err) => {
         console.error(err);
-        if (err.code === 'permission-denied') {
-          showToast('Accesso bloccato dalle regole Firestore (email non autorizzata).');
-        }
+        if (err.code === 'permission-denied') showToast('Accesso bloccato dalle regole Firestore.');
       });
 
       unsubOutfits = outfitsCol().onSnapshot((snap) => {
@@ -2219,7 +2469,7 @@
       if (unsubProfile) { unsubProfile(); unsubProfile = null; }
     }
 
-    // --- GESTIONE PROFILO PERSONALE ---
+    // --- PROFILO PERSONALE ---
     function renderProfileUI() {
       const nameToDisplay = userProfile.displayName || currentUser?.displayName || 'Utente Google';
       document.getElementById('settingsUserName').textContent = nameToDisplay;
@@ -2235,19 +2485,15 @@
       if (userProfile.sizeBottom) badges.push(`Pantaloni: ${userProfile.sizeBottom}`);
       if (userProfile.sizeShoes) badges.push(`Scarpe: ${userProfile.sizeShoes}`);
       if (userProfile.height) badges.push(`Altezza: ${userProfile.height}`);
-      if (userProfile.city) badges.push(`📍 ${userProfile.city}`);
+      if (userProfile.city) badges.push(userProfile.city);
       if (userProfile.preferredStyle && userProfile.preferredStyle !== 'all') {
         badges.push(`Stile: ${getStyleInfo(userProfile.preferredStyle).short}`);
       }
 
       const summaryText = document.getElementById('profileSummaryText');
-      if (userProfile.notes) {
-        summaryText.textContent = userProfile.notes;
-      } else if (badges.length > 0) {
-        summaryText.textContent = 'I tuoi dati personali e le tue taglie salvate:';
-      } else {
-        summaryText.textContent = 'Compila le tue taglie, lo stile preferito e le note di vestibilità.';
-      }
+      if (userProfile.notes) summaryText.textContent = userProfile.notes;
+      else if (badges.length > 0) summaryText.textContent = 'Taglie e preferenze salvate:';
+      else summaryText.textContent = 'Compila le tue taglie, lo stile preferito e le note di vestibilità.';
 
       document.getElementById('profileBadgesContainer').innerHTML = badges
         .map(b => `<span class="profile-badge">${escapeHtml(b)}</span>`)
@@ -2266,9 +2512,7 @@
       document.getElementById('profileModal').classList.add('open');
     }
 
-    function closeProfileModal() {
-      document.getElementById('profileModal').classList.remove('open');
-    }
+    function closeProfileModal() { document.getElementById('profileModal').classList.remove('open'); }
 
     async function saveProfile(event) {
       event.preventDefault();
@@ -2290,7 +2534,7 @@
         userProfile = { ...userProfile, ...data };
         renderProfileUI();
         closeProfileModal();
-        showToast('Profilo aggiornato in anteprima! 👤');
+        showToast('Profilo aggiornato in anteprima');
         return;
       }
 
@@ -2300,7 +2544,7 @@
       try {
         await profileDoc().set(data, { merge: true });
         closeProfileModal();
-        showToast('Profilo salvato sul Cloud! 👤');
+        showToast('Profilo salvato sul Cloud');
       } catch (err) {
         console.error(err);
         showToast('Errore durante il salvataggio del profilo.');
@@ -2322,20 +2566,17 @@
       const resetRow = document.getElementById('resetFiltersRow');
 
       if (activeCount > 0) {
-        btn.textContent = `🎛️ Filtri (${activeCount})`;
+        btn.innerHTML = `${iconSvg('sliders', 14)} <span>Filtri (${activeCount})</span>`;
         btn.classList.add('has-active');
         resetRow.style.display = 'flex';
       } else {
-        btn.textContent = '🎛️ Filtri';
+        btn.innerHTML = `${iconSvg('sliders', 14)} <span>Filtri</span>`;
         btn.classList.remove('has-active');
         resetRow.style.display = 'none';
       }
     }
 
-    function onSubFilterChange() {
-      updateFilterBadgeUI();
-      renderWardrobe();
-    }
+    function onSubFilterChange() { updateFilterBadgeUI(); renderWardrobe(); }
 
     function resetAllFilters() {
       ['filterExactCategory', 'filterUsage', 'filterStyle', 'filterSeason', 'filterMaterial', 'filterColor']
@@ -2346,7 +2587,7 @@
       renderWardrobe();
     }
 
-    // --- DIALOGHI INTERNI ---
+    // --- DIALOGHI ---
     function showConfirmModal(title, message, okText = 'Elimina', isDanger = true) {
       return new Promise((resolve) => {
         _confirmResolver = resolve;
@@ -2368,7 +2609,7 @@
       }
     }
 
-    // --- NORMALIZZAZIONE / RETROCOMPATIBILITA ---
+    // --- NORMALIZZAZIONE ---
     function normalizeItem(raw) {
       const item = { ...raw };
       if (!item.schemaV3) {
@@ -2383,20 +2624,11 @@
     function getCategoryInfo(catId) {
       return ALL_CATEGORIES.find(c => c.id === catId) || { id: catId, label: catId, slot: 'top', macro: 'shirts' };
     }
+    function getStyleInfo(styleId) { return STYLES.find(s => s.id === Number(styleId)) || STYLES[1]; }
+    function getSeasonLabel(seasonId) { return (SEASONS.find(s => s.id === seasonId) || { label: seasonId }).label; }
+    function getMaterialLabel(matId) { return (MATERIALS.find(m => m.id === matId) || { label: '' }).label; }
 
-    function getStyleInfo(styleId) {
-      return STYLES.find(s => s.id === Number(styleId)) || STYLES[1];
-    }
-
-    function getSeasonLabel(seasonId) {
-      return (SEASONS.find(s => s.id === seasonId) || { label: seasonId }).label;
-    }
-
-    function getMaterialLabel(matId) {
-      return (MATERIALS.find(m => m.id === matId) || { label: '' }).label;
-    }
-
-    // --- MOTORE MATEMATICO COLORI ---
+    // --- MOTORE COLORI ---
     function hexToRgb(hex) {
       if (!hex || typeof hex !== 'string') return { r: 128, g: 128, b: 128 };
       let clean = hex.replace('#', '').trim();
@@ -2435,40 +2667,28 @@
       let group = 'grigio';
       let neutral = false;
 
-      if (l <= 14) {
-        label = 'Nero'; group = 'nero'; neutral = true;
-      } else if (l >= 91 && s <= 25) {
-        label = 'Bianco'; group = 'bianco'; neutral = true;
-      } else if (s <= 13) {
-        label = l < 38 ? 'Grigio scuro' : (l > 70 ? 'Grigio chiaro' : 'Grigio');
-        group = 'grigio'; neutral = true;
-      } else if (h >= 20 && h <= 52 && s <= 46 && l >= 48) {
+      if (l <= 14) { label = 'Nero'; group = 'nero'; neutral = true; }
+      else if (l >= 91 && s <= 25) { label = 'Bianco'; group = 'bianco'; neutral = true; }
+      else if (s <= 13) { label = l < 38 ? 'Grigio scuro' : (l > 70 ? 'Grigio chiaro' : 'Grigio'); group = 'grigio'; neutral = true; }
+      else if (h >= 20 && h <= 52 && s <= 46 && l >= 48) {
         label = l > 82 ? 'Panna / Ecrù' : (s < 24 ? 'Tortora' : 'Beige / Cammello');
         group = l > 82 ? 'bianco' : 'beige'; neutral = true;
-      } else if (h >= 12 && h <= 42 && l < 48) {
-        label = l < 25 ? 'Marrone scuro' : 'Marrone';
-        group = 'marrone'; neutral = false;
-      } else if (h >= 200 && h <= 250) {
+      } else if (h >= 12 && h <= 42 && l < 48) { label = l < 25 ? 'Marrone scuro' : 'Marrone'; group = 'marrone'; neutral = false; }
+      else if (h >= 200 && h <= 250) {
         group = 'blu';
         if (l <= 30) { label = 'Blu Navy'; neutral = true; }
         else if (s <= 48 && l <= 60) { label = 'Blu Denim'; neutral = true; }
-        else if (l >= 65) { label = 'Azzurro'; }
-        else { label = 'Blu'; }
-      } else if (h >= 165 && h < 200) {
-        group = h > 182 ? 'blu' : 'verde';
-        label = l < 40 ? 'Ottanio' : 'Verde acqua';
-      } else if (h >= 75 && h < 165) {
+        else if (l >= 65) label = 'Azzurro';
+        else label = 'Blu';
+      } else if (h >= 165 && h < 200) { group = h > 182 ? 'blu' : 'verde'; label = l < 40 ? 'Ottanio' : 'Verde acqua'; }
+      else if (h >= 75 && h < 165) {
         group = 'verde';
         if (s <= 32) label = 'Verde Salvia';
         else if (h < 105 && l < 45) label = 'Verde Oliva';
         else label = l < 35 ? 'Verde bosco' : 'Verde';
-      } else if (h >= 42 && h < 75) {
-        group = 'giallo';
-        label = l < 50 ? 'Senape / Ocra' : 'Giallo';
-      } else if (h >= 12 && h < 42 && l >= 48) {
-        group = 'giallo';
-        label = s > 60 ? 'Arancione' : 'Terracotta';
-      } else if (h >= 335 || h < 12) {
+      } else if (h >= 42 && h < 75) { group = 'giallo'; label = l < 50 ? 'Senape / Ocra' : 'Giallo'; }
+      else if (h >= 12 && h < 42 && l >= 48) { group = 'giallo'; label = s > 60 ? 'Arancione' : 'Terracotta'; }
+      else if (h >= 335 || h < 12) {
         if (l < 38) { label = 'Bordeaux'; group = 'rosso'; }
         else if (l >= 65 && s <= 75) { label = 'Rosa'; group = 'rosa'; }
         else { label = 'Rosso'; group = 'rosso'; }
@@ -2496,7 +2716,7 @@
       return [];
     }
 
-    // --- POPOLAMENTO MENU A TENDINA ---
+    // --- INIZIALIZZAZIONE ---
     function populateSelects() {
       const itemCatSel = document.getElementById('itemCategory');
       const filterCatSel = document.getElementById('filterExactCategory');
@@ -2547,22 +2767,21 @@
     }
 
     function bootstrap() {
+      hydrateStaticIcons();
       populateSelects();
       renderPresetSwatches();
       renderMacroPills();
+      updateFilterBadgeUI();
       initFirebaseApp();
     }
 
     function updateBadge() {
-      const favCount = wardrobe.filter(i => i.isFavorite).length;
       document.getElementById('totalCountBadge').textContent =
-        `${wardrobe.length} ${wardrobe.length === 1 ? 'capo' : 'capi'}` +
-        (favCount > 0 ? ` · ${favCount} ⭐` : '');
+        `${wardrobe.length} ${wardrobe.length === 1 ? 'capo' : 'capi'}`;
     }
 
     function renderPresetSwatches() {
-      const box = document.getElementById('presetSwatches');
-      box.innerHTML = PRESET_COLORS.map(c => `
+      document.getElementById('presetSwatches').innerHTML = PRESET_COLORS.map(c => `
         <button type="button" class="swatch-btn" title="${c.label}"
           style="background:${c.hex}"
           onclick="selectPresetColor('${c.hex}', '${c.label}')"></button>
@@ -2579,10 +2798,12 @@
     }
 
     function renderMacroPills() {
-      const container = document.getElementById('macroCategoryFilters');
-      container.innerHTML = MACRO_GROUPS.map(mg => `
+      document.getElementById('macroCategoryFilters').innerHTML = MACRO_GROUPS.map(mg => `
         <button type="button" class="pill ${mg.id === activeMacroFilter ? 'active' : ''}"
-          onclick="setMacroFilter('${mg.id}')">${mg.label}</button>
+          onclick="setMacroFilter('${mg.id}')">
+          ${mg.icon ? iconSvg(mg.icon, 14) : ''}
+          <span>${mg.label}</span>
+        </button>
       `).join('');
     }
 
@@ -2602,7 +2823,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // --- TOGGLE RAPIDO PREFERITO ---
+    // --- PREFERITO ---
     async function toggleFavorite(itemId, event) {
       event.stopPropagation();
       if (!currentUser) return;
@@ -2619,7 +2840,7 @@
         await clothesCol().doc(String(updated.id)).set(updated);
         setSyncStatus(false);
       }
-      showToast(updated.isFavorite ? 'Segnato tra i più usati ⭐' : 'Rimosso dai più usati');
+      showToast(updated.isFavorite ? 'Aggiunto ai capi più usati' : 'Rimosso dai capi più usati');
     }
 
     // --- RENDER GUARDAROBA ---
@@ -2651,9 +2872,12 @@
         grid.style.display = 'block';
         grid.innerHTML = `
           <div class="empty-state">
+            <div class="empty-icon-circle">${iconSvg('hanger', 24)}</div>
             <h3>Il tuo armadio è vuoto</h3>
-            <p>Aggiungi vestiti, scarpe o borse oppure importa il tuo backup nella scheda <strong>Account</strong>!</p>
-            <button type="button" class="btn btn-primary" onclick="openModal()">+ Aggiungi il primo capo</button>
+            <p>Inizia aggiungendo vestiti, scarpe o borse, oppure importa il backup nella scheda Account.</p>
+            <button type="button" class="btn btn-primary" onclick="openModal()">
+              ${iconSvg('plus', 16)} <span>Aggiungi il primo capo</span>
+            </button>
           </div>`;
         return;
       }
@@ -2662,8 +2886,9 @@
         grid.style.display = 'block';
         grid.innerHTML = `
           <div class="empty-state">
+            <div class="empty-icon-circle">${iconSvg('sliders', 22)}</div>
             <h3>Nessun capo trovato</h3>
-            <p>Prova a cambiare o azzerare i filtri selezionati.</p>
+            <p>Prova a modificare o azzerare i filtri attivi.</p>
             <button type="button" class="btn btn-outline btn-sm" onclick="resetAllFilters()">Azzera filtri</button>
           </div>`;
         return;
@@ -2680,27 +2905,26 @@
 
         return `
           <div class="item-card">
-            <div class="item-img-box" onclick="openLightbox('${item.id}')" title="Clicca per vedere tutte le foto">
+            <div class="item-img-box" onclick="openLightbox('${item.id}')" title="Apri galleria foto">
               <img src="${cover}" alt="${escapeHtml(item.name)}" loading="lazy" />
               <button type="button" class="fav-toggle-btn ${item.isFavorite ? 'active' : ''}"
                 onclick="toggleFavorite('${item.id}', event)"
                 title="${item.isFavorite ? 'Tra i più usati' : 'Segna tra i più usati'}">
-                ${item.isFavorite ? '⭐' : '☆'}
+                ${iconSvg('star', 15)}
               </button>
-              ${imgs.length > 1 ? `<span class="photo-count-badge">📷 ${imgs.length}</span>` : ''}
+              ${imgs.length > 1 ? `<span class="photo-count-badge">${iconSvg('camera', 11)} ${imgs.length}</span>` : ''}
             </div>
             <div class="item-body">
               <div class="item-title" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>
+              <div class="item-subtitle">${catObj.label}${matLabel ? ' · ' + matLabel : ''}</div>
               <div class="tags">
-                <span class="tag">${catObj.label}</span>
                 <span class="tag"><span class="color-dot" style="background:${colData.hex}"></span> ${escapeHtml(colData.name)}</span>
                 <span class="tag">${styleObj.short}</span>
                 <span class="tag">${getSeasonLabel(item.season)}</span>
-                ${matLabel ? `<span class="tag">${matLabel}</span>` : ''}
               </div>
               <div class="item-actions">
-                <button type="button" class="btn btn-outline btn-sm" onclick="openModal('${item.id}')">Modifica</button>
-                <button type="button" class="btn btn-danger btn-sm" onclick="deleteItem('${item.id}')">Elimina</button>
+                <button type="button" class="btn btn-ghost" onclick="openModal('${item.id}')">${iconSvg('pencil', 13)} <span>Modifica</span></button>
+                <button type="button" class="btn btn-danger" onclick="deleteItem('${item.id}')">${iconSvg('trash', 13)}</button>
               </div>
             </div>
           </div>`;
@@ -2763,12 +2987,12 @@
       grid.style.display = 'grid';
       grid.innerHTML = currentImages.map((src, idx) => `
         <div class="thumb-tile ${idx === 0 ? 'is-cover' : ''}">
-          ${idx === 0 ? '<span class="cover-pill">Principale</span>' : ''}
+          ${idx === 0 ? '<span class="cover-pill">Cover</span>' : ''}
           <img src="${src}" alt="Foto ${idx + 1}" />
           <div class="thumb-actions">
-            ${idx !== 0 ? `<button type="button" class="thumb-btn" title="Imposta come principale" onclick="setCoverPhoto(${idx})">⭐</button>` : ''}
-            <button type="button" class="thumb-btn" title="Campiona colore da questa foto" onclick="openColorSampler(${idx})">🎯</button>
-            <button type="button" class="thumb-btn" title="Rimuovi foto" onclick="removeFormPhoto(${idx})">✕</button>
+            ${idx !== 0 ? `<button type="button" class="thumb-btn" title="Imposta principale" onclick="setCoverPhoto(${idx})">${iconSvg('star', 13)}</button>` : ''}
+            <button type="button" class="thumb-btn" title="Campiona colore" onclick="openColorSampler(${idx})">${iconSvg('pipette', 13)}</button>
+            <button type="button" class="thumb-btn" title="Rimuovi" onclick="removeFormPhoto(${idx})">${iconSvg('close', 13)}</button>
           </div>
         </div>
       `).join('');
@@ -2788,7 +3012,7 @@
     // --- CAMPIONATORE COLORE ---
     function openColorSampler(photoIdx = 0) {
       if (currentImages.length === 0) {
-        showToast('Carica almeno una foto prima di campionare il colore!');
+        showToast('Carica almeno una foto prima di campionare il colore.');
         return;
       }
       samplerState.photoIdx = Math.min(photoIdx, currentImages.length - 1);
@@ -2810,21 +3034,13 @@
       `).join('');
     }
 
-    function switchSamplerPhoto(idx) {
-      samplerState.photoIdx = idx;
-      renderSamplerTabs();
-      drawSamplerCanvas();
-    }
+    function switchSamplerPhoto(idx) { samplerState.photoIdx = idx; renderSamplerTabs(); drawSamplerCanvas(); }
 
     function drawSamplerCanvas() {
       const canvas = document.getElementById('samplerCanvas');
       const ctx = canvas.getContext('2d', { willReadFrequently: true });
       const img = new Image();
-      img.onload = () => {
-        canvas.width = img.width;
-        canvas.height = img.height;
-        ctx.drawImage(img, 0, 0);
-      };
+      img.onload = () => { canvas.width = img.width; canvas.height = img.height; ctx.drawImage(img, 0, 0); };
       img.src = currentImages[samplerState.photoIdx];
     }
 
@@ -2846,16 +3062,10 @@
 
       const data = ctx.getImageData(x0, y0, w, h).data;
       let rSum = 0, gSum = 0, bSum = 0, count = 0;
-      for (let i = 0; i < data.length; i += 4) {
-        rSum += data[i];
-        gSum += data[i + 1];
-        bSum += data[i + 2];
-        count++;
-      }
+      for (let i = 0; i < data.length; i += 4) { rSum += data[i]; gSum += data[i + 1]; bSum += data[i + 2]; count++; }
 
       const hex = rgbToHex(rSum / count, gSum / count, bSum / count);
-      const info = analyzeColor(hex);
-      updateSamplerDisplay(hex, info.label);
+      updateSamplerDisplay(hex, analyzeColor(hex).label);
     }
 
     function updateSamplerDisplay(hex, name) {
@@ -2870,12 +3080,10 @@
       document.getElementById('itemColorHex').value = samplerState.hex;
       document.getElementById('itemColorName').value = samplerState.name;
       closeSampler();
-      showToast(`Colore "${samplerState.name}" selezionato!`);
+      showToast(`Colore "${samplerState.name}" applicato`);
     }
 
-    function closeSampler() {
-      document.getElementById('samplerModal').classList.remove('open');
-    }
+    function closeSampler() { document.getElementById('samplerModal').classList.remove('open'); }
 
     const samplerCanvasEl = document.getElementById('samplerCanvas');
     samplerCanvasEl.addEventListener('click', (e) => sampleCanvasAt(e.clientX, e.clientY));
@@ -2883,7 +3091,7 @@
       if (e.touches.length > 0) sampleCanvasAt(e.touches[0].clientX, e.touches[0].clientY);
     }, { passive: true });
 
-    // --- GALLERIA FOTO (LIGHTBOX) ---
+    // --- LIGHTBOX ---
     function openLightbox(itemId) {
       const item = wardrobe.find(w => String(w.id) === String(itemId));
       if (!item) return;
@@ -2899,13 +3107,11 @@
     function renderLightbox() {
       const { images, index } = lightboxState;
       document.getElementById('lbMainImg').src = images[index];
-      document.getElementById('lbPrevBtn').style.display = images.length > 1 ? 'block' : 'none';
-      document.getElementById('lbNextBtn').style.display = images.length > 1 ? 'block' : 'none';
+      document.getElementById('lbPrevBtn').style.display = images.length > 1 ? 'inline-flex' : 'none';
+      document.getElementById('lbNextBtn').style.display = images.length > 1 ? 'inline-flex' : 'none';
 
       document.getElementById('lbThumbs').innerHTML = images.length > 1
-        ? images.map((src, i) => `
-            <img src="${src}" class="${i === index ? 'active' : ''}" onclick="setLightboxIndex(${i})" />
-          `).join('')
+        ? images.map((src, i) => `<img src="${src}" class="${i === index ? 'active' : ''}" onclick="setLightboxIndex(${i})" />`).join('')
         : '';
     }
 
@@ -2915,14 +3121,8 @@
       renderLightbox();
     }
 
-    function setLightboxIndex(i) {
-      lightboxState.index = i;
-      renderLightbox();
-    }
-
-    function closeLightbox() {
-      document.getElementById('lightboxModal').classList.remove('open');
-    }
+    function setLightboxIndex(i) { lightboxState.index = i; renderLightbox(); }
+    function closeLightbox() { document.getElementById('lightboxModal').classList.remove('open'); }
 
     // --- MODAL AGGIUNGI / MODIFICA ---
     function openModal(itemId = null) {
@@ -2961,17 +3161,12 @@
       document.getElementById('itemModal').classList.add('open');
     }
 
-    function closeModal() {
-      document.getElementById('itemModal').classList.remove('open');
-    }
+    function closeModal() { document.getElementById('itemModal').classList.remove('open'); }
 
     async function saveItem(event) {
       event.preventDefault();
       if (!currentUser) return;
-      if (currentImages.length === 0) {
-        showToast('Carica almeno una foto del capo!');
-        return;
-      }
+      if (currentImages.length === 0) { showToast('Carica almeno una foto del capo.'); return; }
 
       const editId = document.getElementById('editItemId').value;
       const existing = editId ? wardrobe.find(i => String(i.id) === String(editId)) : null;
@@ -2997,18 +3192,16 @@
         closeModal();
         updateBadge();
         renderWardrobe();
-        showToast('Salvato in anteprima!');
+        showToast('Salvato in anteprima');
         return;
       }
 
       if (JSON.stringify(item).length > 900000) {
         const recomp = [];
-        for (const imgSrc of item.images) {
-          recomp.push(await compressImageDataUrl(imgSrc, 560, 0.62));
-        }
+        for (const imgSrc of item.images) recomp.push(await compressImageDataUrl(imgSrc, 560, 0.62));
         item.images = recomp;
         if (JSON.stringify(item).length > 920000) {
-          showToast('Troppe foto per un solo capo (limite Cloud 1MB): rimuovine qualcuna.');
+          showToast('Troppe foto per un solo capo (limite 1MB): rimuovine qualcuna.');
           return;
         }
       }
@@ -3020,10 +3213,10 @@
       try {
         await clothesCol().doc(String(item.id)).set(item);
         closeModal();
-        showToast(editId ? 'Capo aggiornato sul Cloud!' : 'Capo salvato sul Cloud!');
+        showToast(editId ? 'Capo aggiornato' : 'Capo salvato nel Cloud');
       } catch (err) {
         console.error(err);
-        showToast('Errore durante il salvataggio sul Cloud.');
+        showToast('Errore durante il salvataggio.');
       } finally {
         submitBtn.disabled = false;
         setSyncStatus(false);
@@ -3039,7 +3232,7 @@
         wardrobe = wardrobe.filter(i => String(i.id) !== String(id));
         updateBadge();
         renderWardrobe();
-        showToast('Capo rimosso in anteprima.');
+        showToast('Capo rimosso');
         return;
       }
 
@@ -3048,13 +3241,12 @@
       setSyncStatus(true);
       await clothesCol().doc(docId).delete();
       setSyncStatus(false);
-      showToast('Capo eliminato.');
+      showToast('Capo eliminato');
     }
 
-    // --- MOTORE DI ABBINAMENTO (CON SCARPE E BORSE, OTTIMIZZATO) ---
+    // --- MOTORE ABBINAMENTO ---
     function autoToggleJacket() {
-      const season = document.getElementById('genSeason').value;
-      document.getElementById('genIncludeJacket').checked = (season !== 'estivo');
+      document.getElementById('genIncludeJacket').checked = (document.getElementById('genSeason').value !== 'estivo');
     }
 
     function getColorScore(item1, item2) {
@@ -3089,7 +3281,6 @@
     function getSeasonScore(itemSeason, targetSeason) {
       if (targetSeason === 'all') return 0;
       if (itemSeason === targetSeason || itemSeason === 'tutte') return 5;
-
       const compat = {
         primavera: ['mezza', 'primavera_estate'],
         estivo: ['primavera_estate'],
@@ -3099,7 +3290,6 @@
         primavera_estate: ['primavera', 'estivo', 'mezza'],
         autunno_inverno: ['autunno', 'invernale', 'mezza']
       };
-
       if ((compat[targetSeason] || []).includes(itemSeason)) return 4;
       if ((targetSeason === 'estivo' && ['invernale', 'autunno_inverno'].includes(itemSeason)) ||
           (targetSeason === 'invernale' && ['estivo', 'primavera_estate'].includes(itemSeason))) return -12;
@@ -3170,8 +3360,9 @@
       if (tops.length === 0 || bottoms.length === 0) {
         document.getElementById('outfitResultArea').innerHTML = `
           <div class="empty-state">
-            <h3>Servono più capi per iniziare!</h3>
-            <p>Aggiungi almeno <strong>1 Pantalone/Shorts</strong> e <strong>1 Parte Superiore</strong> per generare abbinamenti.</p>
+            <div class="empty-icon-circle">${iconSvg('shirt', 22)}</div>
+            <h3>Servono più capi</h3>
+            <p>Aggiungi almeno <strong>1 Pantalone</strong> e <strong>1 Parte Superiore</strong> per generare abbinamenti.</p>
           </div>`;
         return;
       }
@@ -3182,7 +3373,6 @@
       const candShoes = (!includeShoes || shoesList.length === 0) ? [null] : ((customLocks.shoes && currentOutfit.shoes) ? [currentOutfit.shoes] : shoesList);
       const candBags = (!includeBag || bagsList.length === 0) ? [null] : ((customLocks.bag && currentOutfit.bag) ? [currentOutfit.bag] : bagsList);
 
-      // Step 1: migliori coppie base (bottom + top) per velocità istantanea
       let basePairs = [];
       for (const b of candBottoms) {
         for (const t of candTops) {
@@ -3203,7 +3393,6 @@
         }).slice(0, n);
       };
 
-      // Step 2: combinazioni complete con giubbotto, scarpe e borsa
       let scoredCombos = [];
       const limitExtra = onlySingleSlot ? 20 : 4;
       for (const pair of topBasePairs) {
@@ -3234,12 +3423,8 @@
                  c.bag?.id !== currentOutfit.bag?.id;
         });
 
-        if (different.length > 0) {
-          candidateCombos = different;
-        } else {
-          showToast('Non ci sono altri capi alternativi disponibili in questa categoria!');
-          return;
-        }
+        if (different.length > 0) candidateCombos = different;
+        else { showToast('Nessun altro capo alternativo disponibile in questa categoria.'); return; }
       }
 
       const bestScore = candidateCombos[0].score;
@@ -3262,9 +3447,8 @@
     function rerollUnlocked() {
       if (!currentOutfit.top || !currentOutfit.bottom) { generateOutfit(); return; }
       const activeKeys = ['top', 'bottom', 'outer', 'shoes', 'bag'].filter(k => Boolean(currentOutfit[k]));
-      const allLocked = activeKeys.every(k => locks[k]);
-      if (allLocked) {
-        showToast('Tutti i capi sono bloccati! Sblocca almeno un capo per fare il reroll.');
+      if (activeKeys.every(k => locks[k])) {
+        showToast('Tutti i capi sono bloccati: sblocca almeno un capo per fare reroll.');
         return;
       }
       runOutfitEngine(locks, null);
@@ -3272,16 +3456,10 @@
 
     function rerollSingleSlot(slotKey) {
       if (!currentOutfit.top || !currentOutfit.bottom) return;
-      if (locks[slotKey]) {
-        showToast('Questo capo è bloccato: sbloccalo prima di cambiarlo!');
-        return;
-      }
+      if (locks[slotKey]) { showToast('Sblocca prima questo capo per cambiarlo.'); return; }
       const tempLocks = {
-        top: slotKey !== 'top',
-        bottom: slotKey !== 'bottom',
-        outer: slotKey !== 'outer',
-        shoes: slotKey !== 'shoes',
-        bag: slotKey !== 'bag'
+        top: slotKey !== 'top', bottom: slotKey !== 'bottom',
+        outer: slotKey !== 'outer', shoes: slotKey !== 'shoes', bag: slotKey !== 'bag'
       };
       runOutfitEngine(tempLocks, slotKey);
     }
@@ -3297,29 +3475,31 @@
       if (!currentOutfit.top || !currentOutfit.bottom) return;
 
       const slots = [
-        { key: 'outer', label: '🧥 Giubbotto', item: currentOutfit.outer },
-        { key: 'top', label: '👕 Parte Superiore', item: currentOutfit.top },
-        { key: 'bottom', label: '👖 Parte Inferiore', item: currentOutfit.bottom },
-        { key: 'shoes', label: '👟 Scarpe', item: currentOutfit.shoes },
-        { key: 'bag', label: '👜 Borsa / Zaino', item: currentOutfit.bag }
+        { key: 'outer', icon: 'jacket', label: 'Capispalla', item: currentOutfit.outer },
+        { key: 'top', icon: 'shirt', label: 'Parte Superiore', item: currentOutfit.top },
+        { key: 'bottom', icon: 'pants', label: 'Parte Inferiore', item: currentOutfit.bottom },
+        { key: 'shoes', icon: 'shoe', label: 'Scarpe', item: currentOutfit.shoes },
+        { key: 'bag', icon: 'bag', label: 'Borsa / Zaino', item: currentOutfit.bag }
       ].filter(s => s.item !== null);
 
       const styleLabel = document.getElementById('genStyle').selectedOptions[0].text;
       const usageMode = document.getElementById('genUsage').value;
-      const usageBadge = usageMode === 'most_used'
-        ? ' · Più usati ⭐'
-        : (usageMode === 'least_used' ? ' · Meno usati 🔄' : '');
-
+      const usageBadge = usageMode === 'most_used' ? ' · Più usati' : (usageMode === 'least_used' ? ' · Meno usati' : '');
       const hasUnlocked = slots.some(s => !locks[s.key]);
 
       area.innerHTML = `
         <div class="match-banner">
-          <span>💡 <strong>${styleLabel}</strong>${usageBadge}</span>
+          <div class="match-meta">
+            <span style="color:var(--accent-text);">${iconSvg('sparkles', 16)}</span>
+            <span><strong>${styleLabel}</strong>${usageBadge}</span>
+          </div>
           <div class="match-actions">
-            <button type="button" class="btn btn-accent btn-sm" onclick="rerollUnlocked()" ${!hasUnlocked ? 'style="opacity:0.6"' : ''}>
-              🎲 Reroll sbloccati
+            <button type="button" class="btn btn-outline btn-sm" onclick="rerollUnlocked()" ${!hasUnlocked ? 'style="opacity:0.5"' : ''}>
+              ${iconSvg('shuffle', 14)} <span>Reroll sbloccati</span>
             </button>
-            <button type="button" class="btn btn-primary btn-sm" onclick="saveCurrentOutfit()">❤️ Salva Look</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveCurrentOutfit()">
+              ${iconSvg('heart', 14)} <span>Salva Look</span>
+            </button>
           </div>
         </div>
 
@@ -3335,26 +3515,25 @@
             return `
               <div class="slot-card ${isLocked ? 'locked' : ''} ${isRerolled ? 'rerolled' : ''}">
                 <div class="slot-header">
-                  <span>${s.label}</span>
+                  <span class="slot-title-wrap">${iconSvg(s.icon, 14)} <span>${s.label}</span></span>
                   <div class="slot-header-actions">
-                    ${!isLocked ? `<button type="button" class="lock-btn" onclick="rerollSingleSlot('${s.key}')" title="Cambia solo questo capo">🎲</button>` : ''}
-                    <button type="button" class="lock-btn" onclick="toggleLock('${s.key}')">
-                      ${isLocked ? '🔒' : '🔓'}
+                    ${!isLocked ? `<button type="button" class="micro-btn" onclick="rerollSingleSlot('${s.key}')" title="Cambia solo questo">${iconSvg('shuffle', 13)}</button>` : ''}
+                    <button type="button" class="micro-btn lock-toggle" onclick="toggleLock('${s.key}')" title="${isLocked ? 'Sblocca' : 'Blocca'}">
+                      ${iconSvg(isLocked ? 'lock' : 'unlock', 13)}
                     </button>
                   </div>
                 </div>
                 <div class="item-img-box" onclick="openLightbox('${s.item.id}')">
                   <img src="${imgs[0] || ''}" alt="${escapeHtml(s.item.name)}" />
-                  ${s.item.isFavorite ? `<span class="fav-toggle-btn active" style="cursor:default">⭐</span>` : ''}
-                  ${imgs.length > 1 ? `<span class="photo-count-badge">📷 ${imgs.length}</span>` : ''}
+                  ${s.item.isFavorite ? `<span class="fav-toggle-btn active" style="cursor:default">${iconSvg('star', 14)}</span>` : ''}
+                  ${imgs.length > 1 ? `<span class="photo-count-badge">${iconSvg('camera', 11)} ${imgs.length}</span>` : ''}
                 </div>
                 <div class="item-body">
                   <div class="item-title">${escapeHtml(s.item.name)}</div>
+                  <div class="item-subtitle">${catObj.label}${matLabel ? ' · ' + matLabel : ''}</div>
                   <div class="tags">
-                    <span class="tag">${catObj.label}</span>
                     <span class="tag"><span class="color-dot" style="background:${colData.hex}"></span> ${escapeHtml(colData.name)}</span>
                     <span class="tag">${styleObj.short}</span>
-                    ${matLabel ? `<span class="tag">${matLabel}</span>` : ''}
                   </div>
                 </div>
               </div>`;
@@ -3363,7 +3542,7 @@
       `;
     }
 
-    // --- SALVATAGGIO ED ELIMINAZIONE LOOK ---
+    // --- SALVATAGGIO LOOK ---
     function saveCurrentOutfit() {
       if (!currentOutfit.top || !currentOutfit.bottom) return;
       const defaultName = `Look ${document.getElementById('genStyle').selectedOptions[0].text}`;
@@ -3373,9 +3552,7 @@
       setTimeout(() => { input.focus(); input.select(); }, 50);
     }
 
-    function closeSaveLookModal() {
-      document.getElementById('saveLookModal').classList.remove('open');
-    }
+    function closeSaveLookModal() { document.getElementById('saveLookModal').classList.remove('open'); }
 
     async function confirmSaveLook(event) {
       event.preventDefault();
@@ -3386,13 +3563,7 @@
       const outfit = {
         id: 'outfit_' + Date.now(),
         name,
-        itemIds: [
-          currentOutfit.outer?.id,
-          currentOutfit.top.id,
-          currentOutfit.bottom.id,
-          currentOutfit.shoes?.id,
-          currentOutfit.bag?.id
-        ].filter(Boolean),
+        itemIds: [currentOutfit.outer?.id, currentOutfit.top.id, currentOutfit.bottom.id, currentOutfit.shoes?.id, currentOutfit.bag?.id].filter(Boolean),
         createdAt: Date.now()
       };
 
@@ -3400,7 +3571,7 @@
         savedOutfits.unshift(outfit);
         closeSaveLookModal();
         renderSavedOutfits();
-        showToast('Look salvato in anteprima! ❤️');
+        showToast('Look salvato in anteprima');
         return;
       }
 
@@ -3408,7 +3579,7 @@
       await outfitsCol().doc(outfit.id).set(outfit);
       setSyncStatus(false);
       closeSaveLookModal();
-      showToast('Look salvato sul Cloud! ❤️');
+      showToast('Look salvato nel Cloud');
     }
 
     function renderSavedOutfits() {
@@ -3416,8 +3587,9 @@
       if (savedOutfits.length === 0) {
         container.innerHTML = `
           <div class="empty-state">
+            <div class="empty-icon-circle">${iconSvg('heart', 22)}</div>
             <h3>Nessun look salvato</h3>
-            <p>Vai nella sezione <strong>Abbina</strong>, genera un outfit che ti piace e clicca su <strong>Salva Look</strong>.</p>
+            <p>Genera un abbinamento nella scheda <strong>Abbina</strong> e salvalo qui per ritrovarlo subito.</p>
           </div>`;
         return;
       }
@@ -3428,10 +3600,12 @@
           <div class="saved-outfit-card">
             <div class="saved-outfit-header">
               <div>
-                <strong>${escapeHtml(outfit.name)}</strong>
-                <div style="font-size:0.78rem; color:var(--muted);">Salvato il ${new Date(outfit.createdAt).toLocaleDateString('it-IT')}</div>
+                <strong style="font-size:0.96rem;">${escapeHtml(outfit.name)}</strong>
+                <div style="font-size:0.76rem; color:var(--muted);">Salvato il ${new Date(outfit.createdAt).toLocaleDateString('it-IT')}</div>
               </div>
-              <button type="button" class="btn btn-danger btn-sm" onclick="deleteSavedOutfit('${outfit.id}')">Elimina</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteSavedOutfit('${outfit.id}')">
+                ${iconSvg('trash', 14)} <span>Elimina</span>
+              </button>
             </div>
             <div class="saved-thumbs">
               ${items.map(it => {
@@ -3456,27 +3630,25 @@
         if (IS_LOCAL_PREVIEW) {
           savedOutfits = savedOutfits.filter(o => String(o.id) !== String(id));
           renderSavedOutfits();
-          showToast('Look rimosso.');
+          showToast('Look rimosso');
           return;
         }
 
         const target = savedOutfits.find(o => String(o.id) === String(id));
-        const docId = String(target ? target.id : id);
-
         setSyncStatus(true);
-        await outfitsCol().doc(docId).delete();
+        await outfitsCol().doc(String(target ? target.id : id)).delete();
         setSyncStatus(false);
-        showToast('Look rimosso.');
+        showToast('Look rimosso');
       } catch (err) {
         console.error(err);
         showToast('Errore durante l\'eliminazione del look.');
       }
     }
 
-    // --- BACKUP ESPORTA / IMPORTA ---
+    // --- BACKUP ---
     function exportBackup() {
       const data = {
-        version: 7,
+        version: 8,
         exportedAt: new Date().toISOString(),
         profile: userProfile,
         clothes: wardrobe,
@@ -3489,7 +3661,7 @@
       a.download = `backup-guardaroba-${new Date().toISOString().slice(0,10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Backup scaricato!');
+      showToast('Backup scaricato');
     }
 
     async function importBackup(event) {
@@ -3512,11 +3684,8 @@
           wardrobe = data.clothes.map(normalizeItem);
           savedOutfits = data.outfits || [];
           if (data.profile) userProfile = data.profile;
-          renderProfileUI();
-          updateBadge();
-          renderWardrobe();
-          renderSavedOutfits();
-          showToast('Backup caricato in anteprima!');
+          renderProfileUI(); updateBadge(); renderWardrobe(); renderSavedOutfits();
+          showToast('Backup caricato in anteprima');
           return;
         }
 
@@ -3540,17 +3709,17 @@
           item.schemaV3 = true;
           await clothesCol().doc(String(item.id)).set(item);
           done++;
-          showToast(`Importazione Cloud: ${done}/${total}...`);
+          showToast(`Importazione: ${done}/${total}...`);
         }
 
         for (const outfit of (data.outfits || [])) {
           await outfitsCol().doc(String(outfit.id)).set(outfit);
           done++;
-          showToast(`Importazione Cloud: ${done}/${total}...`);
+          showToast(`Importazione: ${done}/${total}...`);
         }
 
         setSyncStatus(false);
-        showToast('Backup caricato sul Cloud con successo! ☁️');
+        showToast('Backup importato sul Cloud');
       } catch (err) {
         console.error(err);
         setSyncStatus(false);
@@ -3571,32 +3740,24 @@
       if (!confirmed) return;
 
       if (IS_LOCAL_PREVIEW) {
-        wardrobe = [];
-        savedOutfits = [];
+        wardrobe = []; savedOutfits = [];
         currentOutfit = { top: null, bottom: null, outer: null, shoes: null, bag: null };
-        updateBadge();
-        renderWardrobe();
-        renderSavedOutfits();
-        showToast('Dati di anteprima svuotati.');
+        updateBadge(); renderWardrobe(); renderSavedOutfits();
+        showToast('Dati svuotati');
         return;
       }
 
       setSyncStatus(true);
       const batchSize = 400;
-      const allDocs = [
-        ...(await clothesCol().get()).docs,
-        ...(await outfitsCol().get()).docs
-      ];
-
+      const allDocs = [ ...(await clothesCol().get()).docs, ...(await outfitsCol().get()).docs ];
       for (let i = 0; i < allDocs.length; i += batchSize) {
         const batch = fs.batch();
         allDocs.slice(i, i + batchSize).forEach(doc => batch.delete(doc.ref));
         await batch.commit();
       }
-
       currentOutfit = { top: null, bottom: null, outer: null, shoes: null, bag: null };
       setSyncStatus(false);
-      showToast('Tutti i dati sono stati cancellati dal Cloud.');
+      showToast('Dati cancellati dal Cloud');
     }
 
     // --- UTILITY ---
@@ -3609,7 +3770,7 @@
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
     }
 
     document.getElementById('itemModal').addEventListener('click', (e) => { if (e.target.id === 'itemModal') closeModal(); });
@@ -3623,3 +3784,4 @@
   </script>
 </body>
 </html>
+```
