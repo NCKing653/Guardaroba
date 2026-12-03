@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" id="metaThemeColor" content="#faf9f7" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -21,8 +21,8 @@
       --card: #ffffff;
       --surface-2: #f2f0ec;
       --surface-3: #e7e4de;
-      --glass: rgba(250, 249, 247, 0.84);
-      --glass-strong: rgba(255, 255, 255, 0.9);
+      --glass: rgba(250, 249, 247, 0.88);
+      --glass-strong: rgba(255, 255, 255, 0.94);
       --text: #141416;
       --muted: #76767e;
       --border: rgba(20, 20, 22, 0.08);
@@ -50,8 +50,8 @@
       --card: #13151a;
       --surface-2: #1a1d24;
       --surface-3: #242832;
-      --glass: rgba(11, 12, 14, 0.84);
-      --glass-strong: rgba(19, 21, 26, 0.9);
+      --glass: rgba(11, 12, 14, 0.88);
+      --glass-strong: rgba(19, 21, 26, 0.94);
       --text: #f4f4f5;
       --muted: #8b8f99;
       --border: rgba(255, 255, 255, 0.07);
@@ -75,14 +75,30 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
+    html {
+      font-size: 16px;
+      overflow-x: hidden;
+      overscroll-behavior-y: contain;
+      touch-action: manipulation;
+    }
+
     body {
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.48;
-      padding-bottom: calc(104px + env(safe-area-inset-bottom));
+      line-height: 1.45;
+      overflow-x: hidden;
+      width: 100%;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
       transition: background-color 0.25s ease, color 0.25s ease;
       -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input, textarea, select, .share-preview-text {
+      user-select: text;
+      -webkit-user-select: text;
     }
 
     .ico { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -105,24 +121,24 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 16px;
+      gap: 14px;
       padding: 24px;
       transition: opacity 0.45s ease, transform 0.45s ease;
     }
     .splash-screen.hidden { opacity: 0; transform: scale(1.03); pointer-events: none; }
 
     .splash-logo-wrap {
-      width: 82px;
-      height: 82px;
-      border-radius: 22px;
+      width: 74px;
+      height: 74px;
+      border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
       animation: splashPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .splash-logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .splash-title {
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       font-weight: 800;
       letter-spacing: 0.22em;
       padding-left: 0.22em;
@@ -131,17 +147,17 @@
     }
 
     .splash-subtitle {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-top: -10px;
+      margin-top: -8px;
       opacity: 0;
       animation: splashSlideUp 0.55s 0.24s ease forwards;
     }
 
     .splash-bar-track {
-      width: 110px;
+      width: 100px;
       height: 2px;
       background: var(--border-strong);
       border-radius: 99px;
@@ -163,10 +179,10 @@
     .preview-banner {
       background: var(--primary);
       color: var(--primary-text);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 600;
       text-align: center;
-      padding: calc(6px + env(safe-area-inset-top)) 14px 6px;
+      padding: calc(5px + env(safe-area-inset-top)) 12px 5px;
       display: none;
     }
 
@@ -178,35 +194,27 @@
       justify-content: center;
       padding: 20px;
     }
-
-    .auth-card {
-      width: 100%;
-      max-width: 380px;
-      text-align: center;
-      padding: 24px 12px;
-    }
-
+    .auth-card { width: 100%; max-width: 360px; text-align: center; padding: 20px 10px; }
     .auth-icon {
-      width: 74px;
-      height: 74px;
-      border-radius: 20px;
-      margin: 0 auto 20px;
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      margin: 0 auto 18px;
       display: block;
       box-shadow: var(--shadow-float);
     }
-
-    .auth-card h1 { font-size: 1.55rem; font-weight: 800; letter-spacing: 0.2em; padding-left: 0.2em; margin-bottom: 10px; }
-    .auth-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 30px; }
+    .auth-card h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: 0.2em; padding-left: 0.2em; margin-bottom: 10px; }
+    .auth-card p { color: var(--muted); font-size: 0.88rem; margin-bottom: 26px; }
 
     .google-btn {
       width: 100%;
-      padding: 14px 18px;
+      padding: 13px 18px;
       border-radius: 14px;
       border: 1px solid var(--border-strong);
       background: var(--card);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -216,19 +224,10 @@
       box-shadow: var(--shadow-sm);
       transition: all 0.16s;
     }
-    .google-btn:hover { background: var(--surface-2); transform: translateY(-1px); }
+    .google-btn:hover { background: var(--surface-2); }
+    .auth-note { margin-top: 20px; font-size: 0.75rem; color: var(--muted); display: flex; align-items: center; justify-content: center; gap: 6px; }
 
-    .auth-note {
-      margin-top: 22px;
-      font-size: 0.76rem;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    /* Header (Ultra-Essential Frosted) */
+    /* Header */
     header {
       background: var(--glass);
       backdrop-filter: blur(18px);
@@ -237,7 +236,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      padding: calc(9px + env(safe-area-inset-top)) 16px 9px;
     }
 
     .header-inner {
@@ -246,32 +245,22 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
       overflow: hidden;
       flex-shrink: 0;
       border: 1px solid var(--border);
     }
     .brand-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .brand-title {
-      font-size: 0.98rem;
-      font-weight: 800;
-      letter-spacing: 0.18em;
-    }
-
-    .stats-badge {
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 600;
-      white-space: nowrap;
-    }
+    .brand-title { font-size: 0.96rem; font-weight: 800; letter-spacing: 0.18em; }
+    .stats-badge { font-size: 0.74rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
 
     .header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
@@ -309,14 +298,15 @@
     .user-profile-chip img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; display: block; }
 
     .desktop-only { display: inline; }
+    .mobile-only { display: none; }
 
     main {
       max-width: 1140px;
-      margin: 18px auto;
+      margin: 16px auto;
       padding: 0 16px;
     }
 
-    /* Floating Glass Bottom Dock */
+    /* Navigation Dock (Desktop Floating -> Mobile Native Tab Bar) */
     .nav-dock-wrap {
       position: fixed;
       bottom: calc(12px + env(safe-area-inset-bottom));
@@ -351,7 +341,7 @@
       padding: 8px 6px;
       border-radius: 99px;
       font-family: inherit;
-      font-size: 0.71rem;
+      font-size: 0.72rem;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
@@ -376,10 +366,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       transition: all 0.15s ease;
     }
-    .btn:active { transform: scale(0.97); }
+    .btn:active { transform: scale(0.96); }
     .btn-primary { background: var(--primary); color: var(--primary-text); }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-accent { background: var(--accent); color: #fff; }
@@ -393,24 +383,19 @@
     .btn-sm { padding: 6px 11px; font-size: 0.79rem; border-radius: 9px; height: 34px; }
 
     /* Views */
-    .view { display: none; animation: fadeIn 0.22s ease; }
+    .view { display: none; animation: fadeIn 0.2s ease; }
     .view.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes popCard { from { transform: scale(0.97); opacity: 0.55; } to { transform: scale(1); opacity: 1; } }
 
-    .section-heading {
-      font-size: 1.18rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
-    }
+    .section-heading { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 14px; }
 
-    /* Filter Bar (Clean Borderless Pills) */
+    /* Filter Bar */
     .wardrobe-top-bar {
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 6px;
+      margin-bottom: 12px;
     }
 
     .filter-pills {
@@ -425,12 +410,12 @@
     .filter-pills::-webkit-scrollbar { display: none; }
 
     .pill {
-      padding: 7px 13px;
+      padding: 6px 12px;
       border-radius: 99px;
       border: 1px solid transparent;
       background: var(--surface-2);
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
@@ -438,36 +423,37 @@
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       transition: all 0.15s;
     }
     .pill:hover { color: var(--text); background: var(--surface-3); }
     .pill.active { background: var(--primary); color: var(--primary-text); }
 
-    .filter-toggle-btn {
-      padding: 7px 12px;
+    .filter-icon-btn {
+      height: 32px;
+      padding: 0 10px;
       border-radius: 99px;
       border: 1px solid var(--border-strong);
       background: transparent;
       color: var(--text);
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
-    .filter-toggle-btn.has-active {
+    .filter-icon-btn.has-active {
       border-color: var(--accent);
       color: var(--accent-text);
       background: var(--accent-soft);
     }
 
     .sub-filters-panel {
-      padding: 12px 0 16px;
+      padding: 10px 0 14px;
       margin-bottom: 14px;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
@@ -477,17 +463,17 @@
 
     .sub-filters {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 7px;
     }
-    .sub-filters-footer { display: flex; justify-content: flex-end; margin-top: 10px; }
+    .sub-filters-footer { display: flex; justify-content: flex-end; margin-top: 8px; }
 
     select, input[type="text"], textarea {
-      padding: 9px 12px;
+      padding: 8px 10px;
       border: 1px solid var(--border-strong);
       border-radius: 10px;
       background: var(--card);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--text);
       outline: none;
       font-family: inherit;
@@ -496,19 +482,14 @@
     }
     select:focus, input:focus, textarea:focus { border-color: var(--accent); }
 
-    /* ULTRA-MINIMAL EDITORIAL LOOKBOOK GRID (ZERO SUPERFLUOUS BOXES) */
+    /* ULTRA-MINIMAL LOOKBOOK GRID */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 24px 16px;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 22px 14px;
     }
 
-    .item-card {
-      background: transparent;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
+    .item-card { background: transparent; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
 
     .item-media {
       position: relative;
@@ -539,43 +520,35 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 8px;
+      padding: 7px;
     }
+    .card-slide img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 
-    .card-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      pointer-events: none;
-      user-select: none;
-    }
-
-    /* Overlay micro-controls on card photo */
     .card-top-actions {
       position: absolute;
-      top: 9px;
-      left: 9px;
+      top: 8px;
+      left: 8px;
       display: flex;
-      gap: 6px;
+      gap: 5px;
       z-index: 4;
     }
 
     .media-pill-btn {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--glass-strong);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       color: var(--muted);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.15s;
+      transition: all 0.14s;
     }
-    .media-pill-btn:hover { color: var(--text); transform: scale(1.06); }
+    .media-pill-btn:hover { color: var(--text); }
     .media-pill-btn.fav-active {
       color: var(--gold);
       background: var(--gold-soft);
@@ -587,55 +560,44 @@
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       border: none;
       background: rgba(11, 12, 14, 0.55);
-      backdrop-filter: blur(6px);
       color: #fff;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       opacity: 0;
-      transition: opacity 0.18s;
+      transition: opacity 0.16s;
       z-index: 4;
     }
     .item-media:hover .carousel-arrow { opacity: 1; }
-    .carousel-arrow.prev { left: 8px; }
-    .carousel-arrow.next { right: 8px; }
+    .carousel-arrow.prev { left: 7px; }
+    .carousel-arrow.next { right: 7px; }
 
     .card-dots {
       position: absolute;
-      bottom: 9px;
+      bottom: 7px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
-      gap: 5px;
-      padding: 4px 7px;
+      gap: 4px;
+      padding: 3px 6px;
       border-radius: 99px;
       background: rgba(11, 12, 14, 0.38);
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(5px);
       z-index: 4;
       pointer-events: none;
     }
-    .card-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.45);
-      transition: all 0.2s;
-    }
-    .card-dot.active { width: 13px; border-radius: 99px; background: #ffffff; }
+    .card-dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(255, 255, 255, 0.48); transition: all 0.2s; }
+    .card-dot.active { width: 11px; border-radius: 99px; background: #ffffff; }
 
-    /* Ultra-minimal text below card image */
-    .card-meta {
-      padding: 0 3px;
-      cursor: pointer;
-    }
+    .card-meta { padding: 0 2px; cursor: pointer; min-width: 0; }
     .card-title {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 700;
       letter-spacing: -0.015em;
       white-space: nowrap;
@@ -646,8 +608,8 @@
     .card-sub {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
+      gap: 5px;
+      font-size: 0.73rem;
       color: var(--muted);
       margin-top: 2px;
       white-space: nowrap;
@@ -655,8 +617,8 @@
       text-overflow: ellipsis;
     }
     .color-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       border: 1px solid rgba(128,128,128,0.4);
       display: inline-block;
@@ -664,119 +626,67 @@
     }
 
     /* Empty States */
-    .empty-state {
-      text-align: center;
-      padding: 54px 20px;
-      color: var(--muted);
-    }
+    .empty-state { text-align: center; padding: 48px 18px; color: var(--muted); }
     .empty-icon-circle {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
       background: var(--surface-2);
       color: var(--text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .empty-state h3 { color: var(--text); font-size: 1.02rem; margin-bottom: 6px; }
-    .empty-state p { margin-bottom: 18px; font-size: 0.86rem; max-width: 340px; margin-left: auto; margin-right: auto; }
+    .empty-state h3 { color: var(--text); font-size: 1rem; margin-bottom: 5px; }
+    .empty-state p { margin-bottom: 16px; font-size: 0.84rem; max-width: 320px; margin-left: auto; margin-right: auto; }
 
-    /* Generator (Minimal Hairlines, No Heavy Boxes) */
-    .gen-bar {
-      padding-bottom: 18px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .gen-controls {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-    }
-
-    .gen-extras-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 14px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .gen-toggles { display: flex; flex-wrap: wrap; gap: 7px; }
+    /* Generator */
+    .gen-bar { padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .gen-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .gen-extras-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; justify-content: space-between; }
+    .gen-toggles { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .toggle-chip {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
+      gap: 5px;
+      padding: 6px 11px;
       border-radius: 99px;
       border: 1px solid var(--border-strong);
       background: transparent;
-      font-size: 0.8rem;
+      font-size: 0.77rem;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
-      transition: all 0.15s;
-      user-select: none;
+      transition: all 0.14s;
     }
     .toggle-chip input { display: none; }
-    .toggle-chip:has(input:checked) {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent-text);
-    }
+    .toggle-chip:has(input:checked) { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
 
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label {
-      font-size: 0.69rem;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.66rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 
-    .match-banner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-      font-size: 0.86rem;
-    }
-    .match-meta { display: inline-flex; align-items: center; gap: 8px; }
-    .match-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .match-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 0.84rem; }
+    .match-meta { display: inline-flex; align-items: center; gap: 7px; }
+    .match-actions { display: flex; flex-wrap: wrap; gap: 7px; }
 
-    .outfit-stage {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 18px 14px;
-    }
-
-    .slot-card {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .slot-card.rerolled { animation: popCard 0.28s ease; }
-
+    .outfit-stage { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 16px 12px; }
+    .slot-card { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+    .slot-card.rerolled { animation: popCard 0.25s ease; }
     .slot-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-weight: 700;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: var(--muted);
       padding: 0 2px;
     }
     .slot-card.locked .slot-header { color: var(--accent-text); }
     .slot-card.locked .item-media { box-shadow: 0 0 0 2px var(--accent); }
-
     .slot-title-wrap { display: inline-flex; align-items: center; gap: 5px; }
     .slot-header-actions { display: flex; align-items: center; gap: 4px; }
 
@@ -784,107 +694,37 @@
       border: 1px solid var(--border-strong);
       background: var(--card);
       color: var(--text);
-      width: 27px;
-      height: 27px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.15s;
     }
-    .micro-btn:hover { background: var(--surface-2); }
-    .slot-card.locked .micro-btn.lock-toggle {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
+    .slot-card.locked .micro-btn.lock-toggle { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    /* Saved Outfits (Clean Hairlines) */
-    .saved-outfit-row {
-      padding: 16px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .saved-outfit-row:first-child { padding-top: 4px; }
-    .saved-outfit-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      gap: 10px;
-    }
-    .saved-thumbs {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(94px, 1fr));
-      gap: 10px;
-    }
-    .saved-thumb { cursor: pointer; }
-    .saved-thumb-box {
-      background: var(--surface-2);
-      border-radius: 12px;
-      aspect-ratio: 4/5;
-      padding: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.15s;
-    }
-    .saved-thumb:hover .saved-thumb-box { transform: translateY(-2px); }
+    /* Saved Outfits */
+    .saved-outfit-row { padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .saved-outfit-row:first-child { padding-top: 2px; }
+    .saved-outfit-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .saved-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+    .saved-thumb { cursor: pointer; min-width: 0; }
+    .saved-thumb-box { background: var(--surface-2); border-radius: 11px; aspect-ratio: 4/5; padding: 5px; display: flex; align-items: center; justify-content: center; }
     .saved-thumb-box img { width: 100%; height: 100%; object-fit: contain; }
-    .saved-thumb span {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      margin-top: 5px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: var(--muted);
-    }
+    .saved-thumb span { display: block; font-size: 0.7rem; font-weight: 600; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
 
-    /* Account & Settings (Clean Flat Editorial Rows) */
+    /* Settings */
     .settings-container { max-width: 720px; margin: 0 auto; }
-    .settings-block {
-      padding: 18px 0;
-      border-bottom: 1px solid var(--border);
-    }
+    .settings-block { padding: 16px 0; border-bottom: 1px solid var(--border); }
     .settings-block:last-child { border-bottom: none; }
-
-    .account-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .account-info { display: flex; align-items: center; gap: 14px; }
-    .account-info img { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--border-strong); object-fit: cover; }
-
-    .settings-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .profile-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .profile-badge {
-      background: var(--surface-2);
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-
-    .ios-tip-box {
-      background: var(--accent-soft);
-      color: var(--accent-text);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.81rem;
-      margin-top: 16px;
-    }
+    .account-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .account-info { display: flex; align-items: center; gap: 12px; }
+    .account-info img { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--border-strong); object-fit: cover; }
+    .settings-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .profile-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .profile-badge { background: var(--surface-2); padding: 3px 9px; border-radius: 99px; font-size: 0.73rem; font-weight: 600; }
+    .ios-tip-box { background: var(--accent-soft); color: var(--accent-text); border-radius: 11px; padding: 10px 12px; font-size: 0.78rem; margin-top: 14px; }
 
     /* Modals */
     .modal-backdrop {
@@ -909,29 +749,25 @@
       border: 1px solid var(--border-strong);
       border-radius: 22px;
       width: 100%;
-      max-width: 560px;
-      max-height: 92vh;
+      max-width: 540px;
+      max-height: 90vh;
       overflow-y: auto;
-      padding: 22px;
+      padding: 20px;
       box-shadow: var(--shadow-float);
-      animation: modalIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: modalIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .modal.modal-sm { max-width: 410px; }
+    .modal.modal-sm { max-width: 390px; }
+    .sheet-handle { display: none; }
     @keyframes modalIn { from { opacity: 0; transform: scale(0.96) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
 
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      gap: 10px;
-    }
-    .modal-header h2 { font-size: 1.08rem; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
+    .modal-header h2 { font-size: 1.04rem; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
     .close-btn {
       background: var(--surface-2);
       border: none;
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       cursor: pointer;
       color: var(--muted);
       border-radius: 50%;
@@ -940,14 +776,13 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .close-btn:hover { color: var(--text); background: var(--surface-3); }
 
-    /* SCHEDA DETTAGLIO CAPO */
+    /* Detail Sheet */
     .detail-gallery-main {
       background: var(--surface-2);
-      border-radius: 16px;
-      height: 38vh;
-      min-height: 230px;
+      border-radius: 14px;
+      height: 34vh;
+      min-height: 210px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -960,268 +795,91 @@
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      background: rgba(11,12,14,0.65);
-      backdrop-filter: blur(6px);
+      background: rgba(11,12,14,0.62);
       color: #fff;
       border: none;
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
-    .lb-arrow.prev { left: 10px; }
-    .lb-arrow.next { right: 10px; }
-    .lb-thumbs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
-    .lb-thumbs img {
-      width: 48px;
-      height: 48px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 2px solid transparent;
-      cursor: pointer;
-      opacity: 0.55;
-    }
+    .lb-arrow.prev { left: 8px; }
+    .lb-arrow.next { right: 8px; }
+    .lb-thumbs { display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+    .lb-thumbs img { width: 44px; height: 44px; object-fit: cover; border-radius: 9px; border: 2px solid transparent; cursor: pointer; opacity: 0.55; }
     .lb-thumbs img.active { border-color: var(--accent); opacity: 1; }
 
-    .detail-specs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0;
-      border-top: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
-    .spec-cell {
-      padding: 11px 6px;
-      border-bottom: 1px solid var(--border);
-    }
+    .detail-specs { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--border); margin-bottom: 14px; }
+    .spec-cell { padding: 10px 4px; border-bottom: 1px solid var(--border); }
     .spec-cell.full { grid-column: 1 / -1; }
-    .spec-label {
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-    .spec-value {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
-    .size-conv-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
-    .size-pill {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-size: 0.76rem;
-      font-weight: 600;
-    }
+    .spec-label { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 2px; }
+    .spec-value { font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .size-conv-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+    .size-pill { background: var(--surface-2); border: 1px solid var(--border); padding: 3px 9px; border-radius: 99px; font-size: 0.74rem; font-weight: 600; }
     .size-pill strong { color: var(--accent-text); margin-right: 3px; }
+    .detail-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
+    .size-live-preview { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 5px; }
 
-    .detail-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    /* Size Preview inside Add/Edit Modal */
-    .size-live-preview {
-      margin-top: 6px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    /* Tutorial Modal */
-    .tut-slide-box {
-      text-align: center;
-      padding: 6px 4px 18px;
-      min-height: 225px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-    .tut-icon-box {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
-      background: var(--accent-soft);
-      color: var(--accent-text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-    }
-    .tut-title { font-size: 1.12rem; font-weight: 800; margin-bottom: 7px; }
-    .tut-desc { color: var(--muted); font-size: 0.86rem; max-width: 350px; }
-    .tut-bullets {
-      text-align: left;
-      margin-top: 14px;
-      background: var(--surface-2);
-      border-radius: 12px;
-      padding: 12px 14px;
-      width: 100%;
-      font-size: 0.82rem;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .tut-bullet-row { display: flex; align-items: flex-start; gap: 9px; }
+    /* Tutorial */
+    .tut-slide-box { text-align: center; padding: 4px 2px 16px; min-height: 210px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .tut-icon-box { width: 58px; height: 58px; border-radius: 16px; background: var(--accent-soft); color: var(--accent-text); display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .tut-title { font-size: 1.08rem; font-weight: 800; margin-bottom: 6px; }
+    .tut-desc { color: var(--muted); font-size: 0.84rem; max-width: 340px; }
+    .tut-bullets { text-align: left; margin-top: 12px; background: var(--surface-2); border-radius: 11px; padding: 10px 12px; width: 100%; font-size: 0.8rem; display: flex; flex-direction: column; gap: 7px; }
+    .tut-bullet-row { display: flex; align-items: flex-start; gap: 8px; }
     .tut-bullet-row .ico { color: var(--accent-text); margin-top: 2px; }
-    .tut-dots { display: flex; justify-content: center; gap: 7px; margin-bottom: 18px; }
-    .tut-dot { width: 7px; height: 7px; border-radius: 99px; background: var(--border-strong); transition: all 0.25s; }
-    .tut-dot.active { width: 22px; background: var(--accent); }
+    .tut-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 16px; }
+    .tut-dot { width: 6px; height: 6px; border-radius: 99px; background: var(--border-strong); transition: all 0.25s; }
+    .tut-dot.active { width: 20px; background: var(--accent); }
     .tut-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
-    /* Form Upload & Color Picker */
-    .upload-zone {
-      border: 1.5px dashed var(--border-strong);
-      border-radius: 14px;
-      padding: 16px 14px;
-      text-align: center;
-      cursor: pointer;
-      background: var(--bg);
-      margin-bottom: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      transition: all 0.18s;
-    }
-    .upload-zone:hover { border-color: var(--accent); background: var(--accent-soft); }
-
-    .photo-thumbs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .thumb-tile {
-      position: relative;
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--surface-2);
-      aspect-ratio: 1 / 1;
-    }
+    /* Upload & Color */
+    .upload-zone { border: 1.5px dashed var(--border-strong); border-radius: 13px; padding: 14px; text-align: center; cursor: pointer; background: var(--bg); margin-bottom: 10px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .photo-thumbs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 7px; margin-bottom: 12px; }
+    .thumb-tile { position: relative; border: 2px solid var(--border); border-radius: 11px; overflow: hidden; background: var(--surface-2); aspect-ratio: 1 / 1; }
     .thumb-tile.is-cover { border-color: var(--accent); }
     .thumb-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .thumb-actions {
-      position: absolute;
-      inset: auto 0 0 0;
-      background: rgba(11, 12, 14, 0.76);
-      display: flex;
-      justify-content: space-around;
-      padding: 4px;
-    }
-    .thumb-btn { background: none; border: none; color: #fff; cursor: pointer; padding: 3px 5px; display: inline-flex; }
-    .cover-pill {
-      position: absolute;
-      top: 4px;
-      left: 4px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.58rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 2px 6px;
-      border-radius: 99px;
-    }
+    .thumb-actions { position: absolute; inset: auto 0 0 0; background: rgba(11, 12, 14, 0.76); display: flex; justify-content: space-around; padding: 3px; }
+    .thumb-btn { background: none; border: none; color: #fff; cursor: pointer; padding: 2px 4px; display: inline-flex; }
+    .cover-pill { position: absolute; top: 4px; left: 4px; background: var(--accent); color: #fff; font-size: 0.56rem; font-weight: 700; text-transform: uppercase; padding: 2px 5px; border-radius: 99px; }
 
-    .color-box-panel {
-      background: var(--surface-2);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 16px;
-    }
-    .color-selected-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
-    input[type="color"] {
-      width: 42px;
-      height: 36px;
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 3px;
-      background: var(--card);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .preset-swatches { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
-    .swatch-btn { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid rgba(128,128,128,0.35); cursor: pointer; }
+    .color-box-panel { background: var(--surface-2); border-radius: 13px; padding: 11px; margin-bottom: 14px; }
+    .color-selected-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 8px; }
+    input[type="color"] { width: 40px; height: 34px; border: 1px solid var(--border-strong); border-radius: 9px; padding: 2px; background: var(--card); cursor: pointer; flex-shrink: 0; }
+    .preset-swatches { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .swatch-btn { width: 21px; height: 21px; border-radius: 50%; border: 1.5px solid rgba(128,128,128,0.35); cursor: pointer; }
 
-    /* Sampler */
-    .sampler-stage { background: #0b0c0e; border-radius: 14px; padding: 10px; text-align: center; margin-bottom: 12px; }
-    #samplerCanvas { max-width: 100%; max-height: 50vh; cursor: crosshair; border-radius: 8px; touch-action: none; }
-    .sampler-live-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--surface-2);
-      padding: 10px 14px;
-      border-radius: 12px;
-    }
-    .sampler-preview-swatch { width: 36px; height: 36px; border-radius: 10px; border: 1px solid rgba(128,128,128,0.35); flex-shrink: 0; }
-    .sampler-photo-tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; }
-    .sampler-photo-tabs img { width: 46px; height: 46px; object-fit: cover; border-radius: 10px; border: 2px solid transparent; cursor: pointer; }
+    .sampler-stage { background: #0b0c0e; border-radius: 13px; padding: 8px; text-align: center; margin-bottom: 10px; }
+    #samplerCanvas { max-width: 100%; max-height: 46vh; cursor: crosshair; border-radius: 7px; touch-action: none; }
+    .sampler-live-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--surface-2); padding: 9px 12px; border-radius: 11px; }
+    .sampler-preview-swatch { width: 34px; height: 34px; border-radius: 9px; border: 1px solid rgba(128,128,128,0.35); flex-shrink: 0; }
+    .sampler-photo-tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 8px; }
+    .sampler-photo-tabs img { width: 44px; height: 44px; object-fit: cover; border-radius: 9px; border: 2px solid transparent; cursor: pointer; }
     .sampler-photo-tabs img.active { border-color: var(--accent); }
 
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-bottom: 14px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .full-width { grid-column: 1 / -1; }
 
-    .fav-modal-box {
-      background: var(--gold-soft);
-      border-radius: 11px;
-      padding: 10px 13px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.85rem;
-    }
-    .fav-modal-box input { width: 17px; height: 17px; accent-color: var(--gold); cursor: pointer; }
+    .fav-modal-box { background: var(--gold-soft); border-radius: 10px; padding: 9px 12px; display: flex; align-items: center; gap: 9px; cursor: pointer; font-weight: 600; font-size: 0.84rem; }
+    .fav-modal-box input { width: 16px; height: 16px; accent-color: var(--gold); cursor: pointer; }
 
-    .share-preview-text {
-      background: var(--surface-2);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 0.82rem;
-      white-space: pre-wrap;
-      margin-bottom: 16px;
-      color: var(--text);
-      max-height: 210px;
-      overflow-y: auto;
-    }
+    .share-preview-text { background: var(--surface-2); border-radius: 11px; padding: 11px; font-size: 0.8rem; white-space: pre-wrap; margin-bottom: 14px; max-height: 190px; overflow-y: auto; }
 
     .toast {
       position: fixed;
-      top: calc(16px + env(safe-area-inset-top));
+      top: calc(14px + env(safe-area-inset-top));
       right: 16px;
       left: 16px;
-      max-width: 380px;
+      max-width: 340px;
       margin: 0 auto;
       background: var(--primary);
       color: var(--primary-text);
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: 99px;
-      font-size: 0.83rem;
+      font-size: 0.8rem;
       font-weight: 600;
       box-shadow: var(--shadow-float);
       z-index: 250;
@@ -1233,28 +891,126 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    @media (min-width: 601px) {
+    @media (min-width: 641px) {
       .user-profile-chip { padding-right: 11px; }
     }
 
     @media (min-width: 720px) {
       .filter-pills { flex-wrap: wrap; }
       .sub-filters-panel { display: block; }
-      .filter-toggle-btn { display: none; }
+      #filterToggleBtn { display: none; }
     }
 
-    @media (max-width: 600px) {
-      .grid { grid-template-columns: repeat(2, 1fr); gap: 18px 11px; }
-      .form-grid { grid-template-columns: 1fr; }
+    /* =================================================================
+       OTTIMIZZAZIONE NATIVA PER SMARTPHONE (<= 640px)
+       ================================================================= */
+    @media (max-width: 640px) {
+      html { font-size: 14px; }
+      body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+
+      .desktop-only { display: none !important; }
+      .mobile-only { display: inline-flex !important; }
       .sync-indicator { display: none; }
-      .desktop-only { display: none; }
-      .outfit-stage { grid-template-columns: repeat(2, 1fr); gap: 14px 10px; }
-      .modal { padding: 18px; max-height: 92vh; }
-      select, input[type="text"], textarea { font-size: 16px; }
-      .match-banner { flex-direction: column; align-items: stretch; }
-      .match-actions { display: grid; grid-template-columns: 1fr 1fr; }
-      .gen-extras-row { flex-direction: column; align-items: stretch; }
+
+      /* Header sottile da app nativa */
+      header { padding: calc(7px + env(safe-area-inset-top)) 12px 7px; }
+      .brand { gap: 7px; }
+      .brand-mark { width: 26px; height: 26px; border-radius: 7px; }
+      .brand-title { font-size: 0.9rem; letter-spacing: 0.16em; }
+      .stats-badge { font-size: 0.72rem; }
+      .header-right { gap: 6px; }
+
+      #themeToggleBtn {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border-radius: 50%;
+      }
+      #addBtnHeader {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border-radius: 50%;
+      }
+      .user-profile-chip { height: 32px; width: 32px; padding: 1px; justify-content: center; }
+      .user-profile-chip img { width: 28px; height: 28px; }
+
+      main { margin: 10px auto; padding: 0 11px; }
+
+      /* Griglia 2 o 3 colonne compatta */
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 14px 9px; }
+      .grid.cols-3 { grid-template-columns: repeat(3, 1fr); gap: 12px 7px; }
+      .grid.cols-3 .item-media { border-radius: 12px; }
+      .grid.cols-3 .card-top-actions { top: 5px; left: 5px; gap: 3px; }
+      .grid.cols-3 .media-pill-btn { width: 24px; height: 24px; }
+      .grid.cols-3 .media-pill-btn svg { width: 12px; height: 12px; }
+      .grid.cols-3 .card-title { font-size: 0.78rem; }
+      .grid.cols-3 .card-sub { font-size: 0.68rem; }
+
+      .item-media { border-radius: 13px; }
+      .card-top-actions { top: 6px; left: 6px; gap: 4px; }
+      .media-pill-btn { width: 26px; height: 26px; }
+      .media-pill-btn svg { width: 13px; height: 13px; }
       .carousel-arrow { display: none; }
+
+      /* Tab Bar inferiore nativa ancorata al fondo */
+      .nav-dock-wrap {
+        bottom: 0;
+        padding: 0;
+      }
+      .nav-bar {
+        max-width: 100%;
+        border-radius: 0;
+        border: none;
+        border-top: 1px solid var(--border);
+        padding: 5px 8px calc(6px + env(safe-area-inset-bottom));
+        box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.04);
+      }
+      .nav-btn {
+        border-radius: 10px;
+        padding: 5px 4px;
+        gap: 2px;
+        font-size: 0.7rem;
+      }
+      .nav-btn.active {
+        background: transparent;
+        color: var(--accent-text);
+      }
+
+      /* Generatore super compatto (2 colonne) */
+      .gen-controls { grid-template-columns: 1fr 1fr; gap: 7px; }
+      .gen-controls .field:last-child { grid-column: 1 / -1; }
+      .gen-extras-row { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 10px; }
+      .gen-toggles { gap: 5px; }
+      .toggle-chip { padding: 5px 9px; font-size: 0.76rem; }
+      .outfit-stage { grid-template-columns: repeat(2, 1fr); gap: 12px 9px; }
+      .match-banner { flex-direction: column; align-items: stretch; gap: 8px; }
+      .match-actions { display: grid; grid-template-columns: 1fr 1fr; }
+
+      /* Modali grandi -> Bottom Sheet nativi dal basso */
+      .modal-backdrop:not(.dialog-layer) {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .modal-backdrop:not(.dialog-layer) .modal {
+        border-radius: 22px 22px 0 0;
+        border-bottom: none;
+        max-width: 100%;
+        max-height: 88vh;
+        padding: 10px 16px calc(18px + env(safe-area-inset-bottom));
+        animation: sheetUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .modal-backdrop:not(.dialog-layer) .sheet-handle {
+        display: block;
+        width: 36px;
+        height: 4px;
+        border-radius: 99px;
+        background: var(--border-strong);
+        margin: 0 auto 12px;
+      }
+
+      .form-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .detail-gallery-main { height: 30vh; min-height: 190px; }
     }
   </style>
 </head>
@@ -1272,9 +1028,9 @@
     </div>
   </div>
 
-  <!-- BANNER MODALITA ANTEPRIMA -->
+  <!-- BANNER ANTEPRIMA -->
   <div id="previewBanner" class="preview-banner">
-    Anteprima Locale (dati d'esempio) — Su GitHub si collegherà automaticamente al tuo Cloud
+    Anteprima Locale (dati d'esempio) — Su GitHub si collega automaticamente al Cloud
   </div>
 
   <!-- SCHERMATA DI LOGIN -->
@@ -1310,7 +1066,7 @@
             <img id="headerBrandLogo" src="./icon.png" alt="TRAMA" />
           </div>
           <span class="brand-title">TRAMA</span>
-          <span class="stats-badge" id="totalCountBadge">0 capi</span>
+          <span class="stats-badge" id="totalCountBadge">0</span>
         </div>
 
         <div class="header-right">
@@ -1319,9 +1075,9 @@
             <span id="syncText">Cloud</span>
           </span>
           <button type="button" class="btn btn-outline btn-sm" id="themeToggleBtn" onclick="toggleTheme()" title="Cambia tema"></button>
-          <button type="button" class="btn btn-primary btn-sm" onclick="openModal()">
-            <span class="ico" data-icon="plus" data-size="15"></span>
-            <span><span class="desktop-only">Nuovo </span>Capo</span>
+          <button type="button" class="btn btn-primary btn-sm" id="addBtnHeader" onclick="openModal()" title="Aggiungi capo">
+            <span class="ico" data-icon="plus" data-size="16"></span>
+            <span class="desktop-only">Nuovo Capo</span>
           </button>
           <button type="button" class="user-profile-chip" onclick="openProfileModal()" title="Il Mio Profilo">
             <img id="headerAvatar" src="./icon.png" alt="Profilo" />
@@ -1336,30 +1092,31 @@
       <section id="view-wardrobe" class="view active">
         <div class="wardrobe-top-bar">
           <div class="filter-pills" id="macroCategoryFilters"></div>
-          <button type="button" class="filter-toggle-btn" id="filterToggleBtn" onclick="toggleFiltersPanel()"></button>
+          <button type="button" class="filter-icon-btn mobile-only" id="gridColsBtn" onclick="toggleMobileCols()" title="Cambia colonne (2 o 3)"></button>
+          <button type="button" class="filter-icon-btn" id="filterToggleBtn" onclick="toggleFiltersPanel()"></button>
         </div>
 
         <div class="sub-filters-panel" id="subFiltersPanel">
           <div class="sub-filters">
             <select id="filterExactCategory" onchange="onSubFilterChange()">
-              <option value="all">Tutte le tipologie</option>
+              <option value="all">Tipologia</option>
             </select>
             <select id="filterUsage" onchange="onSubFilterChange()">
               <option value="all">Tutti i capi</option>
-              <option value="fav">Solo più usati</option>
-              <option value="nonfav">Solo meno usati</option>
+              <option value="fav">Più usati</option>
+              <option value="nonfav">Meno usati</option>
             </select>
             <select id="filterStyle" onchange="onSubFilterChange()">
-              <option value="all">Tutti gli stili</option>
+              <option value="all">Stile</option>
             </select>
             <select id="filterSeason" onchange="onSubFilterChange()">
-              <option value="all">Tutte le stagioni</option>
+              <option value="all">Stagione</option>
             </select>
             <select id="filterMaterial" onchange="onSubFilterChange()">
-              <option value="all">Tutti i materiali</option>
+              <option value="all">Materiale</option>
             </select>
             <select id="filterColor" onchange="onSubFilterChange()">
-              <option value="all">Tutti i colori</option>
+              <option value="all">Colore</option>
             </select>
           </div>
           <div class="sub-filters-footer" id="resetFiltersRow" style="display:none;">
@@ -1375,9 +1132,9 @@
         <div class="gen-bar">
           <div class="gen-controls">
             <div class="field">
-              <label>Stile / Occasione</label>
+              <label>Stile</label>
               <select id="genStyle">
-                <option value="all">Qualsiasi stile</option>
+                <option value="all">Qualsiasi</option>
               </select>
             </div>
             <div class="field">
@@ -1387,7 +1144,7 @@
               </select>
             </div>
             <div class="field">
-              <label>Rotazione Capi</label>
+              <label>Rotazione</label>
               <select id="genUsage">
                 <option value="mix">Mix generale</option>
                 <option value="most_used">Capi più usati</option>
@@ -1400,28 +1157,28 @@
             <div class="gen-toggles">
               <label class="toggle-chip">
                 <input type="checkbox" id="genIncludeJacket" checked />
-                <span class="ico" data-icon="jacket" data-size="14"></span>
+                <span class="ico" data-icon="jacket" data-size="13"></span>
                 <span>Giubbotto</span>
               </label>
               <label class="toggle-chip">
                 <input type="checkbox" id="genIncludeShoes" checked />
-                <span class="ico" data-icon="shoe" data-size="14"></span>
+                <span class="ico" data-icon="shoe" data-size="13"></span>
                 <span>Scarpe</span>
               </label>
               <label class="toggle-chip">
                 <input type="checkbox" id="genIncludeBelt" />
-                <span class="ico" data-icon="belt" data-size="14"></span>
+                <span class="ico" data-icon="belt" data-size="13"></span>
                 <span>Cintura</span>
               </label>
               <label class="toggle-chip">
                 <input type="checkbox" id="genIncludeBag" />
-                <span class="ico" data-icon="bag" data-size="14"></span>
-                <span>Borsa / Zaino</span>
+                <span class="ico" data-icon="bag" data-size="13"></span>
+                <span>Borsa</span>
               </label>
             </div>
 
-            <button type="button" class="btn btn-accent" style="height: 40px; padding: 0 20px;" onclick="generateOutfit()">
-              <span class="ico" data-icon="sparkles" data-size="16"></span>
+            <button type="button" class="btn btn-accent" style="height: 38px; padding: 0 18px;" onclick="generateOutfit()">
+              <span class="ico" data-icon="sparkles" data-size="15"></span>
               <span>Genera Outfit</span>
             </button>
           </div>
@@ -1429,9 +1186,9 @@
 
         <div id="outfitResultArea">
           <div class="empty-state">
-            <div class="empty-icon-circle"><span class="ico" data-icon="sparkles" data-size="22"></span></div>
+            <div class="empty-icon-circle"><span class="ico" data-icon="sparkles" data-size="20"></span></div>
             <h3>Crea il tuo prossimo outfit</h3>
-            <p>Seleziona stile, stagione ed elementi da includere, poi premi <strong>Genera Outfit</strong>.</p>
+            <p>Seleziona stile, stagione ed elementi, poi premi <strong>Genera Outfit</strong>.</p>
           </div>
         </div>
       </section>
@@ -1450,14 +1207,14 @@
               <div class="account-info">
                 <img id="settingsAvatar" src="./icon.png" alt="Profilo" />
                 <div>
-                  <strong id="settingsUserName" style="font-size:1.02rem;">Utente Google</strong>
-                  <div id="settingsUserEmail" style="font-size: 0.8rem; color: var(--muted);"></div>
+                  <strong id="settingsUserName" style="font-size:1rem;">Utente Google</strong>
+                  <div id="settingsUserEmail" style="font-size: 0.78rem; color: var(--muted);"></div>
                 </div>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button type="button" class="btn btn-accent btn-sm" id="installPwaBtn" style="display:none;" onclick="triggerPwaInstall()">
                   <span class="ico" data-icon="download" data-size="14"></span>
-                  <span>Installa App</span>
+                  <span>Installa</span>
                 </button>
                 <button type="button" class="btn btn-outline btn-sm" id="logoutBtn" onclick="logoutGoogle()">
                   <span class="ico" data-icon="logout" data-size="14"></span>
@@ -1470,14 +1227,14 @@
           <div class="settings-block">
             <div class="settings-row" style="align-items:flex-start;">
               <div>
-                <div style="font-weight:700; font-size:0.95rem;">Profilo e Taglie</div>
-                <div id="profileSummaryText" style="font-size:0.82rem; color:var(--muted); margin-top:3px;">
+                <div style="font-weight:700; font-size:0.94rem;">Profilo e Taglie</div>
+                <div id="profileSummaryText" style="font-size:0.8rem; color:var(--muted); margin-top:2px;">
                   Compila taglie, stile preferito e note personali.
                 </div>
                 <div id="profileBadgesContainer" class="profile-badges"></div>
               </div>
               <button type="button" class="btn btn-primary btn-sm" onclick="openProfileModal()">
-                <span class="ico" data-icon="pencil" data-size="14"></span>
+                <span class="ico" data-icon="pencil" data-size="13"></span>
                 <span>Modifica</span>
               </button>
             </div>
@@ -1486,8 +1243,8 @@
           <div class="settings-block">
             <div class="settings-row">
               <div>
-                <strong style="font-size:0.92rem;">Aspetto</strong>
-                <div style="font-size:0.8rem; color:var(--muted);">Tema Chiaro o Dark Mode</div>
+                <strong style="font-size:0.9rem;">Aspetto</strong>
+                <div style="font-size:0.78rem; color:var(--muted);">Tema Chiaro o Dark Mode</div>
               </div>
               <button type="button" class="btn btn-outline btn-sm" id="settingsThemeBtn" onclick="toggleTheme()"></button>
             </div>
@@ -1496,37 +1253,37 @@
           <div class="settings-block">
             <div class="settings-row">
               <div>
-                <strong style="font-size:0.92rem;">Guida rapida (Tutorial)</strong>
-                <div style="font-size:0.8rem; color:var(--muted);">Rivedi tutte le funzioni di TRAMA</div>
+                <strong style="font-size:0.9rem;">Guida rapida (Tutorial)</strong>
+                <div style="font-size:0.78rem; color:var(--muted);">Rivedi tutte le funzioni di TRAMA</div>
               </div>
               <button type="button" class="btn btn-outline btn-sm" onclick="openTutorial(0)">
                 <span class="ico" data-icon="book" data-size="14"></span>
-                <span>Rivedi Tutorial</span>
+                <span>Tutorial</span>
               </button>
             </div>
             <div class="ios-tip-box">
-              <strong>Installazione su iPhone / iPad (iOS):</strong> apri il link in <strong>Safari</strong>, tocca <strong>Condividi</strong> e seleziona <strong>Aggiungi alla schermata Home</strong>.
+              <strong>Installazione su iPhone / iPad (iOS):</strong> apri il link in <strong>Safari</strong>, tocca <strong>Condividi</strong> e scegli <strong>Aggiungi alla schermata Home</strong>.
             </div>
           </div>
 
           <div class="settings-block">
-            <h3 style="margin-bottom: 6px; font-size: 0.94rem; font-weight: 700;">Backup e Dati</h3>
-            <p style="color: var(--muted); font-size: 0.82rem; margin-bottom: 14px;">
-              Sincronizzato in tempo reale sul Cloud. Esporta o importa una copia JSON quando vuoi.
+            <h3 style="margin-bottom: 5px; font-size: 0.92rem; font-weight: 700;">Backup e Dati</h3>
+            <p style="color: var(--muted); font-size: 0.8rem; margin-bottom: 12px;">
+              Sincronizzato sul Cloud. Esporta o importa una copia JSON quando vuoi.
             </p>
             <div style="display: flex; flex-wrap: wrap; gap: 8px;">
               <button type="button" class="btn btn-primary btn-sm" onclick="exportBackup()">
                 <span class="ico" data-icon="download" data-size="14"></span>
-                <span>Esporta Backup</span>
+                <span>Esporta</span>
               </button>
               <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('importFileInput').click()">
                 <span class="ico" data-icon="upload" data-size="14"></span>
-                <span>Importa Backup</span>
+                <span>Importa</span>
               </button>
               <input type="file" id="importFileInput" accept=".json" style="display:none" onchange="importBackup(event)" />
               <button type="button" class="btn btn-danger btn-sm" onclick="clearAllData()">
                 <span class="ico" data-icon="trash" data-size="14"></span>
-                <span>Svuota tutto</span>
+                <span>Svuota</span>
               </button>
             </div>
           </div>
@@ -1534,7 +1291,7 @@
       </section>
     </main>
 
-    <!-- FLOATING NAVIGATION DOCK -->
+    <!-- NAVIGATION DOCK (DESKTOP PILL / MOBILE NATIVE TAB BAR) -->
     <div class="nav-dock-wrap">
       <nav class="nav-bar">
         <button type="button" class="nav-btn active" id="nav-wardrobe" onclick="switchView('wardrobe', this)">
@@ -1560,26 +1317,25 @@
   <!-- MODAL SCHEDA DETTAGLIO CAPO -->
   <div class="modal-backdrop top-layer" id="detailModal">
     <div class="modal">
+      <div class="sheet-handle"></div>
       <div class="modal-header">
         <h2 id="detailTitle">Dettaglio capo</h2>
         <button type="button" class="close-btn" onclick="closeDetailModal()">
-          <span class="ico" data-icon="close" data-size="18"></span>
+          <span class="ico" data-icon="close" data-size="17"></span>
         </button>
       </div>
 
       <div class="detail-gallery-main">
         <img id="detailMainImg" src="" alt="Foto capo" />
         <button type="button" class="lb-arrow prev" id="detailPrevBtn" onclick="stepDetailPhoto(-1)">
-          <span class="ico" data-icon="chevronLeft" data-size="18"></span>
+          <span class="ico" data-icon="chevronLeft" data-size="17"></span>
         </button>
         <button type="button" class="lb-arrow next" id="detailNextBtn" onclick="stepDetailPhoto(1)">
-          <span class="ico" data-icon="chevronRight" data-size="18"></span>
+          <span class="ico" data-icon="chevronRight" data-size="17"></span>
         </button>
       </div>
       <div id="detailThumbs" class="lb-thumbs"></div>
-
       <div id="detailSpecs" class="detail-specs"></div>
-
       <div id="detailActions" class="detail-actions"></div>
     </div>
   </div>
@@ -1588,21 +1344,18 @@
   <div class="modal-backdrop dialog-layer" id="shareModal">
     <div class="modal modal-sm">
       <div class="modal-header">
-        <h2>
-          <span class="ico" data-icon="share" data-size="17"></span>
-          <span>Condividi su WhatsApp</span>
-        </h2>
+        <h2><span class="ico" data-icon="share" data-size="16"></span><span>Condividi su WhatsApp</span></h2>
         <button type="button" class="close-btn" onclick="closeShareModal()">
-          <span class="ico" data-icon="close" data-size="18"></span>
+          <span class="ico" data-icon="close" data-size="17"></span>
         </button>
       </div>
-      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">
-        Scheda tecnica pronta per l'invio (su smartphone le foto vengono allegate in automatico):
+      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:9px;">
+        Scheda tecnica pronta (su smartphone le foto vengono allegate in automatico):
       </p>
       <div id="sharePreviewText" class="share-preview-text"></div>
       <div style="display:flex; flex-direction:column; gap:8px;">
         <button type="button" class="btn btn-accent" onclick="openWhatsAppWeb()">
-          <span class="ico" data-icon="share" data-size="15"></span>
+          <span class="ico" data-icon="share" data-size="14"></span>
           <span>Apri WhatsApp Web</span>
         </button>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
@@ -1617,9 +1370,9 @@
   <div class="modal-backdrop dialog-layer" id="tutorialModal">
     <div class="modal modal-sm">
       <div class="modal-header">
-        <h2 style="font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em;" id="tutStepCounter">Guida 1 / 4</h2>
+        <h2 style="font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em;" id="tutStepCounter">Guida 1 / 4</h2>
         <button type="button" class="close-btn" onclick="closeTutorial()">
-          <span class="ico" data-icon="close" data-size="18"></span>
+          <span class="ico" data-icon="close" data-size="17"></span>
         </button>
       </div>
       <div id="tutSlideBody" class="tut-slide-box"></div>
@@ -1635,10 +1388,11 @@
   <!-- MODAL PROFILO -->
   <div class="modal-backdrop" id="profileModal">
     <div class="modal">
+      <div class="sheet-handle"></div>
       <div class="modal-header">
-        <h2><span class="ico" data-icon="user" data-size="18"></span><span>Il Mio Profilo</span></h2>
+        <h2><span class="ico" data-icon="user" data-size="17"></span><span>Il Mio Profilo</span></h2>
         <button type="button" class="close-btn" onclick="closeProfileModal()">
-          <span class="ico" data-icon="close" data-size="18"></span>
+          <span class="ico" data-icon="close" data-size="17"></span>
         </button>
       </div>
       <form onsubmit="saveProfile(event)">
@@ -1653,7 +1407,7 @@
           </div>
           <div class="field">
             <label>Città</label>
-            <input type="text" id="profCity" placeholder="es. Milano, Roma..." />
+            <input type="text" id="profCity" placeholder="es. Milano..." />
           </div>
           <div class="field">
             <label>Taglia Sopra</label>
@@ -1673,12 +1427,12 @@
           </div>
           <div class="field full-width">
             <label>Note personali / Vestibilità</label>
-            <textarea id="profNotes" rows="3" placeholder="es. Vestibilità slim, colori freddi..."></textarea>
+            <textarea id="profNotes" rows="2" placeholder="es. Vestibilità slim, colori freddi..."></textarea>
           </div>
         </div>
-        <div style="display: flex; gap: 10px; justify-content: flex-end;">
-          <button type="button" class="btn btn-outline" onclick="closeProfileModal()">Annulla</button>
-          <button type="submit" class="btn btn-primary" id="saveProfileBtn">Salva Profilo</button>
+        <div style="display: flex; gap: 8px; justify-content: flex-end;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeProfileModal()">Annulla</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="saveProfileBtn">Salva Profilo</button>
         </div>
       </form>
     </div>
@@ -1687,10 +1441,11 @@
   <!-- MODAL AGGIUNGI / MODIFICA CAPO -->
   <div class="modal-backdrop" id="itemModal">
     <div class="modal">
+      <div class="sheet-handle"></div>
       <div class="modal-header">
         <h2 id="modalTitle">Nuovo capo</h2>
         <button type="button" class="close-btn" onclick="closeModal()">
-          <span class="ico" data-icon="close" data-size="18"></span>
+          <span class="ico" data-icon="close" data-size="17"></span>
         </button>
       </div>
 
@@ -1698,9 +1453,9 @@
         <input type="hidden" id="editItemId" />
 
         <div class="upload-zone" onclick="document.getElementById('photoInput').click()">
-          <span class="ico" data-icon="camera" data-size="22" style="color: var(--accent-text); margin-bottom: 3px;"></span>
-          <strong style="font-size: 0.88rem;">Aggiungi una o più foto</strong>
-          <div style="font-size: 0.74rem; color: var(--muted);">Scatta al volo o seleziona dalla galleria</div>
+          <span class="ico" data-icon="camera" data-size="20" style="color: var(--accent-text); margin-bottom: 2px;"></span>
+          <strong style="font-size: 0.85rem;">Aggiungi una o più foto</strong>
+          <div style="font-size: 0.72rem; color: var(--muted);">Fotocamera o galleria</div>
           <input type="file" id="photoInput" accept="image/*" multiple style="display:none" onchange="handleImagesUpload(event)" />
         </div>
 
@@ -1709,20 +1464,20 @@
         <div class="form-grid">
           <div class="field full-width">
             <label>Nome / Descrizione breve</label>
-            <input type="text" id="itemName" placeholder="es. Chino beige, Sneakers bianche, Cintura cognac..." required />
+            <input type="text" id="itemName" placeholder="es. Chino beige, Sneakers bianche, Cintura..." required />
           </div>
 
           <div class="field">
-            <label>Tipologia Capo</label>
+            <label>Tipologia</label>
             <select id="itemCategory" onchange="refreshSizeOptions()" required></select>
           </div>
 
           <div class="field">
-            <label>Taglia (Conversione Auto)</label>
+            <label>Taglia (Auto EU/US/MX)</label>
             <select id="itemSize" onchange="updateSizeLivePreview()"></select>
           </div>
 
-          <div class="field full-width" id="sizePreviewWrap" style="display:none; margin-top:-4px;">
+          <div class="field full-width" id="sizePreviewWrap" style="display:none; margin-top:-2px;">
             <div id="sizeLivePreview" class="size-live-preview"></div>
           </div>
 
@@ -1732,7 +1487,7 @@
           </div>
 
           <div class="field">
-            <label>Stile / Eleganza</label>
+            <label>Stile</label>
             <select id="itemStyle" required></select>
           </div>
 
@@ -1744,29 +1499,28 @@
           <div class="field full-width">
             <label class="fav-modal-box">
               <input type="checkbox" id="itemFavorite" />
-              <span class="ico" data-icon="star" data-size="15" style="color: var(--gold);"></span>
+              <span class="ico" data-icon="star" data-size="14" style="color: var(--gold);"></span>
               <span>Segna tra i capi più usati (Preferito)</span>
             </label>
           </div>
         </div>
 
         <div class="color-box-panel">
-          <div class="field" style="margin-bottom: 8px;"><label>Colore del capo</label></div>
+          <div class="field" style="margin-bottom: 6px;"><label>Colore del capo</label></div>
           <div class="color-selected-row">
             <input type="color" id="itemColorHex" value="#1e3a8a" oninput="onManualColorPick(this.value)" title="Scegli sfumatura" />
-            <input type="text" id="itemColorName" placeholder="Nome colore (es. Verde salvia)" style="flex:1; min-width: 130px;" required />
+            <input type="text" id="itemColorName" placeholder="Nome colore" style="flex:1; min-width: 110px;" required />
             <button type="button" class="btn btn-accent btn-sm" id="openSamplerBtn" onclick="openColorSampler(0)">
               <span class="ico" data-icon="pipette" data-size="14"></span>
               <span>Campiona</span>
             </button>
           </div>
-          <div style="font-size: 0.72rem; color: var(--muted);">Tinte rapide:</div>
           <div class="preset-swatches" id="presetSwatches"></div>
         </div>
 
-        <div style="display: flex; gap: 10px; justify-content: flex-end;">
-          <button type="button" class="btn btn-outline" onclick="closeModal()">Annulla</button>
-          <button type="submit" class="btn btn-primary" id="saveItemSubmitBtn">Salva capo</button>
+        <div style="display: flex; gap: 8px; justify-content: flex-end;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeModal()">Annulla</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="saveItemSubmitBtn">Salva capo</button>
         </div>
       </form>
     </div>
@@ -1775,23 +1529,24 @@
   <!-- MODAL CAMPIONATORE COLORE -->
   <div class="modal-backdrop top-layer" id="samplerModal">
     <div class="modal">
+      <div class="sheet-handle"></div>
       <div class="modal-header">
-        <h2><span class="ico" data-icon="pipette" data-size="18"></span><span>Campiona colore</span></h2>
+        <h2><span class="ico" data-icon="pipette" data-size="17"></span><span>Campiona colore</span></h2>
         <button type="button" class="close-btn" onclick="closeSampler()">
-          <span class="ico" data-icon="close" data-size="18"></span>
+          <span class="ico" data-icon="close" data-size="17"></span>
         </button>
       </div>
-      <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 10px;">
-        Tocca un punto ben illuminato del capo per catturarne il colore reale.
+      <p style="font-size: 0.8rem; color: var(--muted); margin-bottom: 8px;">
+        Tocca un punto illuminato del capo per catturarne la tinta reale.
       </p>
       <div id="samplerPhotoTabs" class="sampler-photo-tabs"></div>
       <div class="sampler-stage"><canvas id="samplerCanvas"></canvas></div>
       <div class="sampler-live-bar">
-        <div style="display:flex; align-items:center; gap:10px;">
+        <div style="display:flex; align-items:center; gap:9px;">
           <div id="samplerPreviewSwatch" class="sampler-preview-swatch"></div>
           <div>
-            <div id="samplerColorLabel" style="font-weight:700; font-size:0.9rem;">Tocca la foto...</div>
-            <div id="samplerHexLabel" style="font-size:0.74rem; color:var(--muted);"></div>
+            <div id="samplerColorLabel" style="font-weight:700; font-size:0.88rem;">Tocca la foto...</div>
+            <div id="samplerHexLabel" style="font-size:0.72rem; color:var(--muted);"></div>
           </div>
         </div>
         <button type="button" class="btn btn-primary btn-sm" onclick="confirmSampledColor()">Applica</button>
@@ -1805,13 +1560,13 @@
       <div class="modal-header">
         <h2 id="confirmTitle">Conferma</h2>
         <button type="button" class="close-btn" onclick="resolveConfirm(false)">
-          <span class="ico" data-icon="close" data-size="18"></span>
+          <span class="ico" data-icon="close" data-size="17"></span>
         </button>
       </div>
-      <p id="confirmMessage" style="color: var(--muted); font-size: 0.88rem; margin-bottom: 20px;"></p>
-      <div style="display: flex; gap: 10px; justify-content: flex-end;">
-        <button type="button" class="btn btn-outline" onclick="resolveConfirm(false)">Annulla</button>
-        <button type="button" class="btn btn-danger-solid" id="confirmOkBtn" onclick="resolveConfirm(true)">Conferma</button>
+      <p id="confirmMessage" style="color: var(--muted); font-size: 0.86rem; margin-bottom: 18px;"></p>
+      <div style="display: flex; gap: 8px; justify-content: flex-end;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="resolveConfirm(false)">Annulla</button>
+        <button type="button" class="btn btn-danger-solid btn-sm" id="confirmOkBtn" onclick="resolveConfirm(true)">Conferma</button>
       </div>
     </div>
   </div>
@@ -1820,19 +1575,19 @@
   <div class="modal-backdrop dialog-layer" id="saveLookModal">
     <div class="modal modal-sm">
       <div class="modal-header">
-        <h2><span class="ico" data-icon="heart" data-size="17" style="color: var(--accent-text);"></span><span>Salva Look</span></h2>
+        <h2><span class="ico" data-icon="heart" data-size="16" style="color: var(--accent-text);"></span><span>Salva Look</span></h2>
         <button type="button" class="close-btn" onclick="closeSaveLookModal()">
-          <span class="ico" data-icon="close" data-size="18"></span>
+          <span class="ico" data-icon="close" data-size="17"></span>
         </button>
       </div>
       <form onsubmit="confirmSaveLook(event)">
-        <div class="field" style="margin-bottom: 18px;">
+        <div class="field" style="margin-bottom: 16px;">
           <label>Nome del look</label>
           <input type="text" id="saveLookNameInput" placeholder="es. Cena fuori, Ufficio, Weekend..." required />
         </div>
-        <div style="display: flex; gap: 10px; justify-content: flex-end;">
-          <button type="button" class="btn btn-outline" onclick="closeSaveLookModal()">Annulla</button>
-          <button type="submit" class="btn btn-primary">Salva Look</button>
+        <div style="display: flex; gap: 8px; justify-content: flex-end;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeSaveLookModal()">Annulla</button>
+          <button type="submit" class="btn btn-primary btn-sm">Salva Look</button>
         </div>
       </form>
     </div>
@@ -1872,6 +1627,8 @@
       moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
       sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>',
       sliders: '<path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M2 14h4m4-6h4m4 8h4"/>',
+      grid2: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+      grid3: '<rect x="3" y="3" width="4.5" height="4.5" rx="1"/><rect x="9.75" y="3" width="4.5" height="4.5" rx="1"/><rect x="16.5" y="3" width="4.5" height="4.5" rx="1"/><rect x="3" y="9.75" width="4.5" height="4.5" rx="1"/><rect x="9.75" y="9.75" width="4.5" height="4.5" rx="1"/><rect x="16.5" y="9.75" width="4.5" height="4.5" rx="1"/><rect x="3" y="16.5" width="4.5" height="4.5" rx="1"/><rect x="9.75" y="16.5" width="4.5" height="4.5" rx="1"/><rect x="16.5" y="16.5" width="4.5" height="4.5" rx="1"/>',
       star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
       share: '<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>',
       lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
@@ -1916,6 +1673,20 @@
       if (el) el.onerror = () => { el.onerror = null; el.src = FALLBACK_ICON_SVG; };
     });
 
+    // --- COLONNE MOBILE (2 vs 3) ---
+    let mobileCols = Number(localStorage.getItem('trama_mobile_cols') || 2);
+    function applyMobileCols() {
+      const grid = document.getElementById('wardrobeGrid');
+      const btn = document.getElementById('gridColsBtn');
+      if (grid) grid.classList.toggle('cols-3', mobileCols === 3);
+      if (btn) btn.innerHTML = iconSvg(mobileCols === 3 ? 'grid2' : 'grid3', 14);
+    }
+    function toggleMobileCols() {
+      mobileCols = mobileCols === 2 ? 3 : 2;
+      localStorage.setItem('trama_mobile_cols', String(mobileCols));
+      applyMobileCols();
+    }
+
     // --- TEMA ---
     function applyTheme(theme) {
       const isDark = theme === 'dark';
@@ -1935,8 +1706,8 @@
       const settingsBtn = document.getElementById('settingsThemeBtn');
       if (settingsBtn) {
         settingsBtn.innerHTML = isDark
-          ? `${iconSvg('sun', 15)} <span>Tema Chiaro</span>`
-          : `${iconSvg('moon', 15)} <span>Dark Mode</span>`;
+          ? `${iconSvg('sun', 14)} <span>Tema Chiaro</span>`
+          : `${iconSvg('moon', 14)} <span>Dark Mode</span>`;
       }
     }
 
@@ -1969,7 +1740,7 @@
       document.getElementById('installPwaBtn').style.display = 'none';
     }
 
-    // --- TABELLE CONVERSIONE TAGLIE INTERNAZIONALI (EU/IT, US, MX, UK, INT) ---
+    // --- CONVERSIONE TAGLIE INTERNAZIONALI ---
     const SIZE_TABLES = {
       top: [
         { code: 'XXS', label: 'XXS (EU 42)', conv: { EU: '42', US: '32', MX: '32 (XCH)', UK: '32', INT: 'XXS' } },
@@ -1982,15 +1753,15 @@
         { code: '3XL', label: '3XL (EU 56)', conv: { EU: '56', US: '46', MX: '46 (3EG)', UK: '46', INT: '3XL' } }
       ],
       bottom: [
-        { code: '42', label: 'EU 42 (US W28)', conv: { EU: '42', US: 'W28', MX: '28', UK: '28', INT: 'XS' } },
-        { code: '44', label: 'EU 44 (US W29)', conv: { EU: '44', US: 'W29', MX: '29', UK: '29', INT: 'XS/S' } },
-        { code: '46', label: 'EU 46 (US W30)', conv: { EU: '46', US: 'W30', MX: '30', UK: '30', INT: 'S' } },
-        { code: '48', label: 'EU 48 (US W32)', conv: { EU: '48', US: 'W32', MX: '32', UK: '32', INT: 'M' } },
-        { code: '50', label: 'EU 50 (US W34)', conv: { EU: '50', US: 'W34', MX: '34', UK: '34', INT: 'L' } },
-        { code: '52', label: 'EU 52 (US W36)', conv: { EU: '52', US: 'W36', MX: '36', UK: '36', INT: 'XL' } },
-        { code: '54', label: 'EU 54 (US W38)', conv: { EU: '54', US: 'W38', MX: '38', UK: '38', INT: 'XXL' } },
-        { code: '56', label: 'EU 56 (US W40)', conv: { EU: '56', US: 'W40', MX: '40', UK: '40', INT: '3XL' } },
-        { code: '58', label: 'EU 58 (US W42)', conv: { EU: '58', US: 'W42', MX: '42', UK: '42', INT: '4XL' } }
+        { code: '42', label: 'EU 42 (W28)', conv: { EU: '42', US: 'W28', MX: '28', UK: '28', INT: 'XS' } },
+        { code: '44', label: 'EU 44 (W29)', conv: { EU: '44', US: 'W29', MX: '29', UK: '29', INT: 'XS/S' } },
+        { code: '46', label: 'EU 46 (W30)', conv: { EU: '46', US: 'W30', MX: '30', UK: '30', INT: 'S' } },
+        { code: '48', label: 'EU 48 (W32)', conv: { EU: '48', US: 'W32', MX: '32', UK: '32', INT: 'M' } },
+        { code: '50', label: 'EU 50 (W34)', conv: { EU: '50', US: 'W34', MX: '34', UK: '34', INT: 'L' } },
+        { code: '52', label: 'EU 52 (W36)', conv: { EU: '52', US: 'W36', MX: '36', UK: '36', INT: 'XL' } },
+        { code: '54', label: 'EU 54 (W38)', conv: { EU: '54', US: 'W38', MX: '38', UK: '38', INT: 'XXL' } },
+        { code: '56', label: 'EU 56 (W40)', conv: { EU: '56', US: 'W40', MX: '40', UK: '40', INT: '3XL' } },
+        { code: '58', label: 'EU 58 (W42)', conv: { EU: '58', US: 'W42', MX: '42', UK: '42', INT: '4XL' } }
       ],
       shoes: [
         { code: '36', label: 'EU 36', conv: { EU: '36', US: '4.5',  MX: '23',   UK: '3.5' } },
@@ -2119,9 +1890,9 @@
         groupLabel: 'Cinture',
         items: [
           { id: 'cintura_elegante', label: 'Cintura Classica / Elegante', short: 'Cintura eleg.', slot: 'belt', macro: 'belts' },
-          { id: 'cintura_casual', label: 'Cintura Casual / Jeans', short: 'Cintura casual', slot: 'belt', macro: 'belts' },
+          { id: 'cintura_casual', label: 'Cintura Casual / Jeans', short: 'Cintura', slot: 'belt', macro: 'belts' },
           { id: 'cintura_intrecciata', label: 'Cintura Intrecciata / Elastica', short: 'Intrecciata', slot: 'belt', macro: 'belts' },
-          { id: 'cintura_tessuto', label: 'Cintura in Tessuto / Canvas', short: 'Cintura canvas', slot: 'belt', macro: 'belts' },
+          { id: 'cintura_tessuto', label: 'Cintura in Tessuto / Canvas', short: 'Canvas', slot: 'belt', macro: 'belts' },
           { id: 'cintura_reversibile', label: 'Cintura Reversibile', short: 'Reversibile', slot: 'belt', macro: 'belts' }
         ]
       },
@@ -2222,39 +1993,39 @@
       {
         icon: 'hanger',
         title: 'Benvenuto in TRAMA',
-        desc: 'Il tuo lookbook minimalista per catalogare vestiti, scarpe, cinture e borse.',
+        desc: 'Il tuo lookbook minimalista per vestiti, scarpe, cinture e borse.',
         bullets: [
-          { icon: 'camera', text: 'Scorri le <strong>foto multiple</strong> direttamente sulla card senza aprire la scheda.' },
-          { icon: 'ruler', text: 'Inserisci la <strong>taglia</strong> e ottieni subito le conversioni <strong>EU, US, MX e UK</strong>.' },
-          { icon: 'belt', text: 'Sezioni dedicate per <strong>Scarpe</strong>, <strong>Cinture</strong> e <strong>Borse</strong>.' }
+          { icon: 'camera', text: 'Scorri le <strong>foto multiple</strong> direttamente sulle card.' },
+          { icon: 'ruler', text: 'Taglia con conversione automatica <strong>EU, US, MX e UK</strong>.' },
+          { icon: 'grid3', text: 'Su telefono passa tra <strong>2 o 3 colonne</strong> con un tap.' }
         ]
       },
       {
         icon: 'pipette',
-        title: 'Colore Reale & Condivisione',
-        desc: 'Campiona la tinta esatta dalla foto e condividi ogni capo in un tap.',
+        title: 'Colore Reale & WhatsApp',
+        desc: 'Campiona la tinta dalla foto e condividi i capi in un istante.',
         bullets: [
-          { icon: 'pipette', text: 'Tocca il vestito con <strong>Campiona</strong> per rilevare la sfumatura reale.' },
-          { icon: 'share', text: 'Usa il tasto <strong>Condividi</strong> accanto alla stella per inviare foto e scheda tecnica su <strong>WhatsApp</strong>.' }
+          { icon: 'pipette', text: 'Tocca il tessuto con <strong>Campiona</strong> per il colore reale.' },
+          { icon: 'share', text: 'Usa <strong>Condividi</strong> accanto alla stella per inviare foto e scheda tecnica su <strong>WhatsApp</strong>.' }
         ]
       },
       {
         icon: 'sparkles',
         title: 'Abbina, Blocca e Reroll',
-        desc: 'Genera abbinamenti completi e armoniosi, dalla cintura alle scarpe.',
+        desc: 'Crea abbinamenti completi e armoniosi, dalla cintura alle scarpe.',
         bullets: [
-          { icon: 'sliders', text: 'Scegli stile, stagione e rotazione (<strong>Più usati</strong>, <strong>Meno usati</strong> o <strong>Mix</strong>).' },
-          { icon: 'lock', text: '<strong>Blocca</strong> i capi che preferisci e usa <strong>Reroll</strong> per cambiare gli altri.' },
-          { icon: 'heart', text: 'Salva i tuoi abbinamenti migliori nella scheda <strong>Look</strong>.' }
+          { icon: 'sliders', text: 'Scegli stile, stagione e rotazione (<strong>Preferiti</strong>, <strong>Meno usati</strong> o <strong>Mix</strong>).' },
+          { icon: 'lock', text: '<strong>Blocca</strong> i capi che ami e usa <strong>Reroll</strong> per cambiare gli altri.' },
+          { icon: 'heart', text: 'Salva gli abbinamenti migliori nella scheda <strong>Look</strong>.' }
         ]
       },
       {
         icon: 'cloud',
         title: 'Profilo, Dark Mode e Cloud',
-        desc: 'Tutto sincronizzato automaticamente su PC Windows, Android e iPhone.',
+        desc: 'Tutto sincronizzato su PC Windows, Android e iPhone.',
         bullets: [
-          { icon: 'user', text: 'Salva le tue taglie personali e lo stile preferito nel <strong>Profilo</strong>.' },
-          { icon: 'moon', text: 'Passa alla <strong>Dark Mode</strong> dalla barra in alto quando preferisci.' },
+          { icon: 'user', text: 'Salva le tue taglie personali nel <strong>Profilo</strong>.' },
+          { icon: 'moon', text: 'Attiva la <strong>Dark Mode</strong> dalla barra in alto.' },
           { icon: 'book', text: 'Rivedi questa guida quando vuoi dalla scheda <strong>Account</strong>.' }
         ]
       }
@@ -2281,7 +2052,7 @@
     // --- SPLASH SCREEN ---
     function hideSplashAfterMinTime(callback) {
       if (splashDismissed) { if (callback) callback(); return; }
-      const wait = Math.max(0, 880 - (Date.now() - SPLASH_START));
+      const wait = Math.max(0, 820 - (Date.now() - SPLASH_START));
       setTimeout(() => {
         if (callback) callback();
         const splash = document.getElementById('splashScreen');
@@ -2302,7 +2073,7 @@
       const slide = TUTORIAL_SLIDES[tutIndex];
       document.getElementById('tutStepCounter').textContent = `Guida ${tutIndex + 1} / ${TUTORIAL_SLIDES.length}`;
       document.getElementById('tutSlideBody').innerHTML = `
-        <div class="tut-icon-box">${iconSvg(slide.icon, 28)}</div>
+        <div class="tut-icon-box">${iconSvg(slide.icon, 26)}</div>
         <div class="tut-title">${slide.title}</div>
         <div class="tut-desc">${slide.desc}</div>
         <div class="tut-bullets">
@@ -2337,13 +2108,13 @@
       const seenLocal = localStorage.getItem('trama_tutorial_seen') === '1';
       const seenCloud = Boolean(userProfile.tutorialSeen);
       if (IS_LOCAL_PREVIEW || (!seenLocal && !seenCloud)) {
-        setTimeout(() => openTutorial(0), 380);
+        setTimeout(() => openTutorial(0), 360);
       } else if (seenCloud && !seenLocal) {
         localStorage.setItem('trama_tutorial_seen', '1');
       }
     }
 
-    // --- DEMO ANTEPRIMA LOCALE ---
+    // --- DEMO ANTEPRIMA ---
     function makeDemoSvg(bg, iconKey, label) {
       const path = SVG_PATHS[iconKey] || SVG_PATHS.shirt;
       return 'data:image/svg+xml;utf8,' + encodeURIComponent(
@@ -2359,20 +2130,17 @@
       currentUser = { uid: 'preview', displayName: 'Utente Anteprima', email: 'anteprima@trama.demo' };
       userProfile = { displayName: 'Anteprima', sizeTop: 'M', sizeBottom: '48', sizeShoes: '42', preferredStyle: '3' };
       wardrobe = [
-        { id: 'demo_1', name: 'Camicia in lino ecrù', category: 'camicie', sizeCode: 'M', material: 'lino', colorHex: '#f5f0e6', colorName: 'Panna / Ecrù', style: 3, season: 'primavera_estate', isFavorite: true, images: [makeDemoSvg('#3f3f46', 'shirt', 'Fronte · Lino'), makeDemoSvg('#27272a', 'shirt', 'Dettaglio Collo')], schemaV3: true, createdAt: Date.now() - 6000 },
+        { id: 'demo_1', name: 'Camicia in lino ecrù', category: 'camicie', sizeCode: 'M', material: 'lino', colorHex: '#f5f0e6', colorName: 'Panna / Ecrù', style: 3, season: 'primavera_estate', isFavorite: true, images: [makeDemoSvg('#3f3f46', 'shirt', 'Fronte · Lino'), makeDemoSvg('#27272a', 'shirt', 'Dettaglio')], schemaV3: true, createdAt: Date.now() - 6000 },
         { id: 'demo_2', name: 'Chino blu navy', category: 'pantaloni', sizeCode: '48', material: 'cotone', colorHex: '#1e3a8a', colorName: 'Blu Navy', style: 3, season: 'tutte', isFavorite: true, images: [makeDemoSvg('#1e3a8a', 'pants', 'Chino Navy'), makeDemoSvg('#172554', 'pants', 'Retro')], schemaV3: true, createdAt: Date.now() - 5000 },
         { id: 'demo_3', name: 'Bomber verde oliva', category: 'giubbotti', sizeCode: 'L', material: 'sintetico', colorHex: '#4d5d2b', colorName: 'Verde Oliva', style: 3, season: 'mezza', isFavorite: false, images: [makeDemoSvg('#3f6212', 'jacket', 'Bomber Oliva')], schemaV3: true, createdAt: Date.now() - 4000 },
         { id: 'demo_4', name: 'Sneakers minimal bianche', category: 'sneakers', sizeCode: '42', material: 'pelle', colorHex: '#ffffff', colorName: 'Bianco', style: 3, season: 'tutte', isFavorite: true, images: [makeDemoSvg('#52525b', 'shoe', 'Sneakers')], schemaV3: true, createdAt: Date.now() - 3000 },
-        { id: 'demo_5', name: 'Cintura in pelle cognac', category: 'cintura_casual', sizeCode: '90', material: 'pelle', colorHex: '#6b4226', colorName: 'Marrone', style: 3, season: 'tutte', isFavorite: true, images: [makeDemoSvg('#6b4226', 'belt', 'Cintura Pelle')], schemaV3: true, createdAt: Date.now() - 2000 },
-        { id: 'demo_6', name: 'Zaino pelle bordeaux', category: 'zaino', sizeCode: 'media', material: 'pelle', colorHex: '#881337', colorName: 'Bordeaux', style: 3, season: 'tutte', isFavorite: false, images: [makeDemoSvg('#881337', 'bag', 'Zaino Pelle')], schemaV3: true, createdAt: Date.now() - 1000 }
+        { id: 'demo_5', name: 'Cintura in pelle cognac', category: 'cintura_casual', sizeCode: '90', material: 'pelle', colorHex: '#6b4226', colorName: 'Marrone', style: 3, season: 'tutte', isFavorite: true, images: [makeDemoSvg('#6b4226', 'belt', 'Cintura')], schemaV3: true, createdAt: Date.now() - 2000 },
+        { id: 'demo_6', name: 'Zaino pelle bordeaux', category: 'zaino', sizeCode: 'media', material: 'pelle', colorHex: '#881337', colorName: 'Bordeaux', style: 3, season: 'tutte', isFavorite: false, images: [makeDemoSvg('#881337', 'bag', 'Zaino')], schemaV3: true, createdAt: Date.now() - 1000 }
       ];
 
       hideSplashAfterMinTime(() => {
         showAppForUser(currentUser);
-        renderProfileUI();
-        updateBadge();
-        renderWardrobe();
-        renderSavedOutfits();
+        renderProfileUI(); updateBadge(); renderWardrobe(); renderSavedOutfits();
         maybeShowFirstTimeTutorial();
       });
     }
@@ -2545,36 +2313,30 @@
 
       if (IS_LOCAL_PREVIEW) {
         userProfile = { ...userProfile, ...data };
-        renderProfileUI(); closeProfileModal();
-        showToast('Profilo aggiornato');
+        renderProfileUI(); closeProfileModal(); showToast('Profilo aggiornato');
         return;
       }
 
       const btn = document.getElementById('saveProfileBtn');
-      btn.disabled = true;
-      setSyncStatus(true);
+      btn.disabled = true; setSyncStatus(true);
       try {
         await profileDoc().set(data, { merge: true });
-        closeProfileModal();
-        showToast('Profilo salvato');
+        closeProfileModal(); showToast('Profilo salvato');
       } catch (err) {
-        console.error(err);
-        showToast('Errore salvataggio profilo.');
+        console.error(err); showToast('Errore salvataggio profilo.');
       } finally {
         btn.disabled = false; setSyncStatus(false);
       }
     }
 
-    // --- SELETTORE TAGLIE & CONVERSIONE LIVE NEL FORM ---
+    // --- TAGLIE ---
     function refreshSizeOptions(preselectCode = '') {
       const catId = document.getElementById('itemCategory').value;
-      const key = getSizeTableKey(catId);
-      const list = SIZE_TABLES[key] || [];
+      const list = SIZE_TABLES[getSizeTableKey(catId)] || [];
       const sel = document.getElementById('itemSize');
       sel.innerHTML = '<option value="">Non specificata</option>';
       list.forEach(entry => sel.add(new Option(entry.label, entry.code)));
-      if (preselectCode && list.some(e => e.code === preselectCode)) sel.value = preselectCode;
-      else sel.value = '';
+      sel.value = (preselectCode && list.some(e => e.code === preselectCode)) ? preselectCode : '';
       updateSizeLivePreview();
     }
 
@@ -2594,7 +2356,7 @@
       ).join('');
     }
 
-    // --- CONDIVISIONE WHATSAPP (FOTO + SCHEDA TECNICA) ---
+    // --- CONDIVISIONE WHATSAPP ---
     function buildShareText(item) {
       const cat = getCategoryInfo(item.category);
       const col = getItemColorData(item);
@@ -2621,19 +2383,12 @@
 
     async function dataUrlToJpegFile(dataUrl, filename) {
       const img = new Image();
-      await new Promise((resolve, reject) => {
-        img.onload = resolve;
-        img.onerror = reject;
-        img.src = dataUrl;
-      });
+      await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = dataUrl; });
       const canvas = document.createElement('canvas');
-      canvas.width = img.width || 600;
-      canvas.height = img.height || 750;
+      canvas.width = img.width || 600; canvas.height = img.height || 750;
       const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
       const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.88));
       return new File([blob], filename, { type: 'image/jpeg' });
     }
@@ -2646,44 +2401,31 @@
       const text = buildShareText(item);
       const imgs = getItemImages(item);
 
-      // Prova condivisione nativa con FOTO + TESTO (perfetta su Android e iOS per WhatsApp!)
       if (navigator.share) {
         try {
           const files = [];
           const safeSlug = item.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 24) || 'capo';
-          for (let i = 0; i < imgs.length; i++) {
-            files.push(await dataUrlToJpegFile(imgs[i], `${safeSlug}-${i + 1}.jpg`));
-          }
+          for (let i = 0; i < imgs.length; i++) files.push(await dataUrlToJpegFile(imgs[i], `${safeSlug}-${i + 1}.jpg`));
           if (navigator.canShare && navigator.canShare({ files })) {
             await navigator.share({ files, title: item.name, text });
             return;
           }
         } catch (err) {
           if (err && err.name === 'AbortError') return;
-          console.warn('Web Share fallback:', err);
         }
       }
 
-      // Fallback pulito su PC Windows
       shareState = { item, text };
       document.getElementById('sharePreviewText').textContent = text;
       document.getElementById('shareModal').classList.add('open');
     }
 
     function closeShareModal() { document.getElementById('shareModal').classList.remove('open'); }
-
-    function openWhatsAppWeb() {
-      const url = `https://wa.me/?text=${encodeURIComponent(shareState.text)}`;
-      window.open(url, '_blank', 'noopener');
-    }
+    function openWhatsAppWeb() { window.open(`https://wa.me/?text=${encodeURIComponent(shareState.text)}`, '_blank', 'noopener'); }
 
     async function copyShareText() {
-      try {
-        await navigator.clipboard.writeText(shareState.text);
-        showToast('Scheda tecnica copiata negli appunti');
-      } catch {
-        showToast('Impossibile copiare automaticamente.');
-      }
+      try { await navigator.clipboard.writeText(shareState.text); showToast('Testo copiato'); }
+      catch { showToast('Impossibile copiare.'); }
     }
 
     async function downloadSharePhotos() {
@@ -2693,10 +2435,7 @@
       for (let i = 0; i < imgs.length; i++) {
         const file = await dataUrlToJpegFile(imgs[i], `${slug}-${i + 1}.jpg`);
         const url = URL.createObjectURL(file);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = file.name;
-        a.click();
+        const a = document.createElement('a'); a.href = url; a.download = file.name; a.click();
         URL.revokeObjectURL(url);
       }
       showToast(imgs.length > 1 ? `${imgs.length} foto scaricate` : 'Foto scaricata');
@@ -2736,7 +2475,7 @@
 
       const sizeHtml = sizeInfo
         ? `<div class="spec-cell full">
-             <div class="spec-label">Taglia e Conversioni Internazionali</div>
+             <div class="spec-label">Taglia e Conversioni</div>
              <div class="size-conv-row">
                ${Object.entries(sizeInfo.conv).map(([k, v]) => `<span class="size-pill"><strong>${k}</strong>${escapeHtml(v)}</span>`).join('')}
              </div>
@@ -2747,53 +2486,29 @@
            </div>`;
 
       document.getElementById('detailSpecs').innerHTML = `
-        <div class="spec-cell">
-          <div class="spec-label">Tipologia</div>
-          <div class="spec-value">${cat.label}</div>
-        </div>
+        <div class="spec-cell"><div class="spec-label">Tipologia</div><div class="spec-value">${cat.label}</div></div>
         <div class="spec-cell">
           <div class="spec-label">Colore</div>
           <div class="spec-value">
-            <span class="color-dot" style="background:${col.hex}; width:12px; height:12px;"></span>
+            <span class="color-dot" style="background:${col.hex}; width:11px; height:11px;"></span>
             <span>${escapeHtml(col.name)}</span>
-            <span style="font-size:0.74rem; color:var(--muted);">${col.hex.toUpperCase()}</span>
           </div>
         </div>
-        <div class="spec-cell">
-          <div class="spec-label">Stile</div>
-          <div class="spec-value">${style.short}</div>
-        </div>
-        <div class="spec-cell">
-          <div class="spec-label">Stagione</div>
-          <div class="spec-value">${getSeasonLabel(item.season)}</div>
-        </div>
-        <div class="spec-cell">
-          <div class="spec-label">Materiale</div>
-          <div class="spec-value">${mat}</div>
-        </div>
-        <div class="spec-cell">
-          <div class="spec-label">Frequenza</div>
-          <div class="spec-value">${item.isFavorite ? 'Tra i più usati' : 'Standard'}</div>
-        </div>
+        <div class="spec-cell"><div class="spec-label">Stile</div><div class="spec-value">${style.short}</div></div>
+        <div class="spec-cell"><div class="spec-label">Stagione</div><div class="spec-value">${getSeasonLabel(item.season)}</div></div>
+        <div class="spec-cell"><div class="spec-label">Materiale</div><div class="spec-value">${mat}</div></div>
+        <div class="spec-cell"><div class="spec-label">Frequenza</div><div class="spec-value">${item.isFavorite ? 'Più usato' : 'Standard'}</div></div>
         ${sizeHtml}
       `;
 
       document.getElementById('detailActions').innerHTML = `
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-accent btn-sm" onclick="shareItem('${item.id}')">
-            ${iconSvg('share', 14)} <span>Condividi</span>
-          </button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="toggleFavorite('${item.id}', event)">
-            ${iconSvg('star', 14)} <span>${item.isFavorite ? 'Preferito' : 'Preferiti'}</span>
-          </button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-accent btn-sm" onclick="shareItem('${item.id}')">${iconSvg('share', 14)} <span>Condividi</span></button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="toggleFavorite('${item.id}', event)">${iconSvg('star', 14)} <span>${item.isFavorite ? 'Preferito' : 'Preferiti'}</span></button>
         </div>
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="btn btn-outline btn-sm" onclick="editFromDetail('${item.id}')">
-            ${iconSvg('pencil', 14)} <span>Modifica</span>
-          </button>
-          <button type="button" class="btn btn-danger btn-sm" onclick="deleteItem('${item.id}')">
-            ${iconSvg('trash', 14)}
-          </button>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="editFromDetail('${item.id}')">${iconSvg('pencil', 14)} <span>Modifica</span></button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteItem('${item.id}')">${iconSvg('trash', 14)}</button>
         </div>
       `;
     }
@@ -2811,22 +2526,18 @@
     function closeDetailModal() { detailState.itemId = null; document.getElementById('detailModal').classList.remove('open'); }
     function editFromDetail(id) { closeDetailModal(); openModal(id); }
 
-    // --- CAROSELLO FOTO DIRETTO SULLE CARD ---
+    // --- CAROSELLO SU CARD ---
     function onCarouselScroll(carouselEl) {
       const dotsWrap = carouselEl.parentElement.querySelector('.card-dots');
       if (!dotsWrap) return;
-      const w = carouselEl.clientWidth || 1;
-      const idx = Math.round(carouselEl.scrollLeft / w);
-      dotsWrap.querySelectorAll('.card-dot').forEach((d, i) => {
-        d.classList.toggle('active', i === idx);
-      });
+      const idx = Math.round(carouselEl.scrollLeft / (carouselEl.clientWidth || 1));
+      dotsWrap.querySelectorAll('.card-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
     }
 
     function scrollCardCarousel(btnEl, dir, event) {
       event.stopPropagation();
       const carousel = btnEl.parentElement.querySelector('.card-carousel');
-      if (!carousel) return;
-      carousel.scrollBy({ left: dir * carousel.clientWidth, behavior: 'smooth' });
+      if (carousel) carousel.scrollBy({ left: dir * carousel.clientWidth, behavior: 'smooth' });
     }
 
     // --- FILTRI ---
@@ -2839,11 +2550,11 @@
       const resetRow = document.getElementById('resetFiltersRow');
 
       if (activeCount > 0) {
-        btn.innerHTML = `${iconSvg('sliders', 14)} <span>Filtri (${activeCount})</span>`;
+        btn.innerHTML = `${iconSvg('sliders', 13)} <span>${activeCount}</span>`;
         btn.classList.add('has-active');
         resetRow.style.display = 'flex';
       } else {
-        btn.innerHTML = `${iconSvg('sliders', 14)} <span>Filtri</span>`;
+        btn.innerHTML = `${iconSvg('sliders', 13)}`;
         btn.classList.remove('has-active');
         resetRow.style.display = 'none';
       }
@@ -2866,7 +2577,7 @@
         document.getElementById('confirmMessage').textContent = message;
         const okBtn = document.getElementById('confirmOkBtn');
         okBtn.textContent = okText;
-        okBtn.className = isDanger ? 'btn btn-danger-solid' : 'btn btn-primary';
+        okBtn.className = isDanger ? 'btn btn-danger-solid btn-sm' : 'btn btn-primary btn-sm';
         document.getElementById('confirmModal').classList.add('open');
       });
     }
@@ -2889,9 +2600,7 @@
       return item;
     }
 
-    function getCategoryInfo(catId) {
-      return ALL_CATEGORIES.find(c => c.id === catId) || { id: catId, label: catId, short: catId, slot: 'top', macro: 'shirts' };
-    }
+    function getCategoryInfo(catId) { return ALL_CATEGORIES.find(c => c.id === catId) || { id: catId, label: catId, short: catId, slot: 'top', macro: 'shirts' }; }
     function getStyleInfo(styleId) { return STYLES.find(s => s.id === Number(styleId)) || STYLES[1]; }
     function getSeasonLabel(seasonId) { return (SEASONS.find(s => s.id === seasonId) || { label: seasonId }).label; }
     function getMaterialLabel(matId) { return (MATERIALS.find(m => m.id === matId) || { label: '' }).label; }
@@ -2929,7 +2638,6 @@
     function analyzeColor(hex) {
       const { r, g, b } = hexToRgb(hex);
       const { h, s, l } = rgbToHsl(r, g, b);
-
       let label = 'Personalizzato', group = 'grigio', neutral = false;
       if (l <= 14) { label = 'Nero'; group = 'nero'; neutral = true; }
       else if (l >= 91 && s <= 25) { label = 'Bianco'; group = 'bianco'; neutral = true; }
@@ -2978,19 +2686,15 @@
       return [];
     }
 
-    // --- POPOLAMENTO & AVVIO ---
+    // --- AVVIO ---
     function populateSelects() {
       const itemCatSel = document.getElementById('itemCategory');
       const filterCatSel = document.getElementById('filterExactCategory');
       CATEGORY_GROUPS.forEach(group => {
         const og1 = document.createElement('optgroup'); og1.label = group.groupLabel;
         const og2 = document.createElement('optgroup'); og2.label = group.groupLabel;
-        group.items.forEach(cat => {
-          og1.appendChild(new Option(cat.label, cat.id));
-          og2.appendChild(new Option(cat.label, cat.id));
-        });
-        itemCatSel.appendChild(og1);
-        filterCatSel.appendChild(og2);
+        group.items.forEach(cat => { og1.appendChild(new Option(cat.label, cat.id)); og2.appendChild(new Option(cat.label, cat.id)); });
+        itemCatSel.appendChild(og1); filterCatSel.appendChild(og2);
       });
 
       const itemStyleSel = document.getElementById('itemStyle');
@@ -2998,10 +2702,8 @@
       const genStyleSel = document.getElementById('genStyle');
       const profStyleSel = document.getElementById('profPreferredStyle');
       STYLES.forEach(s => {
-        itemStyleSel.add(new Option(s.label, s.id));
-        filterStyleSel.add(new Option(s.label, s.id));
-        genStyleSel.add(new Option(s.label, s.id));
-        profStyleSel.add(new Option(s.label, s.id));
+        itemStyleSel.add(new Option(s.label, s.id)); filterStyleSel.add(new Option(s.label, s.id));
+        genStyleSel.add(new Option(s.label, s.id)); profStyleSel.add(new Option(s.label, s.id));
       });
       itemStyleSel.value = '2';
 
@@ -3009,18 +2711,14 @@
       const filterSeasonSel = document.getElementById('filterSeason');
       const genSeasonSel = document.getElementById('genSeason');
       SEASONS.forEach(s => {
-        itemSeasonSel.add(new Option(s.label, s.id));
-        filterSeasonSel.add(new Option(s.label, s.id));
+        itemSeasonSel.add(new Option(s.label, s.id)); filterSeasonSel.add(new Option(s.label, s.id));
         if (s.id !== 'tutte') genSeasonSel.add(new Option(s.label, s.id));
       });
       genSeasonSel.value = 'mezza';
 
       const itemMatSel = document.getElementById('itemMaterial');
       const filterMatSel = document.getElementById('filterMaterial');
-      MATERIALS.forEach(m => {
-        itemMatSel.add(new Option(m.label, m.id));
-        if (m.id !== 'non_spec') filterMatSel.add(new Option(m.label, m.id));
-      });
+      MATERIALS.forEach(m => { itemMatSel.add(new Option(m.label, m.id)); if (m.id !== 'non_spec') filterMatSel.add(new Option(m.label, m.id)); });
 
       const filterColSel = document.getElementById('filterColor');
       COLOR_GROUPS.forEach(g => filterColSel.add(new Option(g.label, g.id)));
@@ -3032,18 +2730,18 @@
       renderPresetSwatches();
       renderMacroPills();
       updateFilterBadgeUI();
+      applyMobileCols();
       initFirebaseApp();
     }
 
     function updateBadge() {
-      document.getElementById('totalCountBadge').textContent =
-        `${wardrobe.length} ${wardrobe.length === 1 ? 'capo' : 'capi'}`;
+      document.getElementById('totalCountBadge').textContent = `· ${wardrobe.length}`;
     }
 
     function renderPresetSwatches() {
       document.getElementById('presetSwatches').innerHTML = PRESET_COLORS.map(c => `
-        <button type="button" class="swatch-btn" title="${c.label}"
-          style="background:${c.hex}" onclick="selectPresetColor('${c.hex}', '${c.label}')"></button>
+        <button type="button" class="swatch-btn" title="${c.label}" style="background:${c.hex}"
+          onclick="selectPresetColor('${c.hex}', '${c.label}')"></button>
       `).join('');
     }
 
@@ -3056,9 +2754,8 @@
 
     function renderMacroPills() {
       document.getElementById('macroCategoryFilters').innerHTML = MACRO_GROUPS.map(mg => `
-        <button type="button" class="pill ${mg.id === activeMacroFilter ? 'active' : ''}"
-          onclick="setMacroFilter('${mg.id}')">
-          ${mg.icon ? iconSvg(mg.icon, 13) : ''}
+        <button type="button" class="pill ${mg.id === activeMacroFilter ? 'active' : ''}" onclick="setMacroFilter('${mg.id}')">
+          ${mg.icon ? iconSvg(mg.icon, 12) : ''}
           <span>${mg.label}</span>
         </button>
       `).join('');
@@ -3098,7 +2795,7 @@
       showToast(updated.isFavorite ? 'Aggiunto ai preferiti' : 'Rimosso dai preferiti');
     }
 
-    // --- RENDER ARMADIO ULTRA-MINIMAL CON CAROSELLO SU CARD ---
+    // --- RENDER ARMADIO ---
     function renderWardrobe() {
       const grid = document.getElementById('wardrobeGrid');
       const exactCatFilter = document.getElementById('filterExactCategory').value;
@@ -3112,7 +2809,6 @@
         const catInfo = getCategoryInfo(item.category);
         if (activeMacroFilter === 'fav' && !item.isFavorite) return false;
         else if (activeMacroFilter !== 'all' && activeMacroFilter !== 'fav' && catInfo.macro !== activeMacroFilter) return false;
-
         if (exactCatFilter !== 'all' && item.category !== exactCatFilter) return false;
         if (usageFilter === 'fav' && !item.isFavorite) return false;
         if (usageFilter === 'nonfav' && item.isFavorite) return false;
@@ -3127,10 +2823,10 @@
         grid.style.display = 'block';
         grid.innerHTML = `
           <div class="empty-state">
-            <div class="empty-icon-circle">${iconSvg('hanger', 24)}</div>
+            <div class="empty-icon-circle">${iconSvg('hanger', 22)}</div>
             <h3>Il tuo armadio è vuoto</h3>
             <p>Aggiungi vestiti, scarpe, cinture o borse, oppure importa il backup nella scheda Account.</p>
-            <button type="button" class="btn btn-primary" onclick="openModal()">${iconSvg('plus', 15)} <span>Nuovo Capo</span></button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openModal()">${iconSvg('plus', 14)} <span>Nuovo Capo</span></button>
           </div>`;
         return;
       }
@@ -3170,36 +2866,31 @@
               </div>
 
               ${hasMulti ? `
-                <button type="button" class="carousel-arrow prev" onclick="scrollCardCarousel(this, -1, event)" title="Foto precedente">${iconSvg('chevronLeft', 15)}</button>
-                <button type="button" class="carousel-arrow next" onclick="scrollCardCarousel(this, 1, event)" title="Foto successiva">${iconSvg('chevronRight', 15)}</button>
+                <button type="button" class="carousel-arrow prev" onclick="scrollCardCarousel(this, -1, event)">${iconSvg('chevronLeft', 14)}</button>
+                <button type="button" class="carousel-arrow next" onclick="scrollCardCarousel(this, 1, event)">${iconSvg('chevronRight', 14)}</button>
               ` : ''}
 
               <div class="card-carousel" onscroll="onCarouselScroll(this)" onclick="openDetailModal('${item.id}')">
                 ${imgs.map(src => `<div class="card-slide"><img src="${src}" alt="${escapeHtml(item.name)}" loading="lazy" /></div>`).join('')}
               </div>
 
-              ${hasMulti ? `
-                <div class="card-dots">
-                  ${imgs.map((_, i) => `<span class="card-dot ${i === 0 ? 'active' : ''}"></span>`).join('')}
-                </div>
-              ` : ''}
+              ${hasMulti ? `<div class="card-dots">${imgs.map((_, i) => `<span class="card-dot ${i === 0 ? 'active' : ''}"></span>`).join('')}</div>` : ''}
             </div>
 
             <div class="card-meta" onclick="openDetailModal('${item.id}')">
               <div class="card-title" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>
               <div class="card-sub">
                 <span class="color-dot" style="background:${colData.hex}"></span>
-                <span>${escapeHtml(colData.name)}</span>
-                <span>·</span>
                 <span>${catObj.short || catObj.label}</span>
                 ${sizeShort ? `<span>·</span><strong>${escapeHtml(sizeShort)}</strong>` : ''}
               </div>
             </div>
           </div>`;
       }).join('');
+      applyMobileCols();
     }
 
-    // --- FOTO UPLOAD & COMPRESSIONE ---
+    // --- UPLOAD & COMPRESSIONE ---
     function compressImageDataUrl(src, maxDim = 680, quality = 0.72) {
       return new Promise((resolve) => {
         const img = new Image();
@@ -3222,7 +2913,7 @@
 
     function handleImagesUpload(event) {
       const files = Array.from(event.target.files);
-      if (files.length === 0) return;
+      if (!files.length) return;
       files.forEach(file => {
         const reader = new FileReader();
         reader.onload = async (e) => {
@@ -3237,7 +2928,7 @@
     function renderFormThumbs() {
       const grid = document.getElementById('photoThumbsGrid');
       const samplerBtn = document.getElementById('openSamplerBtn');
-      if (currentImages.length === 0) {
+      if (!currentImages.length) {
         grid.style.display = 'none'; grid.innerHTML = '';
         samplerBtn.disabled = true; samplerBtn.style.opacity = '0.5';
         return;
@@ -3249,9 +2940,9 @@
           ${idx === 0 ? '<span class="cover-pill">Cover</span>' : ''}
           <img src="${src}" alt="Foto ${idx + 1}" />
           <div class="thumb-actions">
-            ${idx !== 0 ? `<button type="button" class="thumb-btn" title="Imposta principale" onclick="setCoverPhoto(${idx})">${iconSvg('star', 13)}</button>` : ''}
-            <button type="button" class="thumb-btn" title="Campiona colore" onclick="openColorSampler(${idx})">${iconSvg('pipette', 13)}</button>
-            <button type="button" class="thumb-btn" title="Rimuovi" onclick="removeFormPhoto(${idx})">${iconSvg('close', 13)}</button>
+            ${idx !== 0 ? `<button type="button" class="thumb-btn" onclick="setCoverPhoto(${idx})">${iconSvg('star', 12)}</button>` : ''}
+            <button type="button" class="thumb-btn" onclick="openColorSampler(${idx})">${iconSvg('pipette', 12)}</button>
+            <button type="button" class="thumb-btn" onclick="removeFormPhoto(${idx})">${iconSvg('close', 12)}</button>
           </div>
         </div>
       `).join('');
@@ -3260,9 +2951,9 @@
     function setCoverPhoto(idx) { const [c] = currentImages.splice(idx, 1); currentImages.unshift(c); renderFormThumbs(); }
     function removeFormPhoto(idx) { currentImages.splice(idx, 1); renderFormThumbs(); }
 
-    // --- CAMPIONATORE COLORE ---
+    // --- CAMPIONATORE ---
     function openColorSampler(photoIdx = 0) {
-      if (currentImages.length === 0) { showToast('Carica prima una foto.'); return; }
+      if (!currentImages.length) { showToast('Carica prima una foto.'); return; }
       samplerState.photoIdx = Math.min(photoIdx, currentImages.length - 1);
       const hex = document.getElementById('itemColorHex').value;
       updateSamplerDisplay(hex, document.getElementById('itemColorName').value || analyzeColor(hex).label);
@@ -3314,8 +3005,7 @@
     function confirmSampledColor() {
       document.getElementById('itemColorHex').value = samplerState.hex;
       document.getElementById('itemColorName').value = samplerState.name;
-      closeSampler();
-      showToast(`Colore "${samplerState.name}" applicato`);
+      closeSampler(); showToast(`Colore "${samplerState.name}" applicato`);
     }
 
     function closeSampler() { document.getElementById('samplerModal').classList.remove('open'); }
@@ -3373,7 +3063,7 @@
     async function saveItem(event) {
       event.preventDefault();
       if (!currentUser) return;
-      if (currentImages.length === 0) { showToast('Carica almeno una foto.'); return; }
+      if (!currentImages.length) { showToast('Carica almeno una foto.'); return; }
 
       const editId = document.getElementById('editItemId').value;
       const existing = editId ? wardrobe.find(i => String(i.id) === String(editId)) : null;
@@ -3397,8 +3087,7 @@
       if (IS_LOCAL_PREVIEW) {
         if (existing) wardrobe = wardrobe.map(w => String(w.id) === String(item.id) ? item : w);
         else wardrobe.unshift(item);
-        closeModal(); updateBadge(); renderWardrobe();
-        showToast('Salvato in anteprima');
+        closeModal(); updateBadge(); renderWardrobe(); showToast('Salvato in anteprima');
         return;
       }
 
@@ -3406,20 +3095,16 @@
         const recomp = [];
         for (const src of item.images) recomp.push(await compressImageDataUrl(src, 560, 0.62));
         item.images = recomp;
-        if (JSON.stringify(item).length > 920000) {
-          showToast('Troppe foto per un solo capo (limite 1MB): rimuovine qualcuna.');
-          return;
-        }
+        if (JSON.stringify(item).length > 920000) { showToast('Troppe foto (limite 1MB): rimuovine qualcuna.'); return; }
       }
 
       const submitBtn = document.getElementById('saveItemSubmitBtn');
       submitBtn.disabled = true; setSyncStatus(true);
       try {
         await clothesCol().doc(String(item.id)).set(item);
-        closeModal();
-        showToast(editId ? 'Capo aggiornato' : 'Capo salvato nel Cloud');
+        closeModal(); showToast(editId ? 'Capo aggiornato' : 'Capo salvato');
       } catch (err) {
-        console.error(err); showToast('Errore durante il salvataggio.');
+        console.error(err); showToast('Errore salvataggio.');
       } finally {
         submitBtn.disabled = false; setSyncStatus(false);
       }
@@ -3427,26 +3112,24 @@
 
     async function deleteItem(id) {
       if (!currentUser) return;
-      const confirmed = await showConfirmModal('Elimina capo', 'Vuoi davvero eliminare questo capo dal tuo armadio?', 'Elimina', true);
+      const confirmed = await showConfirmModal('Elimina capo', 'Vuoi eliminare questo capo dal tuo armadio?', 'Elimina', true);
       if (!confirmed) return;
 
       if (detailState.itemId && String(detailState.itemId) === String(id)) closeDetailModal();
 
       if (IS_LOCAL_PREVIEW) {
         wardrobe = wardrobe.filter(i => String(i.id) !== String(id));
-        updateBadge(); renderWardrobe();
-        showToast('Capo rimosso');
+        updateBadge(); renderWardrobe(); showToast('Capo rimosso');
         return;
       }
 
       const target = wardrobe.find(i => String(i.id) === String(id));
       setSyncStatus(true);
       await clothesCol().doc(String(target ? target.id : id)).delete();
-      setSyncStatus(false);
-      showToast('Capo eliminato');
+      setSyncStatus(false); showToast('Capo eliminato');
     }
 
-    // --- MOTORE ABBINAMENTO (6 SLOT: GIUBBOTTO, TOP, PANTALONE, CINTURA, SCARPE, BORSA) ---
+    // --- MOTORE ABBINAMENTO ---
     function autoToggleJacket() {
       document.getElementById('genIncludeJacket').checked = (document.getElementById('genSeason').value !== 'estivo');
     }
@@ -3454,16 +3137,11 @@
     function getColorScore(item1, item2) {
       if (!item1 || !item2) return 0;
       const c1 = getItemColorData(item1), c2 = getItemColorData(item2);
-      if ((c1.group === 'nero' && c2.group === 'marrone' && c2.l < 35) ||
-          (c2.group === 'nero' && c1.group === 'marrone' && c1.l < 35)) return -7;
-      if ((c1.group === 'marrone' && c2.group === 'grigio') ||
-          (c2.group === 'marrone' && c1.group === 'grigio')) return -5;
-      if ((c1.group === 'rosso' && c2.group === 'verde' && c2.s > 35) ||
-          (c2.group === 'rosso' && c1.group === 'verde' && c1.s > 35)) return -8;
-
+      if ((c1.group === 'nero' && c2.group === 'marrone' && c2.l < 35) || (c2.group === 'nero' && c1.group === 'marrone' && c1.l < 35)) return -7;
+      if ((c1.group === 'marrone' && c2.group === 'grigio') || (c2.group === 'marrone' && c1.group === 'grigio')) return -5;
+      if ((c1.group === 'rosso' && c2.group === 'verde' && c2.s > 35) || (c2.group === 'rosso' && c1.group === 'verde' && c1.s > 35)) return -8;
       if (c1.neutral && c2.neutral) return (c1.name === 'Blu Denim' && c2.name === 'Blu Denim') ? 1 : 5;
       if (c1.neutral || c2.neutral) return 6;
-
       const diff = Math.abs(c1.h - c2.h);
       const hueDiff = Math.min(diff, 360 - diff);
       if (hueDiff <= 18) return Math.abs(c1.l - c2.l) >= 18 ? 5 : 0;
@@ -3477,13 +3155,10 @@
       if (targetSeason === 'all') return 0;
       if (itemSeason === targetSeason || itemSeason === 'tutte') return 5;
       const compat = {
-        primavera: ['mezza', 'primavera_estate'],
-        estivo: ['primavera_estate'],
-        autunno: ['mezza', 'autunno_inverno'],
-        invernale: ['autunno_inverno'],
+        primavera: ['mezza', 'primavera_estate'], estivo: ['primavera_estate'],
+        autunno: ['mezza', 'autunno_inverno'], invernale: ['autunno_inverno'],
         mezza: ['primavera', 'autunno', 'primavera_estate', 'autunno_inverno'],
-        primavera_estate: ['primavera', 'estivo', 'mezza'],
-        autunno_inverno: ['autunno', 'invernale', 'mezza']
+        primavera_estate: ['primavera', 'estivo', 'mezza'], autunno_inverno: ['autunno', 'invernale', 'mezza']
       };
       if ((compat[targetSeason] || []).includes(itemSeason)) return 4;
       if ((targetSeason === 'estivo' && ['invernale', 'autunno_inverno'].includes(itemSeason)) ||
@@ -3529,7 +3204,6 @@
         if (Math.abs(bl.style - b.style) >= 2) score -= 6;
         if (b.category === 'joggers') score -= 10;
         score += getColorScore(bl, b) * 0.8;
-        // Regola sartoriale: armonia tra cintura e scarpe
         if (sh) {
           const cBelt = getItemColorData(bl), cShoe = getItemColorData(sh);
           if (cBelt.group === cShoe.group) score += 6;
@@ -3560,10 +3234,10 @@
       const bottoms = bySlot('bottom'), tops = bySlot('top');
       const outers = bySlot('outer'), shoesList = bySlot('shoes'), beltsList = bySlot('belt'), bagsList = bySlot('bag');
 
-      if (tops.length === 0 || bottoms.length === 0) {
+      if (!tops.length || !bottoms.length) {
         document.getElementById('outfitResultArea').innerHTML = `
           <div class="empty-state">
-            <div class="empty-icon-circle">${iconSvg('shirt', 22)}</div>
+            <div class="empty-icon-circle">${iconSvg('shirt', 20)}</div>
             <h3>Servono più capi</h3>
             <p>Aggiungi almeno <strong>1 Pantalone</strong> e <strong>1 Parte Superiore</strong>.</p>
           </div>`;
@@ -3605,15 +3279,9 @@
         const sB = candBelts[0]  === null ? [null] : pickTopN(candBelts,  limitExtra, pair.top, pair.bottom);
         const sG = candBags[0]   === null ? [null] : pickTopN(candBags,   limitExtra, pair.top, pair.bottom);
 
-        for (const o of sO) {
-          for (const sh of sS) {
-            for (const bl of sB) {
-              for (const bg of sG) {
-                const combo = { top: pair.top, bottom: pair.bottom, outer: o, belt: bl, shoes: sh, bag: bg };
-                scoredCombos.push({ ...combo, score: scoreFullCombo(combo, opts) });
-              }
-            }
-          }
+        for (const o of sO) for (const sh of sS) for (const bl of sB) for (const bg of sG) {
+          const combo = { top: pair.top, bottom: pair.bottom, outer: o, belt: bl, shoes: sh, bag: bg };
+          scoredCombos.push({ ...combo, score: scoreFullCombo(combo, opts) });
         }
       }
 
@@ -3626,7 +3294,7 @@
           return ['top', 'bottom', 'outer', 'belt', 'shoes', 'bag'].some(k => c[k]?.id !== currentOutfit[k]?.id);
         });
         if (diff.length > 0) candidates = diff;
-        else { showToast('Nessun altro capo alternativo disponibile.'); return; }
+        else { showToast('Nessun altro capo alternativo.'); return; }
       }
 
       const best = candidates[0].score;
@@ -3634,7 +3302,6 @@
       if (!pool.length) pool = candidates.slice(0, 4);
 
       const chosen = pool[Math.floor(Math.random() * pool.length)];
-
       lastRerolledSlots = [];
       ['top', 'bottom', 'outer', 'belt', 'shoes', 'bag'].forEach(k => {
         if (chosen[k]?.id !== currentOutfit[k]?.id) lastRerolledSlots.push(k);
@@ -3649,7 +3316,7 @@
     function rerollUnlocked() {
       if (!currentOutfit.top || !currentOutfit.bottom) { generateOutfit(); return; }
       const activeKeys = ['top', 'bottom', 'outer', 'belt', 'shoes', 'bag'].filter(k => Boolean(currentOutfit[k]));
-      if (activeKeys.every(k => locks[k])) { showToast('Sblocca almeno un capo per fare reroll.'); return; }
+      if (activeKeys.every(k => locks[k])) { showToast('Sblocca almeno un capo per il reroll.'); return; }
       runOutfitEngine(locks, null);
     }
 
@@ -3686,15 +3353,15 @@
       area.innerHTML = `
         <div class="match-banner">
           <div class="match-meta">
-            <span style="color:var(--accent-text);">${iconSvg('sparkles', 15)}</span>
+            <span style="color:var(--accent-text);">${iconSvg('sparkles', 14)}</span>
             <span><strong>${styleLabel}</strong>${usageBadge}</span>
           </div>
           <div class="match-actions">
             <button type="button" class="btn btn-outline btn-sm" onclick="rerollUnlocked()" ${!hasUnlocked ? 'style="opacity:0.45"' : ''}>
-              ${iconSvg('shuffle', 14)} <span>Reroll sbloccati</span>
+              ${iconSvg('shuffle', 13)} <span>Reroll</span>
             </button>
             <button type="button" class="btn btn-primary btn-sm" onclick="saveCurrentOutfit()">
-              ${iconSvg('heart', 14)} <span>Salva Look</span>
+              ${iconSvg('heart', 13)} <span>Salva Look</span>
             </button>
           </div>
         </div>
@@ -3710,12 +3377,10 @@
             return `
               <div class="slot-card ${isLocked ? 'locked' : ''} ${isRerolled ? 'rerolled' : ''}">
                 <div class="slot-header">
-                  <span class="slot-title-wrap">${iconSvg(s.icon, 13)} <span>${s.label}</span></span>
+                  <span class="slot-title-wrap">${iconSvg(s.icon, 12)} <span>${s.label}</span></span>
                   <div class="slot-header-actions">
-                    ${!isLocked ? `<button type="button" class="micro-btn" onclick="rerollSingleSlot('${s.key}')" title="Cambia solo questo">${iconSvg('shuffle', 12)}</button>` : ''}
-                    <button type="button" class="micro-btn lock-toggle" onclick="toggleLock('${s.key}')" title="${isLocked ? 'Sblocca' : 'Blocca'}">
-                      ${iconSvg(isLocked ? 'lock' : 'unlock', 12)}
-                    </button>
+                    ${!isLocked ? `<button type="button" class="micro-btn" onclick="rerollSingleSlot('${s.key}')">${iconSvg('shuffle', 12)}</button>` : ''}
+                    <button type="button" class="micro-btn lock-toggle" onclick="toggleLock('${s.key}')">${iconSvg(isLocked ? 'lock' : 'unlock', 12)}</button>
                   </div>
                 </div>
                 <div class="item-media" onclick="openDetailModal('${s.item.id}')">
@@ -3725,8 +3390,6 @@
                   <div class="card-title">${escapeHtml(s.item.name)}</div>
                   <div class="card-sub">
                     <span class="color-dot" style="background:${colData.hex}"></span>
-                    <span>${escapeHtml(colData.name)}</span>
-                    <span>·</span>
                     <span>${catObj.short || catObj.label}</span>
                     ${sizeShort ? `<span>·</span><strong>${escapeHtml(sizeShort)}</strong>` : ''}
                   </div>
@@ -3766,24 +3429,21 @@
 
       if (IS_LOCAL_PREVIEW) {
         savedOutfits.unshift(outfit);
-        closeSaveLookModal(); renderSavedOutfits();
-        showToast('Look salvato');
+        closeSaveLookModal(); renderSavedOutfits(); showToast('Look salvato');
         return;
       }
 
       setSyncStatus(true);
       await outfitsCol().doc(outfit.id).set(outfit);
-      setSyncStatus(false);
-      closeSaveLookModal();
-      showToast('Look salvato nel Cloud');
+      setSyncStatus(false); closeSaveLookModal(); showToast('Look salvato');
     }
 
     function renderSavedOutfits() {
       const container = document.getElementById('savedOutfitsList');
-      if (savedOutfits.length === 0) {
+      if (!savedOutfits.length) {
         container.innerHTML = `
           <div class="empty-state">
-            <div class="empty-icon-circle">${iconSvg('heart', 22)}</div>
+            <div class="empty-icon-circle">${iconSvg('heart', 20)}</div>
             <h3>Nessun look salvato</h3>
             <p>Genera un abbinamento nella scheda <strong>Abbina</strong> e salvalo qui.</p>
           </div>`;
@@ -3796,12 +3456,10 @@
           <div class="saved-outfit-row">
             <div class="saved-outfit-header">
               <div>
-                <strong style="font-size:0.95rem;">${escapeHtml(outfit.name)}</strong>
-                <div style="font-size:0.75rem; color:var(--muted);">${new Date(outfit.createdAt).toLocaleDateString('it-IT')}</div>
+                <strong style="font-size:0.92rem;">${escapeHtml(outfit.name)}</strong>
+                <div style="font-size:0.72rem; color:var(--muted);">${new Date(outfit.createdAt).toLocaleDateString('it-IT')}</div>
               </div>
-              <button type="button" class="btn btn-danger btn-sm" onclick="deleteSavedOutfit('${outfit.id}')">
-                ${iconSvg('trash', 13)} <span>Elimina</span>
-              </button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteSavedOutfit('${outfit.id}')">${iconSvg('trash', 13)}</button>
             </div>
             <div class="saved-thumbs">
               ${items.map(it => {
@@ -3820,22 +3478,20 @@
     async function deleteSavedOutfit(id) {
       if (!currentUser) return;
       try {
-        const confirmed = await showConfirmModal('Elimina look', 'Vuoi davvero eliminare questo look salvato?', 'Elimina', true);
+        const confirmed = await showConfirmModal('Elimina look', 'Eliminare questo look salvato?', 'Elimina', true);
         if (!confirmed) return;
 
         if (IS_LOCAL_PREVIEW) {
           savedOutfits = savedOutfits.filter(o => String(o.id) !== String(id));
-          renderSavedOutfits(); showToast('Look rimosso');
-          return;
+          renderSavedOutfits(); showToast('Look rimosso'); return;
         }
 
         const target = savedOutfits.find(o => String(o.id) === String(id));
         setSyncStatus(true);
         await outfitsCol().doc(String(target ? target.id : id)).delete();
-        setSyncStatus(false);
-        showToast('Look rimosso');
+        setSyncStatus(false); showToast('Look rimosso');
       } catch (err) {
-        console.error(err); showToast('Errore durante l\'eliminazione.');
+        console.error(err); showToast('Errore eliminazione.');
       }
     }
 
@@ -3844,12 +3500,8 @@
       const data = { version: 9, exportedAt: new Date().toISOString(), profile: userProfile, clothes: wardrobe, outfits: savedOutfits };
       const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `backup-trama-${new Date().toISOString().slice(0,10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Backup scaricato');
+      const a = document.createElement('a'); a.href = url; a.download = `backup-trama-${new Date().toISOString().slice(0,10)}.json`; a.click();
+      URL.revokeObjectURL(url); showToast('Backup scaricato');
     }
 
     async function importBackup(event) {
@@ -3859,16 +3511,14 @@
         const data = JSON.parse(await file.text());
         if (!Array.isArray(data.clothes)) throw new Error('File non valido');
 
-        const confirmed = await showConfirmModal('Importa Backup', `Trovati ${data.clothes.length} capi e ${(data.outfits || []).length} look. Vuoi importarli?`, 'Importa', false);
+        const confirmed = await showConfirmModal('Importa Backup', `Trovati ${data.clothes.length} capi e ${(data.outfits || []).length} look. Importarli?`, 'Importa', false);
         if (!confirmed) return;
 
         if (IS_LOCAL_PREVIEW) {
-          wardrobe = data.clothes.map(normalizeItem);
-          savedOutfits = data.outfits || [];
+          wardrobe = data.clothes.map(normalizeItem); savedOutfits = data.outfits || [];
           if (data.profile) userProfile = data.profile;
           renderProfileUI(); updateBadge(); renderWardrobe(); renderSavedOutfits();
-          showToast('Backup caricato in anteprima');
-          return;
+          showToast('Backup caricato'); return;
         }
 
         setSyncStatus(true);
@@ -3892,11 +3542,9 @@
           await outfitsCol().doc(String(outfit.id)).set(outfit);
           done++; showToast(`Importazione: ${done}/${total}...`);
         }
-        setSyncStatus(false);
-        showToast('Backup importato sul Cloud');
+        setSyncStatus(false); showToast('Backup importato');
       } catch (err) {
-        console.error(err); setSyncStatus(false);
-        showToast('File di backup non valido.');
+        console.error(err); setSyncStatus(false); showToast('File di backup non valido.');
       } finally {
         event.target.value = '';
       }
@@ -3904,14 +3552,13 @@
 
     async function clearAllData() {
       if (!currentUser) return;
-      const confirmed = await showConfirmModal('Svuota tutto', 'ATTENZIONE: Cancellerai TUTTI i capi e i look salvati. Continuare?', 'Svuota tutto', true);
+      const confirmed = await showConfirmModal('Svuota tutto', 'ATTENZIONE: Cancellerai TUTTI i capi e i look salvati. Continuare?', 'Svuota', true);
       if (!confirmed) return;
 
       if (IS_LOCAL_PREVIEW) {
         wardrobe = []; savedOutfits = [];
         currentOutfit = { top: null, bottom: null, outer: null, belt: null, shoes: null, bag: null };
-        updateBadge(); renderWardrobe(); renderSavedOutfits();
-        showToast('Dati svuotati'); return;
+        updateBadge(); renderWardrobe(); renderSavedOutfits(); showToast('Dati svuotati'); return;
       }
 
       setSyncStatus(true);
@@ -3922,8 +3569,7 @@
         await batch.commit();
       }
       currentOutfit = { top: null, bottom: null, outer: null, belt: null, shoes: null, bag: null };
-      setSyncStatus(false);
-      showToast('Dati cancellati dal Cloud');
+      setSyncStatus(false); showToast('Dati cancellati');
     }
 
     // --- UTILITY ---
@@ -3936,7 +3582,7 @@
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
     }
 
     ['itemModal', 'profileModal', 'samplerModal', 'detailModal', 'shareModal', 'tutorialModal', 'confirmModal', 'saveLookModal'].forEach(id => {
