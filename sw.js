@@ -1,4 +1,4 @@
-const CACHE_NAME = 'guardaroba-shell-v2';
+const CACHE_NAME = 'trama-shell-v3';
 const SHELL_FILES = [
   './',
   './index.html',
